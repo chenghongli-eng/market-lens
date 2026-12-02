@@ -1,6 +1,6 @@
 > 本文是 [release-gates.md](release-gates.md) 的中文翻译；如有出入，以英文原文为准。
 
-# Folio V4 — 发布门槛
+# MarketLens V4 — 发布门槛
 
 发布流水线：`internal` → `beta` → `stable`。V4 交付首个 **Beta** 候选版本。
 门槛由 `bun run release:check`（或 CI 步骤）在打标签前强制执行。任何一项门槛
@@ -34,7 +34,7 @@
 
 - 包被改动期间每次迭代都要运行。
 - **子代理规则（规格 §65）：** 子代理只在自己改动的包内运行 `bun test packages/<pkg>`
-  与 `bunx tsc --noEmit`。绝不运行仓库级门槛，绝不启动 Electron/Folio，不运行格式化器/lint。
+  与 `bunx tsc --noEmit`。绝不运行仓库级门槛，绝不启动 Electron/MarketLens，不运行格式化器/lint。
 - 仓库级变体：`bun run test:unit`。
 
 ### 层级 2 — 集成测试（仓库级，在工作树内）
@@ -53,15 +53,15 @@
 
 | 内容 | 命令 |
 |---|---|
-| 黄金路径 A–H | `FINAGENT_AGENT_PROVIDER=local bun run test:e2e` |
+| 黄金路径 A–H | `MARKETLENS_AGENT_PROVIDER=local bun run test:e2e` |
 | 交互契约扫描 | `cd apps/electron && bun run test:interactions` |
 | 技能交互 | `cd apps/electron && bun run test:skills-interactions` |
 | 打包应用冒烟测试 | `bun run test:package-smoke` |
 | 全新安装引导 | `cd apps/electron && bun run test:fresh-install` |
 
 - 每个测试框架都以**隐藏**方式启动真实 Electron 应用：在 spawn 环境中设置
-  `FINAGENT_E2E=1` 与 `FINAGENT_E2E_HIDDEN=1`。
-- **隐藏模式是真实的，不是模拟（规格 §61）：** `FINAGENT_E2E_HIDDEN=1`
+  `MARKETLENS_E2E=1` 与 `MARKETLENS_E2E_HIDDEN=1`。
+- **隐藏模式是真实的，不是模拟（规格 §61）：** `MARKETLENS_E2E_HIDDEN=1`
   只是在 BrowserWindow 上设置 `show: false`（见
   apps/electron/src/main/index.ts 中的 `createWindow`）。窗口仍然创建，
   渲染进程照常加载运行，`--remote-debugging-port` 持续将其暴露给 CDP——
@@ -76,23 +76,23 @@
 | 可见 E2E（手动调试） | `bun run test:e2e:visible` |
 | 发布门槛套件 | `bun run test:release` → `bun run release:check` |
 
-- `FINAGENT_E2E_VISIBLE=1` 仅用于手动调试时强制显示窗口；
-  它优先于 `FINAGENT_E2E_HIDDEN=1`。自动化运行必须保持隐藏。
+- `MARKETLENS_E2E_VISIBLE=1` 仅用于手动调试时强制显示窗口；
+  它优先于 `MARKETLENS_E2E_HIDDEN=1`。自动化运行必须保持隐藏。
 - **发布规则（规格 §67）：** 打标签前必须依次执行 `release:check` → 打包 →
-  针对打包后的 Folio.app 运行 `test:package-smoke` + `test:fresh-install`。
+  针对打包后的 MarketLens.app 运行 `test:package-smoke` + `test:fresh-install`。
 
 ### E2E 标志契约
 
 | 标志 | 设置者 | 作用 |
 |---|---|---|
-| `FINAGENT_E2E=1` | 每个测试框架（spawn 环境） | 将进程标记为 E2E 测试框架运行。契约：主进程代码可据此区分测试运行与真实使用；目前它不产生任何行为影响——隐藏/可见由下面两个标志控制。 |
-| `FINAGENT_E2E_HIDDEN=1` | 每个测试框架（spawn 环境） | BrowserWindow 以 `show: false` 创建——渲染进程 + CDP 完全可用，屏幕上不显示任何内容。所有自动化测试框架的默认值。 |
-| `FINAGENT_E2E_VISIBLE=1` | 仅手动调试 | 即使设置了 `FINAGENT_E2E_HIDDEN=1` 也强制显示窗口（可见 = `VISIBLE==='1' \|\| HIDDEN!=='1'`）。自动化运行绝不设置。 |
-| `FINAGENT_E2E_KEEP_OPEN=1` | 仅调试 | 测试框架结束时**不**杀掉应用；它打印 `KEEP_OPEN` 与 CDP 端口后让应用继续运行，便于你附加调试。**自动化运行或 CI 中绝不设置**（见下方警告）。 |
+| `MARKETLENS_E2E=1` | 每个测试框架（spawn 环境） | 将进程标记为 E2E 测试框架运行。契约：主进程代码可据此区分测试运行与真实使用；目前它不产生任何行为影响——隐藏/可见由下面两个标志控制。 |
+| `MARKETLENS_E2E_HIDDEN=1` | 每个测试框架（spawn 环境） | BrowserWindow 以 `show: false` 创建——渲染进程 + CDP 完全可用，屏幕上不显示任何内容。所有自动化测试框架的默认值。 |
+| `MARKETLENS_E2E_VISIBLE=1` | 仅手动调试 | 即使设置了 `MARKETLENS_E2E_HIDDEN=1` 也强制显示窗口（可见 = `VISIBLE==='1' \|\| HIDDEN!=='1'`）。自动化运行绝不设置。 |
+| `MARKETLENS_E2E_KEEP_OPEN=1` | 仅调试 | 测试框架结束时**不**杀掉应用；它打印 `KEEP_OPEN` 与 CDP 端口后让应用继续运行，便于你附加调试。**自动化运行或 CI 中绝不设置**（见下方警告）。 |
 
 ### KEEP_OPEN 警告（规格 §63）
 
-`FINAGENT_E2E_KEEP_OPEN=1` 是调试逃生通道：测试框架跳过最后的关闭步骤，
+`MARKETLENS_E2E_KEEP_OPEN=1` 是调试逃生通道：测试框架跳过最后的关闭步骤，
 打印 `KEEP_OPEN CDP port <port>` 后退出，让应用继续运行（隐藏窗口 + CDP 保持）。
 自动化运行——CI、`release:check`、`test:e2e`、`test:e2e:visible`、
 `test:package-smoke`、`test:fresh-install`——绝不能设置它：它们依赖测试框架
@@ -106,7 +106,7 @@
 | 单元/集成测试 | `bun run test:unit` | 0 失败 |
 | 类型检查 | `bun run typecheck` | 干净 |
 | 构建 | `bun run build` | 干净（渲染进程 + preload + 主进程 + 扩展） |
-| Electron E2E | `FINAGENT_AGENT_PROVIDER=local bun run test:e2e` | 黄金路径 A–H 全绿 |
+| Electron E2E | `MARKETLENS_AGENT_PROVIDER=local bun run test:e2e` | 黄金路径 A–H 全绿 |
 | 打包冒烟测试 | `bun run test:package-smoke` | 全绿（在仓库外运行） |
 | 全新安装 E2E | 干净的 `userData`、无仓库，引导 → 工作台 → 行情 → 投资组合 → 技能 → 研究 → 论点 → 提醒 → 重启 | 全绿 |
 | 交互审计 | Playwright 按钮契约套件 | 每个控件：有行为 或 已禁用 或 已移除 |

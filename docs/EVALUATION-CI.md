@@ -51,10 +51,10 @@ dashboard and baseline promotion.
 - Steps: checkout → setup Bun → install → `bun run eval:full -- --mode live
   --model <provider>/<id> --judge-provider anthropic --judge-model <id>
   --out artifacts/eval-full.json`, with
-  `LANGSMITH_PI_API_KEY`, `ANTHROPIC_API_KEY`, and `FINAGENT_JUDGE_API_KEY`
+  `LANGSMITH_PI_API_KEY`, `ANTHROPIC_API_KEY`, and `MARKETLENS_JUDGE_API_KEY`
   passed through from repo secrets (never echoed, never logged). The model
   defaults to `anthropic/claude-sonnet-4-5` and can be overridden via the
-  `FINAGENT_EVAL_MODEL` / `FINAGENT_JUDGE_MODEL` repository variables.
+  `MARKETLENS_EVAL_MODEL` / `MARKETLENS_JUDGE_MODEL` repository variables.
 - Before any case runs, the CLI executes a **live preflight** (issue #113):
   Pi runtime health, model availability, a one-token credential probe, the
   LongBridge data source, and judge readiness. A missing install or credential
@@ -77,7 +77,7 @@ composite score, no green light on an unmeasurable suite.
 
 Baseline JSON (dataset version, metrics, per-metric `maxDelta` thresholds) is
 seeded from committed files in `scripts/eval/ci-baselines/`
-(see `scripts/eval/ci-baselines/README.md` for the format). `folio-agent-v1`
+(see `scripts/eval/ci-baselines/README.md` for the format). `marketlens-agent-v1`
 is currently a placeholder with empty metrics; the lead seeds real values
 from the first smoke baseline run.
 

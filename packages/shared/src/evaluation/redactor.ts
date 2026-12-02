@@ -11,7 +11,7 @@
 //     results are reduced to a schema summary (tool name, success/error,
 //     latency) — never raw holdings/positions/cash/account ids (spec §60).
 //   - full: complete trace, still credential-redacted. Explicit opt-in only.
-import type { PrivacyLevel, ToolCallRecord } from '@finagent/core';
+import type { PrivacyLevel, ToolCallRecord } from '@marketlens/core';
 import { redact as redactText } from '../diagnostics/redact.ts';
 
 const REDACTED = '[REDACTED]';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { EvidenceRef, ResearchReport } from '@finagent/core';
+import type { EvidenceRef, ResearchReport } from '@marketlens/core';
 import type { JudgeClient } from '../evaluation/judge-client.ts';
 import { buildReportEvidenceBundle } from '../evidence/contract.ts';
 import {

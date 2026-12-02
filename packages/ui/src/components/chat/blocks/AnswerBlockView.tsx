@@ -1,6 +1,6 @@
 import React from 'react';
-import { parseAnswerBlock } from '@finagent/core';
-import type { AnswerBlock } from '@finagent/core';
+import { parseAnswerBlock } from '@marketlens/core';
+import type { AnswerBlock } from '@marketlens/core';
 import { AnswerBlockInvalid, AnswerBlockLoading } from './AnswerBlockFrame';
 import { ComparisonTableBlockView } from './ComparisonTableBlockView';
 import { DataTableBlockView } from './DataTableBlockView';

@@ -1,4 +1,4 @@
-import type { ApiError } from '@finagent/core';
+import type { ApiError } from '@marketlens/core';
 
 export function toApiError(error: unknown): ApiError {
   if (isErrorWithCode(error)) {
@@ -29,9 +29,9 @@ export function createCodeError(code: string, message: string, action?: string) 
   return error;
 }
 
-// Runtime-infrastructure classification lives on @finagent/core (shared by the
+// Runtime-infrastructure classification lives on @marketlens/core (shared by the
 // run manager and the renderer atoms); re-export here for shared-internal use.
-export { isRuntimeInfraCode } from '@finagent/core';
+export { isRuntimeInfraCode } from '@marketlens/core';
 
 function isErrorWithCode(error: unknown): error is Error & { code: string; action?: string } {
   return error instanceof Error && typeof (error as { code?: unknown }).code === 'string';

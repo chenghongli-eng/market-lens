@@ -11,7 +11,7 @@ import { PiRpcClient } from './pi-rpc-client.ts';
  *      tab; it is `null` whenever the tail is empty.
  *   2. `PiRuntimeAdapter.isOptionalExtensionFailure()` — it greps the tail for
  *      a broken optional-extension signature before degrading the run to the
- *      Finagent core extension (V8.1 §37).
+ *      MarketLens core extension (V8.1 §37).
  *
  * A real Pi runtime terminates every diagnostic with "\n", so the tail must
  * retain newline-terminated lines. Keeping only the unterminated remainder of

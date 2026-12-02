@@ -8,7 +8,7 @@ import {
   watchlistMarketSourceAtom,
   watchlistQuotesAreDemoAtom,
 } from './quoteAtoms';
-import type { Quote } from '@finagent/core';
+import type { Quote } from '@marketlens/core';
 import { fallbackClient } from '../client';
 
 function quote(ts: number): Quote {

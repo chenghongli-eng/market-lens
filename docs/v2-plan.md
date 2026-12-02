@@ -1,4 +1,4 @@
-# Folio V2 — AI-native Finance Workbench: Historical Plan (superseded)
+# MarketLens V2 — AI-native Finance Workbench: Historical Plan (superseded)
 
 ## Research findings (verified against real installs)
 
@@ -11,7 +11,7 @@
   `get_available_thinking_levels` NOT supported in 0.73.1 (Unknown command) → derive levels from
   `model.thinkingLevelMap` keys with non-null values + `off`.
   Custom providers: extension `registerProvider(name, {api, baseUrl, apiKey, models:[...]})` —
-  full model replacement, immediate effect, Folio-owned (does not touch user's global pi config).
+  full model replacement, immediate effect, MarketLens-owned (does not touch user's global pi config).
 - **Longbridge CLI 0.17.0**: `quote`, `static` (name, total_shares, eps, dividend, currency,
   exchange), `calc-index` (pe/pb/dps_rate/total_market_value/turnover_rate), `market-status`,
   `kline`, `intraday`, `news`, `valuation`, `portfolio`, `positions` — all JSON-capable.
@@ -30,12 +30,12 @@
    the API to new whitelisted `llm:*` IPC channels.
 4. **Credentials**: encrypted at rest in Electron main via `safeStorage`
    (`userData/credentials.json`). Secrets flow: renderer (input only) → IPC → CredentialStore →
-   decrypt at Pi spawn → env `FINAGENT_PROVIDER_OVERRIDES` → pi-extension `registerProvider`.
+   decrypt at Pi spawn → env `MARKETLENS_PROVIDER_OVERRIDES` → pi-extension `registerProvider`.
    Secrets never cross to the renderer and are redacted in logs/errors/traces.
 5. **Skills**: SkillHub V2 package loader (SKILL.md + references/ + scripts/ + assets/) with path
    safety. Progressive loading: compact metadata index goes into the system prompt at run start;
    the agent loads SKILL.md/references on demand through the `read_skill_resource` Pi tool backed
-   by `FINAGENT_SKILLS_DIR` (repo `skills/` dir, vendored from longbridge/skills).
+   by `MARKETLENS_SKILLS_DIR` (repo `skills/` dir, vendored from longbridge/skills).
 6. **Chart**: klinecharts behind `FinancialKLineChart` + `klineAdapter` (FinancialBar + MA/EMA).
    Race safety: request sequence guard, stale responses dropped.
 

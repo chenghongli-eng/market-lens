@@ -2,7 +2,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
- * Resolves Folio's runtime resource paths in both dev and packaged modes.
+ * Resolves MarketLens's runtime resource paths in both dev and packaged modes.
  *
  * - Dev: everything resolves under the repository root, discovered from the
  *   location of this module (`import.meta.url`) — never from `process.cwd()` —
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
  *   and the bundled Pi extension.
  *
  * Shared code must not import Electron, so "packaged" is detected by a flag
- * the packaged main process sets (`FINAGENT_PACKAGED=1`, set only when
+ * the packaged main process sets (`MARKETLENS_PACKAGED=1`, set only when
  * `app.isPackaged` is true) combined with `process.resourcesPath` actually
  * pointing at a directory named `Resources` (macOS) or `resources` (Windows /
  * Linux). In dev, Electron also has a resources directory, so the env flag is the
@@ -32,11 +32,11 @@ function repoRootFromHere(): string {
   return resolve(here, ...new Array<string>(REPO_ROOT_OFFSET).fill('..'));
 }
 
-/** True when running inside a packaged Folio app (not the dev source tree). */
+/** True when running inside a packaged MarketLens app (not the dev source tree). */
 export function isPackaged(): boolean {
   const resourcesPath = readResourcesPath();
   return (
-    process.env.FINAGENT_PACKAGED === '1' &&
+    process.env.MARKETLENS_PACKAGED === '1' &&
     typeof resourcesPath === 'string' &&
     resourcesPath.length > 0 &&
     basename(resourcesPath).toLowerCase() === 'resources'
@@ -56,14 +56,14 @@ export function getSkillsDir(): string {
 /**
  * Entry file for the Pi extension.
  *
- * - Dev: the TypeScript source at `.pi/extensions/finagent/index.ts`.
- * - Packaged: the self-contained bundle shipped to `extensions/finagent/index.js`
+ * - Dev: the TypeScript source at `.pi/extensions/marketlens/index.ts`.
+ * - Packaged: the self-contained bundle shipped to `extensions/marketlens/index.js`
  *   under `process.resourcesPath`.
  */
 export function getPiExtensionEntry(): string {
   return isPackaged()
-    ? join(getRuntimeRoot(), 'extensions', 'finagent', 'index.js')
-    : join(getRuntimeRoot(), '.pi', 'extensions', 'finagent', 'index.ts');
+    ? join(getRuntimeRoot(), 'extensions', 'marketlens', 'index.js')
+    : join(getRuntimeRoot(), '.pi', 'extensions', 'marketlens', 'index.ts');
 }
 
 /**
@@ -82,7 +82,7 @@ export function getLangSmithExtensionEntry(): string {
 
 /**
  * All bundled Pi extensions, in load order. `extra` paths are appended after
- * the Finagent extension (V7 §6-7): the runtime loads them all via repeated
+ * the MarketLens extension (V7 §6-7): the runtime loads them all via repeated
  * `--extension` flags.
  */
 export function listBundledPiExtensions(extra: string[] = []): string[] {

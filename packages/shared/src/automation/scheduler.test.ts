@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { spawnSync } from 'node:child_process'
-import type { AutomationRule } from '@finagent/core'
+import type { AutomationRule } from '@marketlens/core'
 import {
   DEFAULT_BRIEF_HOUR,
   isDueAt,

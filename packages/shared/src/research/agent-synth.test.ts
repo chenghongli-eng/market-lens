@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { ResearchSynthesis, ResearchSynthesisInput } from '@finagent/core';
+import type { ResearchSynthesis, ResearchSynthesisInput } from '@marketlens/core';
 import { createAgentSynthesizer, parseSynthesisJson } from './agent-synth.ts';
 
 const VALID: ResearchSynthesis = {

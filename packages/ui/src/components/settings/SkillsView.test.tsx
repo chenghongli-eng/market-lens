@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { ApiResult } from '@finagent/core';
+import type { ApiResult } from '@marketlens/core';
 import {
   fallbackClient,
-  FinagentClientProvider,
-  type FinagentClient,
+  MarketLensClientProvider,
+  type MarketLensClient,
   type SkillListItem,
 } from '../../client';
 import { installHappyDom } from '../../test/setupHappyDom';
@@ -49,7 +49,7 @@ const FIXTURE: SkillListItem = {
   tier: 'read',
 };
 
-function clientWith(overrides: Partial<FinagentClient['skills']>): FinagentClient {
+function clientWith(overrides: Partial<MarketLensClient['skills']>): MarketLensClient {
   return {
     ...fallbackClient,
     skills: {
@@ -63,15 +63,15 @@ function clientWith(overrides: Partial<FinagentClient['skills']>): FinagentClien
   };
 }
 
-async function renderSkillsView(client: FinagentClient) {
+async function renderSkillsView(client: MarketLensClient) {
   const container = document.createElement('div');
   document.body.appendChild(container);
   const root = createRoot(container);
   await act(async () => {
     root.render(
-      <FinagentClientProvider client={client}>
+      <MarketLensClientProvider client={client}>
         <SkillsView />
-      </FinagentClientProvider>
+      </MarketLensClientProvider>
     );
   });
   return { container, root };

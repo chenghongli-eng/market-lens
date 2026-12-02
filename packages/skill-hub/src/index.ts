@@ -14,7 +14,7 @@ import { mkdir, readFile, readdir, realpath, stat, writeFile } from 'node:fs/pro
 import type { Dirent } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, relative, resolve, sep } from 'node:path';
-import type { Skill } from '@finagent/core';
+import type { Skill } from '@marketlens/core';
 
 
 export interface SkillHubConfig {
@@ -74,8 +74,8 @@ export class SkillHub {
   constructor(config: Partial<SkillHubConfig> = {}) {
     this.config = {
       skillsDirectory:
-        config.skillsDirectory ?? join(homedir(), '.finagent', 'skills'),
-      stateFile: config.stateFile ?? join(homedir(), '.finagent', 'skills-state.json'),
+        config.skillsDirectory ?? join(homedir(), '.marketlens', 'skills'),
+      stateFile: config.stateFile ?? join(homedir(), '.marketlens', 'skills-state.json'),
     };
   }
 
@@ -443,5 +443,5 @@ export function basenameWithoutExtension(path: string): string {
 
 // Skill readiness: per-skill capability requirement map (see capability-map.ts).
 export { skillCapabilityMap } from './capability-map.ts';
-export type { CapabilityId, SkillCapabilityRequirements } from '@finagent/core';
-export type { SkillReadiness, SkillReadinessStatus } from '@finagent/core';
+export type { CapabilityId, SkillCapabilityRequirements } from '@marketlens/core';
+export type { SkillReadiness, SkillReadinessStatus } from '@marketlens/core';

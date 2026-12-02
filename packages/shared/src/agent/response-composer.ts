@@ -1,4 +1,4 @@
-import type { AgentResponse, AgentSessionSnapshot, ToolCallRecord } from '@finagent/core';
+import type { AgentResponse, AgentSessionSnapshot, ToolCallRecord } from '@marketlens/core';
 import type { FinanceToolName, FinanceToolResult } from './finance-tool-registry.ts';
 
 export function composeToolResponse(

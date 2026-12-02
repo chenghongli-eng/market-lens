@@ -1,7 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import type { EvaluationSettings, LangfuseConnectionStatus, LangSmithConnectionStatus } from '@finagent/core';
-import { fallbackClient, FinagentClientProvider, type EvaluationChannel, type FinagentClient } from '../../../packages/ui/src/client';
+import type { EvaluationSettings, LangfuseConnectionStatus, LangSmithConnectionStatus } from '@marketlens/core';
+import { fallbackClient, MarketLensClientProvider, type EvaluationChannel, type MarketLensClient } from '../../../packages/ui/src/client';
 import { I18nProvider } from '../../../packages/ui/src/i18n/I18nProvider';
 import { EvaluationSettingsTab } from '../../../packages/ui/src/components/settings/EvaluationSettingsTab';
 import { TooltipProvider } from '../../../packages/ui/src/components/ui/tooltip';
@@ -11,7 +11,7 @@ function mockClient(
   settings: EvaluationSettings,
   langfuse: LangfuseConnectionStatus,
   connection: LangSmithConnectionStatus = { connected: false, configured: false }
-): FinagentClient {
+): MarketLensClient {
   return {
     ...fallbackClient,
     evaluation: {
@@ -23,7 +23,7 @@ function mockClient(
 
 const connectedSettings: EvaluationSettings = {
   tracingEnabled: false,
-  langsmithProject: 'folio-agent',
+  langsmithProject: 'marketlens-agent',
   langsmithEndpoint: '',
   langfuseTracingEnabled: true,
   langfuseHost: 'https://cloud.langfuse.com',
@@ -48,7 +48,7 @@ const Preview: React.FC = () => (
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/44">
           Settings → Evaluation · Langfuse connected
         </p>
-        <FinagentClientProvider
+        <MarketLensClientProvider
           client={mockClient(connectedSettings, {
             connected: true,
             configured: true,
@@ -61,13 +61,13 @@ const Preview: React.FC = () => (
               <EvaluationSettingsTab />
             </TooltipProvider>
           </I18nProvider>
-        </FinagentClientProvider>
+        </MarketLensClientProvider>
       </section>
       <section data-preview="langfuse-empty">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/44">
           Settings → Evaluation · Langfuse not configured
         </p>
-        <FinagentClientProvider
+        <MarketLensClientProvider
           client={mockClient(emptySettings, { connected: false, configured: false })}
         >
           <I18nProvider>
@@ -75,7 +75,7 @@ const Preview: React.FC = () => (
               <EvaluationSettingsTab />
             </TooltipProvider>
           </I18nProvider>
-        </FinagentClientProvider>
+        </MarketLensClientProvider>
       </section>
     </div>
   </div>

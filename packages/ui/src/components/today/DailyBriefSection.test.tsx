@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import type { AutomationRule } from '@finagent/core'
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client'
+import type { AutomationRule } from '@marketlens/core'
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client'
 import type { DailyBrief } from '../../client/automation'
 import { installHappyDom } from '../../test/setupHappyDom'
 import { makeTestI18n, I18nextProvider } from '../../test/i18nTest'
@@ -44,7 +44,7 @@ const BRIEF: DailyBrief = {
   quiet: { count: 3, message: '3 monitored securities: no material change' },
 }
 
-function clientWithBrief(brief: DailyBrief | null): FinagentClient {
+function clientWithBrief(brief: DailyBrief | null): MarketLensClient {
   return {
     ...fallbackClient,
     automation: {
@@ -55,7 +55,7 @@ function clientWithBrief(brief: DailyBrief | null): FinagentClient {
       listRuns: async () => ({ ok: true, data: [] }),
       buildBrief: async () => (brief === null ? { ok: false, error: { code: 'NONE', message: 'missing' } } : { ok: true, data: brief }),
     },
-  } as unknown as FinagentClient
+  } as unknown as MarketLensClient
 }
 
 async function flushAsync(rounds = 5): Promise<void> {
@@ -68,7 +68,7 @@ async function flushAsync(rounds = 5): Promise<void> {
   }
 }
 
-function render(client: FinagentClient): { container: HTMLDivElement; root: Root } {
+function render(client: MarketLensClient): { container: HTMLDivElement; root: Root } {
   const container = document.createElement('div')
   document.body.appendChild(container)
   const root = createRoot(container)
@@ -82,9 +82,9 @@ describe('DailyBriefSection', () => {
     await act(async () => {
       root.render(
         <I18nextProvider i18n={makeTestI18n('en-US')}>
-          <FinagentClientProvider client={clientWithBrief(BRIEF)}>
+          <MarketLensClientProvider client={clientWithBrief(BRIEF)}>
             <DailyBriefSection onManage={() => undefined} />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         </I18nextProvider>
       )
     })
@@ -111,9 +111,9 @@ describe('DailyBriefSection', () => {
     await act(async () => {
       root.render(
         <I18nextProvider i18n={makeTestI18n('en-US')}>
-          <FinagentClientProvider client={clientWithBrief(BRIEF)}>
+          <MarketLensClientProvider client={clientWithBrief(BRIEF)}>
             <DailyBriefSection onManage={() => undefined} />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         </I18nextProvider>
       )
     })
@@ -140,9 +140,9 @@ describe('DailyBriefSection', () => {
     await act(async () => {
       root.render(
         <I18nextProvider i18n={makeTestI18n('en-US')}>
-          <FinagentClientProvider client={fallbackClient}>
+          <MarketLensClientProvider client={fallbackClient}>
             <DailyBriefSection onManage={() => undefined} />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         </I18nextProvider>
       )
     })
@@ -174,9 +174,9 @@ describe('DailyBriefSection', () => {
     await act(async () => {
       root.render(
         <I18nextProvider i18n={makeTestI18n('en-US')}>
-          <FinagentClientProvider client={clientWithBrief(quiet)}>
+          <MarketLensClientProvider client={clientWithBrief(quiet)}>
             <DailyBriefSection onManage={() => undefined} />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         </I18nextProvider>
       )
     })

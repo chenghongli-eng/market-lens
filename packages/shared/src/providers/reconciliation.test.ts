@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import type { ProviderResult } from '@finagent/core';
-import { reconcileProviderResults } from '@finagent/core';
+import type { ProviderResult } from '@marketlens/core';
+import { reconcileProviderResults } from '@marketlens/core';
 
 const policy = { version: 'financial-facts.v1', relativeTolerance: 0.03 };
 const result = (providerId: string, value: number): ProviderResult<{ value: number }> => ({

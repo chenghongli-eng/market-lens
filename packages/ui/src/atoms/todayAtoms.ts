@@ -1,5 +1,5 @@
 import { atom } from 'jotai'
-import type { CalendarEvent, InvestmentThesis, Quote } from '@finagent/core'
+import type { CalendarEvent, InvestmentThesis, Quote } from '@marketlens/core'
 import { quoteCacheAtomFamily, watchlistAtom } from './quoteAtoms'
 
 /**

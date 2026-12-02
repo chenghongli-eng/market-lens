@@ -1,4 +1,4 @@
-# Folio V4 — Release Gates
+# MarketLens V4 — Release Gates
 
 Release pipeline: `internal` → `beta` → `stable`. V4 ships the first **Beta**
 candidate. Gates are enforced by `bun run release:check` (or CI step) before a
@@ -35,7 +35,7 @@ requires (see rules below). All levels must be green before a release tag.
 - Runs on every iteration while a package is being changed.
 - **Subagent rule (spec §65):** a subagent runs ONLY `bun test packages/<pkg>`
   and `bunx tsc --noEmit` inside its own touched packages. NEVER repo-wide
-  gates, NEVER launches Electron/Folio, no formatters/linters.
+  gates, NEVER launches Electron/MarketLens, no formatters/linters.
 - Whole-repo variant: `bun run test:unit`.
 
 ### LEVEL 2 — Integration (repo-wide, in the working tree)
@@ -54,15 +54,15 @@ requires (see rules below). All levels must be green before a release tag.
 
 | What | Command |
 |---|---|
-| Golden path A–H | `FINAGENT_AGENT_PROVIDER=local bun run test:e2e` |
+| Golden path A–H | `MARKETLENS_AGENT_PROVIDER=local bun run test:e2e` |
 | Interaction contract sweep | `cd apps/electron && bun run test:interactions` |
 | Skills interactions | `cd apps/electron && bun run test:skills-interactions` |
 | Packaged app smoke | `bun run test:package-smoke` |
 | Fresh-install onboarding | `cd apps/electron && bun run test:fresh-install` |
 
 - Every harness launches the real Electron app **hidden**: it sets
-  `FINAGENT_E2E=1` and `FINAGENT_E2E_HIDDEN=1` in the spawn env.
-- **Hidden mode is real, not simulated (spec §61):** `FINAGENT_E2E_HIDDEN=1`
+  `MARKETLENS_E2E=1` and `MARKETLENS_E2E_HIDDEN=1` in the spawn env.
+- **Hidden mode is real, not simulated (spec §61):** `MARKETLENS_E2E_HIDDEN=1`
   only sets `show: false` on the BrowserWindow (see `createWindow` in
   apps/electron/src/main/index.ts). The window is still created, the renderer
   loads and runs, and `--remote-debugging-port` keeps exposing it to CDP — the
@@ -78,25 +78,25 @@ requires (see rules below). All levels must be green before a release tag.
 | Visible E2E (manual debugging) | `bun run test:e2e:visible` |
 | Release gate suite | `bun run test:release` → `bun run release:check` |
 
-- `FINAGENT_E2E_VISIBLE=1` forces the window on for manual debugging only;
-  it takes precedence over `FINAGENT_E2E_HIDDEN=1`. Automated runs must stay
+- `MARKETLENS_E2E_VISIBLE=1` forces the window on for manual debugging only;
+  it takes precedence over `MARKETLENS_E2E_HIDDEN=1`. Automated runs must stay
   hidden.
 - **Release rule (spec §67):** `release:check` → package →
-  `test:package-smoke` + `test:fresh-install` against the packaged Folio.app
+  `test:package-smoke` + `test:fresh-install` against the packaged MarketLens.app
   before a tag may be cut.
 
 ### E2E flag contract
 
 | Flag | Set by | Effect |
 |---|---|---|
-| `FINAGENT_E2E=1` | every harness (spawn env) | Marks the process as an E2E harness run. Contract: main-process code MAY use it to distinguish test runs from real usage; today it carries no behavioral effect — hidden/visible is controlled by the two flags below. |
-| `FINAGENT_E2E_HIDDEN=1` | every harness (spawn env) | BrowserWindow created with `show: false` — renderer + CDP fully functional, nothing on screen. Default for all automated harnesses. |
-| `FINAGENT_E2E_VISIBLE=1` | manual debugging only | Forces the window visible even with `FINAGENT_E2E_HIDDEN=1` (visible = `VISIBLE==='1' || HIDDEN!=='1'`). Never set by automated runs. |
-| `FINAGENT_E2E_KEEP_OPEN=1` | debugging only | Harness does NOT kill the app when it finishes; it prints `KEEP_OPEN` + the CDP port and leaves the app running so you can attach. **NEVER set in automated runs or CI** (see caveat). |
+| `MARKETLENS_E2E=1` | every harness (spawn env) | Marks the process as an E2E harness run. Contract: main-process code MAY use it to distinguish test runs from real usage; today it carries no behavioral effect — hidden/visible is controlled by the two flags below. |
+| `MARKETLENS_E2E_HIDDEN=1` | every harness (spawn env) | BrowserWindow created with `show: false` — renderer + CDP fully functional, nothing on screen. Default for all automated harnesses. |
+| `MARKETLENS_E2E_VISIBLE=1` | manual debugging only | Forces the window visible even with `MARKETLENS_E2E_HIDDEN=1` (visible = `VISIBLE==='1' || HIDDEN!=='1'`). Never set by automated runs. |
+| `MARKETLENS_E2E_KEEP_OPEN=1` | debugging only | Harness does NOT kill the app when it finishes; it prints `KEEP_OPEN` + the CDP port and leaves the app running so you can attach. **NEVER set in automated runs or CI** (see caveat). |
 
 ### KEEP_OPEN caveat (spec §63)
 
-`FINAGENT_E2E_KEEP_OPEN=1` is a debugging escape hatch: the harness skips its
+`MARKETLENS_E2E_KEEP_OPEN=1` is a debugging escape hatch: the harness skips its
 final kill, prints `KEEP_OPEN CDP port <port>` and exits, leaving the app
 running (hidden window + CDP still up). Automated runs — CI, `release:check`,
 `test:e2e`, `test:e2e:visible`, `test:package-smoke`, `test:fresh-install` —
@@ -111,7 +111,7 @@ CDP port on the next run. To clean up a kept-open instance:
 | Unit/integration | `bun run test:unit` | 0 fail |
 | Typecheck | `bun run typecheck` | clean |
 | Build | `bun run build` | clean (renderer + preload + main + extension) |
-| Electron E2E | `FINAGENT_AGENT_PROVIDER=local bun run test:e2e` | golden path A–H green |
+| Electron E2E | `MARKETLENS_AGENT_PROVIDER=local bun run test:e2e` | golden path A–H green |
 | Packaged smoke | `bun run test:package-smoke` | green (from outside repo) |
 | Fresh-install E2E | clean `userData`, no repo, onboarding → workbench → quote → portfolio → skills → research → thesis → alert → restart | green |
 | Interaction audit | Playwright button-contract suite | every control: behavior OR disabled OR removed |

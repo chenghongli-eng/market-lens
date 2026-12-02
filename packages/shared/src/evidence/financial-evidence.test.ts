@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { ToolCall } from '@finagent/core';
+import type { ToolCall } from '@marketlens/core';
 import {
   buildFinancialEvidence,
   computeEnvelopeId,
@@ -36,7 +36,7 @@ describe('buildFinancialEvidence', () => {
     expect(first.id).toBe(second.id);
     expect(first).toMatchObject({
       schemaVersion: 'financial-evidence/v1',
-      normalizationVersion: 'folio-normalization/v1',
+      normalizationVersion: 'marketlens-normalization/v1',
       provider: 'longbridge',
       instrumentId: 'AAPL.US',
       capabilityId: 'market.quote',
@@ -49,7 +49,7 @@ describe('buildFinancialEvidence', () => {
       unit: 'price',
       currency: 'USD',
     });
-    expect(first.lineage.at(-1)?.version).toBe('folio-normalization/v1');
+    expect(first.lineage.at(-1)?.version).toBe('marketlens-normalization/v1');
   });
 
   it('keeps 6-digit A-share symbol arguments as the instrument id', () => {

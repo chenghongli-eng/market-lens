@@ -2,15 +2,15 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Provider, createStore } from 'jotai'
-import type { AlertTriggerEvent, PortfolioSnapshot, Quote } from '@finagent/core'
+import type { AlertTriggerEvent, PortfolioSnapshot, Quote } from '@marketlens/core'
 import {
   formatCurrency,
   formatShortDate,
   i18nCurrentLocale,
   i18nSetCurrentLocale,
   type SupportedLocale,
-} from '@finagent/i18n'
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client'
+} from '@marketlens/i18n'
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client'
 import { installHappyDom } from '../../test/setupHappyDom'
 import { makeTestI18n, I18nextProvider } from '../../test/i18nTest'
 import { TodayView } from './TodayView'
@@ -59,7 +59,7 @@ function makeQuote(symbol: string, changePercent: number): Quote {
   }
 }
 
-function clientWithPortfolio(): FinagentClient {
+function clientWithPortfolio(): MarketLensClient {
   return {
     ...fallbackClient,
     market: {
@@ -103,7 +103,7 @@ describe('TodayView', () => {
         root.render(
           <I18nextProvider i18n={i18n}>
             <Provider store={store}>
-              <FinagentClientProvider client={client}><TodayView /></FinagentClientProvider>
+              <MarketLensClientProvider client={client}><TodayView /></MarketLensClientProvider>
             </Provider>
           </I18nextProvider>
         )
@@ -126,9 +126,9 @@ describe('TodayView', () => {
     await act(async () => {
       root.render(
         <I18nextProvider i18n={makeTestI18n('en-US')}>
-          <FinagentClientProvider client={clientWithPortfolio()}>
+          <MarketLensClientProvider client={clientWithPortfolio()}>
             <TodayView />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         </I18nextProvider>
       )
     })
@@ -139,7 +139,7 @@ describe('TodayView', () => {
     expect(text).toContain('Portfolio')
     expect(text).toContain('Watchlist movers')
     // Real portfolio value renders through the currency formatter — the same
-    // one the PortfolioCard uses (@finagent/i18n formatCurrency, locale
+    // one the PortfolioCard uses (@marketlens/i18n formatCurrency, locale
     // pinned to the i18n default). Comparing against lib/money's
     // system-locale formatMoney made this assertion host-dependent
     // ("US$12,345.67" on zh-CN Windows vs "$12,345.67" in the card).
@@ -165,9 +165,9 @@ describe('TodayView', () => {
     await act(async () => {
       root.render(
         <I18nextProvider i18n={makeTestI18n('zh-CN')}>
-          <FinagentClientProvider client={clientWithPortfolio()}>
+          <MarketLensClientProvider client={clientWithPortfolio()}>
             <TodayView />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         </I18nextProvider>
       )
     })
@@ -239,7 +239,7 @@ describe('TodayView', () => {
         root.render(
           <I18nextProvider i18n={makeTestI18n(locale)}>
             <Provider store={store}>
-              <FinagentClientProvider client={client}><TodayView /></FinagentClientProvider>
+              <MarketLensClientProvider client={client}><TodayView /></MarketLensClientProvider>
             </Provider>
           </I18nextProvider>
         )

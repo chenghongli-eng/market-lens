@@ -1,4 +1,4 @@
-import type { EvidenceBundle, ResearchReport, ResearchRunSummary, ResearchStance } from '@finagent/core';
+import type { EvidenceBundle, ResearchReport, ResearchRunSummary, ResearchStance } from '@marketlens/core';
 import { buildReportEvidenceBundle, isEvidenceBundle } from '../evidence/contract.ts';
 import type { JsonFileStore } from '../storage/json-file-store.ts';
 import { createCodeError } from '../agent/errors.ts';

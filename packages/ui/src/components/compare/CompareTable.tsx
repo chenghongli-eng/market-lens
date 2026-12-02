@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Comparison } from '@finagent/core';
+import type { Comparison } from '@marketlens/core';
 import {
   metricDefinitionForRow,
   type CompareMetricId,

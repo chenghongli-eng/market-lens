@@ -6,10 +6,10 @@
  * notifications, and dialogs. Persisted once, read on every boot — a set
  * locale survives restart without relying on web storage.
  */
-import type { AppPreferencesSnapshot, LocalePreferenceStorage } from '@finagent/core';
-import { isLocalePreference, resolveLocale, type LocalePreference } from '@finagent/i18n';
-import { createCodeError } from '@finagent/shared';
-import { JsonFileStore } from '@finagent/shared';
+import type { AppPreferencesSnapshot, LocalePreferenceStorage } from '@marketlens/core';
+import { isLocalePreference, resolveLocale, type LocalePreference } from '@marketlens/i18n';
+import { createCodeError } from '@marketlens/shared';
+import { JsonFileStore } from '@marketlens/shared';
 
 const FILE = 'app-preferences.json';
 

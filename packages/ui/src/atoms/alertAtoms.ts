@@ -1,6 +1,6 @@
 import { atom } from 'jotai';
-import type { AlertRule, AlertRuleType, AlertTriggerEvent } from '@finagent/core';
-import type { FinagentClient } from '../client';
+import type { AlertRule, AlertRuleType, AlertTriggerEvent } from '@marketlens/core';
+import type { MarketLensClient } from '../client';
 import { loadAlertEvents, loadAlertRules, saveAlertRules } from '../client/alerts';
 import { currencyForSymbol, formatMoney } from '../lib/money';
 
@@ -117,7 +117,7 @@ export function ruleSummary(rule: AlertRule): string {
 }
 
 /** Load rules + recent events from the (defensive) client channel. */
-export const loadAlertsAtom = atom(null, async (_get, set, client: FinagentClient) => {
+export const loadAlertsAtom = atom(null, async (_get, set, client: MarketLensClient) => {
   set(alertStateAtom, (state) => ({ ...state, loading: true, error: null }));
   try {
     const rules = await loadAlertRules(client);
@@ -134,7 +134,7 @@ export const loadAlertsAtom = atom(null, async (_get, set, client: FinagentClien
 
 export const addAlertAtom = atom(
   null,
-  async (get, set, input: { client: FinagentClient; rule: AlertRule }) => {
+  async (get, set, input: { client: MarketLensClient; rule: AlertRule }) => {
     const rules = [...get(alertStateAtom).rules, input.rule];
     set(alertStateAtom, (state) => ({ ...state, rules }));
     await saveAlertRules(input.client, rules);
@@ -143,7 +143,7 @@ export const addAlertAtom = atom(
 
 export const removeAlertAtom = atom(
   null,
-  async (get, set, input: { client: FinagentClient; ruleId: string }) => {
+  async (get, set, input: { client: MarketLensClient; ruleId: string }) => {
     const rules = get(alertStateAtom).rules.filter((rule) => rule.id !== input.ruleId);
     set(alertStateAtom, (state) => ({ ...state, rules }));
     await saveAlertRules(input.client, rules);
@@ -152,7 +152,7 @@ export const removeAlertAtom = atom(
 
 export const toggleAlertAtom = atom(
   null,
-  async (get, set, input: { client: FinagentClient; ruleId: string }) => {
+  async (get, set, input: { client: MarketLensClient; ruleId: string }) => {
     const rules = get(alertStateAtom).rules.map((rule) =>
       rule.id === input.ruleId ? { ...rule, enabled: !rule.enabled } : rule
     );

@@ -1,4 +1,4 @@
-import type { FinanceCapability } from '@finagent/core';
+import type { FinanceCapability } from '@marketlens/core';
 import type { CapabilityFetchers } from '../fetchers.ts';
 import { defaultCapabilityFetchers } from '../fetchers.ts';
 import { createMarketQuoteCapability } from './market-quote.ts';

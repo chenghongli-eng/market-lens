@@ -9,7 +9,7 @@ let encryptionAvailable = true;
 
 mock.module('electron', () => ({
   app: {
-    getPath: () => '/tmp/finagent-test',
+    getPath: () => '/tmp/marketlens-test',
   },
   safeStorage: {
     isEncryptionAvailable: () => encryptionAvailable,

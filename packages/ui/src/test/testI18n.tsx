@@ -1,6 +1,6 @@
 import React from 'react';
 import { I18nextProvider } from 'react-i18next';
-import { createSyncI18n, type I18nInstance } from '@finagent/i18n';
+import { createSyncI18n, type I18nInstance } from '@marketlens/i18n';
 
 /**
  * Renderer test i18n helper. Wraps a component so `useTranslation` resolves

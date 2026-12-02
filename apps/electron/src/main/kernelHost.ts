@@ -70,9 +70,9 @@ import type {
   ToolCall,
   ToolCallRecord,
   TraceReference,
-} from '@finagent/core';
-import { DEFAULT_INSTRUMENT_CATALOG, InstrumentResolver, STRATEGY_IDS } from '@finagent/core';
-import { isLocalePreference } from '@finagent/i18n';
+} from '@marketlens/core';
+import { DEFAULT_INSTRUMENT_CATALOG, InstrumentResolver, STRATEGY_IDS } from '@marketlens/core';
+import { isLocalePreference } from '@marketlens/i18n';
 import { createAppPreferencesService, type AppPreferencesService } from './app-preferences.ts';
 import { buildImpactPrompt, buildRiskSummaryPrompt, buildSynthesisPrompt } from './research-prompts.ts';
 import {
@@ -144,7 +144,7 @@ import {
   serializeLangfuseCredential,
   scoresFromAgentRun,
   scoresFromResearchReport,
-  currentFolioVersion,
+  currentMarketLensVersion,
   EvaluationRedactor,
   PiRuntimeAdapter,
   sanitizeSettings,
@@ -161,7 +161,7 @@ import {
   type StreamReplayResult,
   type WatchlistQuote,
   withDemoDataFallback,
-} from '@finagent/shared';
+} from '@marketlens/shared';
 import {
   LongbridgeBrokerAccountProvider,
   LongbridgeFinancialDataProvider,
@@ -170,8 +170,8 @@ import {
   testConnection as longbridgeTestConnection,
   type LongbridgeExec,
   type SpawnFn,
-} from '@finagent/shared/providers/longbridge';
-import { SkillHub, skillCapabilityMap } from '@finagent/skill-hub';
+} from '@marketlens/shared/providers/longbridge';
+import { SkillHub, skillCapabilityMap } from '@marketlens/skill-hub';
 import {
   getPiCwd,
   getPiExtensionEntry,
@@ -179,15 +179,15 @@ import {
   getRuntimeRoot,
   getSkillsDir,
   listBundledPiExtensions,
-} from '@finagent/shared/resources';
+} from '@marketlens/shared/resources';
 import {
   collectDiagnostics,
   ErrorLog,
   type DiagnosticsBundle,
   type FinancialProviderSummary,
-} from '@finagent/shared/diagnostics';
+} from '@marketlens/shared/diagnostics';
 import { CredentialStore, redactSecrets } from './credentialStore.ts';
-import { executeLongBridge } from '@finagent/longbridge-tools';
+import { executeLongBridge } from '@marketlens/longbridge-tools';
 
 /** Renderer-facing mirror of the Connections IPC contract (ui/client/connections.ts). */
 interface ConnectionEntry {
@@ -279,7 +279,7 @@ export class AgentKernelHost {
   private readonly kernel: AgentKernel;
   private readonly credentials: CredentialStore;
   private readonly skillHub: SkillHub;
-  /** Full Folio V3 capability registry: agent tools + UI + product workflows. */
+  /** Full MarketLens V3 capability registry: agent tools + UI + product workflows. */
   private readonly registry: CapabilityRegistry;
   private readonly executor: CapabilityExecutor;
   private readonly researchService: ResearchService;
@@ -326,9 +326,9 @@ export class AgentKernelHost {
     // Resource paths come from ResourceLocator: the repo root in dev, the app
     // Resources dir when packaged. The Pi runtime resolves its extension path
     // relative to the spawn cwd (getPiCwd), so both are wired through it.
-    // FINAGENT_PI_EXTENSION lets readDefaultPiArgs() supply the correct
+    // MARKETLENS_PI_EXTENSION lets readDefaultPiArgs() supply the correct
     // --extension without duplicating the default arg list.
-    process.env.FINAGENT_PI_EXTENSION = getPiExtensionEntry();
+    process.env.MARKETLENS_PI_EXTENSION = getPiExtensionEntry();
     this.credentials = new CredentialStore(join(app.getPath('userData'), 'credentials.json'));
     this.skillHub = new SkillHub({
       skillsDirectory: getSkillsDir(),
@@ -374,10 +374,10 @@ export class AgentKernelHost {
       resolve: (query, options) => this.instrumentResolver.resolve(query, options),
     });
     void this.hydrateInstrumentCatalog(userData);
-    // FINAGENT_DEMO_DATA=1: offline demo mode. When every real provider is
+    // MARKETLENS_DEMO_DATA=1: offline demo mode. When every real provider is
     // unavailable, built-in sample data answers instead; every surface built
     // on it labels its content with source 'demo' (DemoBadge).
-    const demoData = process.env.FINAGENT_DEMO_DATA === '1';
+    const demoData = process.env.MARKETLENS_DEMO_DATA === '1';
     const capabilityFetchers = demoData ? withDemoDataFallback(routerFetchers) : routerFetchers;
     this.marketData = new MarketDataService({ fetchers: capabilityFetchers });
     this.registry = createFullRegistry(capabilityFetchers);
@@ -703,7 +703,7 @@ export class AgentKernelHost {
   }
 
   // -------------------------------------------------------------------------
-  // Folio V3: capabilities, research, thesis, compare, alerts, portfolio risk
+  // MarketLens V3: capabilities, research, thesis, compare, alerts, portfolio risk
   // -------------------------------------------------------------------------
 
   /** Capability metadata for UI availability (schemas never cross IPC). */
@@ -896,7 +896,7 @@ export class AgentKernelHost {
   private async runAgentPrompt(content: string, signal?: AbortSignal, recovery?: ResearchSynthesisInput['recovery']): Promise<string> {
     // Keep synthesis runs out of the user's copilot history. The run still
     // uses the normal kernel/runtime contract, but its session is internal.
-    const session = await this.kernel.sessions.createSession('__folio_internal_research__');
+    const session = await this.kernel.sessions.createSession('__marketlens_internal_research__');
     let agentRunId: string | undefined;
     let cleanup = () => {};
     try {
@@ -978,7 +978,7 @@ export class AgentKernelHost {
     this.window?.webContents.send('alerts:triggered', event);
     if (Notification.isSupported()) {
       new Notification({
-        title: `Folio — ${event.title}`,
+        title: `MarketLens — ${event.title}`,
         body: event.message,
       }).show();
     }
@@ -1007,7 +1007,7 @@ export class AgentKernelHost {
     if (!api) {
       throw createCodeError(
         'LLM_UNAVAILABLE',
-        'The LLM control plane is only available with the Pi runtime. Set FINAGENT_AGENT_PROVIDER=pi-runtime.'
+        'The LLM control plane is only available with the Pi runtime. Set MARKETLENS_AGENT_PROVIDER=pi-runtime.'
       );
     }
     return api;
@@ -1278,7 +1278,7 @@ export class AgentKernelHost {
     return this.evaluationStore.listBaselines();
   }
 
-  /** V9.1: persisted trace-link lookup for a folio run id (reuses the store; no new correlation). */
+  /** V9.1: persisted trace-link lookup for a marketlens run id (reuses the store; no new correlation). */
   async getEvaluationTraceLink(input: unknown): Promise<{ runId: string; traceRef?: TraceReference; recordedAt?: number } | undefined> {
     const request = requireObject(input);
     const runId = requireString(request.runId, 'runId');
@@ -1461,8 +1461,8 @@ export class AgentKernelHost {
       await this.persistTraceLink(runId, ref);
     } else {
       ref = await this.traceCorrelation.recordRun({
-        folioRunId: runId,
-        folioSessionId: sessionId,
+        marketlensRunId: runId,
+        marketlensSessionId: sessionId,
         threadId,
         startedAt: pending.startedAt,
         completedAt: endedAt,
@@ -1488,7 +1488,7 @@ export class AgentKernelHost {
 
   private async persistTraceLink(
     runId: string,
-    ref: import('@finagent/core').TraceReference
+    ref: import('@marketlens/core').TraceReference
   ): Promise<void> {
     try {
       await this.evaluationStore.recordTraceLink({ runId, traceRef: ref, recordedAt: Date.now() });
@@ -1513,11 +1513,11 @@ export class AgentKernelHost {
     toolCalls: ToolCallRecord[];
     error?: ApiError;
     completed: boolean;
-  }): Promise<import('@finagent/core').TraceReference | undefined> {
+  }): Promise<import('@marketlens/core').TraceReference | undefined> {
     if (!this.langfuseBackend) return undefined;
     try {
       const ref = await this.langfuseBackend.exportAgentRun({
-        folioRunId: input.runId,
+        marketlensRunId: input.runId,
         sessionId: input.sessionId,
         threadId: input.threadId,
         startedAt: input.startedAt,
@@ -1527,11 +1527,11 @@ export class AgentKernelHost {
         toolCalls: input.toolCalls,
         error: input.error,
         metadata: {
-          folioRunId: input.runId,
-          folioSessionId: input.sessionId,
+          marketlensRunId: input.runId,
+          marketlensSessionId: input.sessionId,
           threadId: input.threadId,
           runKind: 'normal',
-          folioVersion: currentFolioVersion(),
+          marketlensVersion: currentMarketLensVersion(),
         },
       });
       if (ref.traceId) {
@@ -1554,7 +1554,7 @@ export class AgentKernelHost {
     }
   }
 
-  private async exportResearchTrace(result: import('@finagent/shared').ResearchRunResult): Promise<void> {
+  private async exportResearchTrace(result: import('@marketlens/shared').ResearchRunResult): Promise<void> {
     if (!this.langfuseBackend) {
       if (this.evaluationSettings.langfuseTracingEnabled) {
         mainErrorLog.push({
@@ -1569,7 +1569,7 @@ export class AgentKernelHost {
     try {
       const finishedAt = result.summary.finishedAt ?? Date.now();
       const ref = await this.langfuseBackend.exportResearchRun({
-        folioRunId: result.summary.id,
+        marketlensRunId: result.summary.id,
         startedAt: result.summary.startedAt,
         completedAt: finishedAt,
         symbol: result.summary.symbol,
@@ -1586,11 +1586,11 @@ export class AgentKernelHost {
           status: result.summary.completedCapabilities.includes(id) ? 'success' : 'unavailable',
         })),
         report: result.report,
-        model: this.evaluationSettings.langfuseTracingEnabled ? 'folio-synthesizer' : undefined,
+        model: this.evaluationSettings.langfuseTracingEnabled ? 'marketlens-synthesizer' : undefined,
         metadata: {
-          folioRunId: result.summary.id,
+          marketlensRunId: result.summary.id,
           runKind: 'normal',
-          folioVersion: currentFolioVersion(),
+          marketlensVersion: currentMarketLensVersion(),
           symbol: result.summary.symbol,
           strategyId: result.report?.strategyId,
         },
@@ -2622,7 +2622,7 @@ export class AgentKernelHost {
 
   // -------------------------------------------------------------------------
 
-  /** Runtime env for each Pi spawn: Folio-owned provider overrides + skills dir. */
+  /** Runtime env for each Pi spawn: MarketLens-owned provider overrides + skills dir. */
   private async buildRuntimeEnv(): Promise<NodeJS.ProcessEnv> {
     const overrides: Array<Record<string, unknown>> = [];
     const baseUrlEnv = process.env.ANTHROPIC_BASE_URL;
@@ -2645,11 +2645,11 @@ export class AgentKernelHost {
       overrides.push({ provider: info.provider, apiKey });
     }
     const env: NodeJS.ProcessEnv = {
-      FINAGENT_SKILLS_DIR: getSkillsDir(),
-      FINAGENT_PROVIDER_OVERRIDES: overrides.length > 0 ? JSON.stringify(overrides) : '',
-      // V7: the Finagent extension enforces tool-output privacy from this flag
+      MARKETLENS_SKILLS_DIR: getSkillsDir(),
+      MARKETLENS_PROVIDER_OVERRIDES: overrides.length > 0 ? JSON.stringify(overrides) : '',
+      // V7: the MarketLens extension enforces tool-output privacy from this flag
       // (spec §60) — always set so the level is unambiguous.
-      FINAGENT_PRIVACY_LEVEL: this.evaluationSettings.privacyLevel,
+      MARKETLENS_PRIVACY_LEVEL: this.evaluationSettings.privacyLevel,
     };
     // V7: LangSmith tracing env (spec §13). Config comes from safeStorage-backed
     // settings; the extension reads these at Pi process start, so toggling
@@ -2665,7 +2665,7 @@ export class AgentKernelHost {
           env.LANGSMITH_PI_ENDPOINT = this.evaluationSettings.langsmithEndpoint;
         }
         env.LANGSMITH_PI_METADATA = JSON.stringify({
-          app: 'folio',
+          app: 'marketlens',
           environment: 'production',
           privacyLevel: this.evaluationSettings.privacyLevel,
         });
@@ -2750,7 +2750,7 @@ export async function toIpcResult<T>(operation: () => Promise<T> | T): Promise<I
 }
 
 function readAgentProvider() {
-  const value = process.env.FINAGENT_AGENT_PROVIDER;
+  const value = process.env.MARKETLENS_AGENT_PROVIDER;
   return value === 'local' ? 'local' : 'pi-runtime';
 }
 
@@ -2767,7 +2767,7 @@ const spawnLongbridge: SpawnFn = (args, onStdout) => {
 };
 
 function readRequiredLlmEnvKeys() {
-  return process.env.FINAGENT_LLM_ENV_KEYS?.split(',')
+  return process.env.MARKETLENS_LLM_ENV_KEYS?.split(',')
     .map((key) => key.trim())
     .filter(Boolean) ?? [];
 }

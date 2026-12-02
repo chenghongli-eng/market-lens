@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { Kline } from '@finagent/core';
+import type { Kline } from '@marketlens/core';
 import {
   computeEMA,
   computeMA,

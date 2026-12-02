@@ -1,4 +1,4 @@
-// Folio V9 DOM audit — dumps visible structure (headings, buttons, empty/error
+// MarketLens V9 DOM audit — dumps visible structure (headings, buttons, empty/error
 // states, alerts) for each major view so UX can be reviewed textually.
 import { execSync, spawn } from 'node:child_process';
 import { seedLocale } from './seed-locale.mjs';
@@ -68,7 +68,7 @@ async function main() {
   seedLocale(userDataDir, 'en-US');
   const proc = spawn(electronBinary, [electronMain, `--remote-debugging-port=${cdpPort}`, '--no-sandbox'], {
     cwd: repoRoot, stdio: 'ignore',
-    env: { ...process.env, FINAGENT_AGENT_PROVIDER: 'local', FINAGENT_FORCE_PROD_LOAD: '1', FINAGENT_E2E: '1', FINAGENT_E2E_HIDDEN: '1', FINAGENT_USER_DATA_DIR: userDataDir },
+    env: { ...process.env, MARKETLENS_AGENT_PROVIDER: 'local', MARKETLENS_FORCE_PROD_LOAD: '1', MARKETLENS_E2E: '1', MARKETLENS_E2E_HIDDEN: '1', MARKETLENS_USER_DATA_DIR: userDataDir },
   });
   const report = {};
   let browser;

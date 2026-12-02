@@ -1,7 +1,7 @@
 /**
  * Currency-aware money formatting (spec §17) — thin compatibility layer.
  *
- * Every formatter delegates to the @finagent/i18n formatters (spec §52-59)
+ * Every formatter delegates to the @marketlens/i18n formatters (spec §52-59)
  * so the active UI locale controls presentation (issue #86): the OS locale
  * no longer participates, and one view can never mix `US$1,234.56` and
  * `$1,234.56` for the same currency. Unknown currencies fall back to a
@@ -12,14 +12,14 @@ import {
   formatMarketTime,
   formatNumber,
   formatPercent as formatPercentI18n,
-} from '@finagent/i18n'
+} from '@marketlens/i18n'
 
 const SUPPORTED_CURRENCIES: Record<string, true> = { USD: true, HKD: true, CNY: true, SGD: true }
 
 /**
  * Best-effort ISO currency for a routed symbol suffix (`0700.HK` → `HKD`).
  *
- * Renderer-local mirror of `currencyForSymbol` in `@finagent/shared`: the UI
+ * Renderer-local mirror of `currencyForSymbol` in `@marketlens/shared`: the UI
  * bundle must not import that package (it drags node/executor code into the
  * renderer), so the routing table is duplicated on purpose. Prefer a currency
  * reported by the data provider (e.g. `StaticInfo.currency`) when one is

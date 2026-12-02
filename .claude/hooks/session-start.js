@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Session Start Hook for Finance Agent
+ * Session Start Hook for MarketLens
  * Shows project info on session start
  */
 
@@ -11,14 +11,14 @@ const fs = require('fs');
 function getProjectInfo() {
   const projectRoot = process.cwd();
 
-  // Check if this is the finagent project
+  // Check if this is the marketlens project
   const claudeMdPath = path.join(projectRoot, 'CLAUDE.md');
   if (!fs.existsSync(claudeMdPath)) {
     return null;
   }
 
   return {
-    name: 'Finance Agent',
+    name: 'MarketLens',
     path: projectRoot,
     docs: {
       prd: path.join(projectRoot, 'docs', 'PRD.md'),
@@ -45,7 +45,7 @@ function displayProjectInfo() {
     return;
   }
 
-  console.log('\n📊 Finance Agent Project');
+  console.log('\n📊 MarketLens Project');
   console.log('=' .repeat(50));
   console.log(`📁 Location: ${info.path}`);
   console.log('\n📚 Documentation:');

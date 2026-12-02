@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useAtom, useSetAtom } from 'jotai';
-import type { FinagentClient } from '../../client';
+import type { MarketLensClient } from '../../client';
 import {
   activeSessionIdAtom,
   hydrateSessionsAtom,
@@ -19,7 +19,7 @@ import { applyStreamEventAtom } from '../../atoms/streamAtoms';
  * the Stream Event Protocol v1 channel (issue #27) into a parallel idempotent
  * log for progressive renderer adoption.
  */
-export const KernelBridge: React.FC<{ client: FinagentClient }> = ({ client }) => {
+export const KernelBridge: React.FC<{ client: MarketLensClient }> = ({ client }) => {
   const hydrate = useSetAtom(hydrateSessionsAtom);
   const loadMessages = useSetAtom(loadMessagesAtom);
   const applyEvent = useSetAtom(applyAgentEventAtom);

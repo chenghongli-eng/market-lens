@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import type { TimeSeriesChartBlock } from '@finagent/core';
+import type { TimeSeriesChartBlock } from '@marketlens/core';
 import { formatBlockValue, formatIsoAxisTick, formatIsoDate } from './blockFormat';
 import { AnswerBlockFrame } from './AnswerBlockFrame';
 

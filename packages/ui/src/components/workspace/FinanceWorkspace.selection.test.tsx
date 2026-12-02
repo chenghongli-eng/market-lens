@@ -2,8 +2,8 @@ import { afterAll, beforeAll, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider, createStore } from 'jotai';
-import type { ApiResult, CalcIndex, Quote, StaticInfo, WorkspaceView } from '@finagent/core';
-import { FinagentClientProvider, fallbackClient, type FinagentClient } from '../../client';
+import type { ApiResult, CalcIndex, Quote, StaticInfo, WorkspaceView } from '@marketlens/core';
+import { MarketLensClientProvider, fallbackClient, type MarketLensClient } from '../../client';
 import { activeSymbolAtom, activeViewAtom, navSectionAtom } from '../../atoms';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { TestI18n } from '../../test/testI18n';
@@ -37,7 +37,7 @@ async function mountWorkspace(view: WorkspaceView, pendingSymbol: string) {
   const pendingInfo = deferred<ApiResult<StaticInfo>>();
   const calls: string[] = [];
   let pendingQuoteCalls = 0;
-  const client: FinagentClient = {
+  const client: MarketLensClient = {
     ...fallbackClient,
     market: {
       ...fallbackClient.market,
@@ -68,7 +68,7 @@ async function mountWorkspace(view: WorkspaceView, pendingSymbol: string) {
   document.body.appendChild(container);
   const root = createRoot(container);
   await act(async () => root.render(<TestI18n><Provider store={store}>
-    <FinagentClientProvider client={client}><FinanceWorkspace /></FinagentClientProvider>
+    <MarketLensClientProvider client={client}><FinanceWorkspace /></MarketLensClientProvider>
   </Provider></TestI18n>));
   return {
     store, container, calls, pendingQuote, pendingCalc, pendingInfo,

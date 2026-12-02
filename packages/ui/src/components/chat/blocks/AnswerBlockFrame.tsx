@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AnswerBlock } from '@finagent/core';
+import type { AnswerBlock } from '@marketlens/core';
 import { DemoBadge } from '../../primitives/DemoBadge';
 import { formatIsoDate } from './blockFormat';
 import { useCitations } from '../citationsContext';

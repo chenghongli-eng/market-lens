@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { setImmediate as checkpoint } from 'node:timers/promises';
 import { describe, expect, it } from 'bun:test';
-import type { InvestmentThesis, ThesisImpact } from '@finagent/core';
+import type { InvestmentThesis, ThesisImpact } from '@marketlens/core';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { ThesisImpactRepository, ThesisRepository } from './repository.ts';
 
@@ -255,7 +255,7 @@ describe('ThesisImpactRepository concurrent mutations', () => {
 });
 
 it('reloads every concurrent thesis and impact from real JSON files', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'folio-thesis-concurrent-'));
+  const root = await mkdtemp(join(tmpdir(), 'marketlens-thesis-concurrent-'));
   try {
     const first = new ThesisRepository({ storageDir: root });
     const second = new ThesisRepository({ storageDir: root });

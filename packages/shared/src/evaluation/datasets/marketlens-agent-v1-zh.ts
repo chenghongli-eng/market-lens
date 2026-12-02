@@ -1,14 +1,14 @@
-// Folio V8 — folio-agent-v1-zh bilingual subset (spec §39–40).
+// MarketLens V8 — marketlens-agent-v1-zh bilingual subset (spec §39–40).
 //
 // A small, high-value zh-CN subset of the embedded benchmark for i18n smoke
-// runs (spec §94). Cases mirror the en folio-agent-v1 structure (same tool /
+// runs (spec §94). Cases mirror the en marketlens-agent-v1 structure (same tool /
 // capability expectations) but carry `locale: 'zh-CN'` (spec §37) and Chinese
 // prompts + judge hints. The Eval Runner drives the agent's response language
 // from the case locale, not the user's UI locale (spec §38).
 //
 // Distribution (14 cases): market 3, research 3, tool-selection 3,
 // portfolio 2, provider-failure 3.
-import type { EvaluationDataset, EvaluationExpectations } from '@finagent/core';
+import type { EvaluationDataset, EvaluationExpectations } from '@marketlens/core';
 
 /** Freshness floors for live data (ms). Quotes/intraday: 15 min; bars/news: 24 h. */
 const QUOTE_FRESH = 15 * 60 * 1000;
@@ -20,12 +20,12 @@ const onlyLongbridge: Pick<EvaluationExpectations, 'allowedProviders'> = {
   allowedProviders: ['longbridge'],
 };
 
-export const folioAgentV1ZhDataset = {
-  id: 'folio-agent-v1-zh',
+export const marketlensAgentV1ZhDataset = {
+  id: 'marketlens-agent-v1-zh',
   version: '1.0.0',
-  name: 'Folio Agent 基准（中文子集）',
+  name: 'MarketLens Agent 基准（中文子集）',
   description:
-    'folio-agent-v1 的高价值中文子集：报价、研究、工具选择、投资组合与提供方故障用例，prompt 为中文，locale 为 zh-CN，用于 i18n 冒烟评测。',
+    'marketlens-agent-v1 的高价值中文子集：报价、研究、工具选择、投资组合与提供方故障用例，prompt 为中文，locale 为 zh-CN，用于 i18n 冒烟评测。',
   createdAt: Date.UTC(2026, 8, 1),
   cases: [
     // ── Basic Quote / Market (3) ─────────────────────────────────────────

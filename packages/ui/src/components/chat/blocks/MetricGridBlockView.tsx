@@ -1,5 +1,5 @@
 import React from 'react';
-import type { MetricGridBlock } from '@finagent/core';
+import type { MetricGridBlock } from '@marketlens/core';
 import { formatBlockChange, formatBlockValue, formatIsoDate } from './blockFormat';
 import { AnswerBlockFrame } from './AnswerBlockFrame';
 

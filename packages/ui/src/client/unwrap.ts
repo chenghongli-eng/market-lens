@@ -1,4 +1,4 @@
-import type { ApiResult } from '@finagent/core';
+import type { ApiResult } from '@marketlens/core';
 
 /**
  * Unwrap a main-process IPC result envelope for the defensive V3 loaders.

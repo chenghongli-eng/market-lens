@@ -2,8 +2,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'bun:test'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { getDefaultStore } from 'jotai'
-import type { ApiResult, ScreeningRun } from '@finagent/core'
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client'
+import type { ApiResult, ScreeningRun } from '@marketlens/core'
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client'
 import { compareSymbolsAtom } from '../../atoms/compareAtoms'
 import { activeSymbolAtom, navSectionAtom, watchlistAtom } from '../../atoms'
 import {
@@ -74,26 +74,26 @@ const RUN: ScreeningRun = {
   failures: { 'market.sentiment': 'provider unavailable' },
 }
 
-function clientWithScreening(overrides?: Partial<ScreeningChannel>): FinagentClient {
+function clientWithScreening(overrides?: Partial<ScreeningChannel>): MarketLensClient {
   const screening: ScreeningChannel = {
     run: async () => ({ ok: true, data: RUN }),
     listRuns: async () => ({ ok: true, data: [RUN] }),
     getRun: async (input) => ({ ok: true, data: input.runId === RUN.id ? RUN : undefined }),
     ...overrides,
   }
-  return { ...fallbackClient, screening } as FinagentClient
+  return { ...fallbackClient, screening } as MarketLensClient
 }
 
-async function renderDiscoverView(client: FinagentClient, locale: 'en-US' | 'zh-CN' = 'en-US') {
+async function renderDiscoverView(client: MarketLensClient, locale: 'en-US' | 'zh-CN' = 'en-US') {
   const container = document.createElement('div')
   document.body.appendChild(container)
   const root = createRoot(container)
   await act(async () => {
     root.render(
       <I18nextProvider i18n={makeTestI18n(locale)}>
-        <FinagentClientProvider client={client}>
+        <MarketLensClientProvider client={client}>
           <DiscoverView />
-        </FinagentClientProvider>
+        </MarketLensClientProvider>
       </I18nextProvider>
     )
   })

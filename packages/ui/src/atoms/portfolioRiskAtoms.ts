@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
-import type { PortfolioRiskReport, RiskSeverity } from '@finagent/core';
+import type { PortfolioRiskReport, RiskSeverity } from '@marketlens/core';
 import { loadPortfolioRiskReport } from '../client/portfolio-risk';
 
 /**
@@ -63,4 +63,4 @@ export function severityVisual(severity: RiskSeverity): SeverityVisual {
   }
 }
 
-export type { PortfolioRiskReport, RiskSeverity } from '@finagent/core';
+export type { PortfolioRiskReport, RiskSeverity } from '@marketlens/core';

@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
-import type { ManualPortfolio } from '@finagent/core';
+import type { ManualPortfolio } from '@marketlens/core';
 import { listManualPortfolios } from '../client/portfolioImport';
 
 /**
@@ -39,4 +39,4 @@ export const refreshManualPortfoliosAtom = atom(null, async (_get, set) => {
   }
 });
 
-export type { ManualPortfolio } from '@finagent/core';
+export type { ManualPortfolio } from '@marketlens/core';

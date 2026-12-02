@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { OUTCOME_ENGINE_VERSION } from '@finagent/core'
+import { OUTCOME_ENGINE_VERSION } from '@marketlens/core'
 import {
   directionCorrectFor,
   expectationFor,

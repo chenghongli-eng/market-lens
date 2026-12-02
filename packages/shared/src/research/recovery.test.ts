@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import type { ResearchSynthesizer } from '@finagent/core';
+import type { ResearchSynthesizer } from '@marketlens/core';
 import { createCapabilityRegistry } from '../capabilities/index.ts';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { ResearchService, type ResearchServiceOptions } from './service.ts';
@@ -13,7 +13,7 @@ import { fakeCap } from './test-helpers.ts';
 import type { ResearchRunResult } from './runner.ts';
 
 let dir: string;
-beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), 'folio-recovery-')); });
+beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), 'marketlens-recovery-')); });
 afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 const local = new LocalResearchSynthesizer();
 const unavailable: ResearchSynthesizer = { async synthesize() { throw new Error('provider disconnected'); } };

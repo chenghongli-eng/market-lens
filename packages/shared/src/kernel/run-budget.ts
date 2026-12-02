@@ -8,7 +8,7 @@
  * instead of reporting it as an ordinary success.
  */
 
-import type { StopReason } from '@finagent/core';
+import type { StopReason } from '@marketlens/core';
 
 /** Every dimension a run budget can constrain. */
 export type BudgetKey =

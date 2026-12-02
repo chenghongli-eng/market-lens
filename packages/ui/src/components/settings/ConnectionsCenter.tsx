@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ProviderCoverage } from '@finagent/core';
-import { useFinagentClient } from '../../client';
+import type { ProviderCoverage } from '@marketlens/core';
+import { useMarketLensClient } from '../../client';
 import {
   CAPABILITY_FAMILIES,
   familyCovered,
@@ -19,7 +19,7 @@ import { ConnectionCard } from './ConnectionCard';
  */
 export const ConnectionsCenter: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [entries, setEntries] = useState<ConnectionEntry[]>([]);
   const [coverage, setCoverage] = useState<ProviderCoverage[]>([]);
   const [loading, setLoading] = useState(true);

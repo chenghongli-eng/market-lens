@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { createStore } from 'jotai';
-import type { AgentEvent } from '@finagent/core';
+import type { AgentEvent } from '@marketlens/core';
 import {
   activeSessionIdAtom,
   messagesAtomFamily,

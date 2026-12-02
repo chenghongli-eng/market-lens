@@ -5,14 +5,14 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
-import type { StreamEvent } from '@finagent/core';
+import type { StreamEvent } from '@marketlens/core';
 import { StreamEventHistory } from './stream-history.ts';
 import { StreamEventLog } from './stream-event-log.ts';
 
 let dir = '';
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-log-'));
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-log-'));
 });
 
 afterEach(async () => {

@@ -4,7 +4,7 @@ import type {
   ScreeningCandidate,
   ScreeningQuery,
   ScreeningRun,
-} from '@finagent/core'
+} from '@marketlens/core'
 import { CapabilityExecutor, type RunAllSpec, type RunOutcome } from '../capabilities/index.ts'
 import { isRecord } from '../guards.ts'
 import { marketForSymbol } from '../alerts/index.ts'

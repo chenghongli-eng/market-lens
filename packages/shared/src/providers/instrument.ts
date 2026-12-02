@@ -9,7 +9,7 @@ import {
   type InstrumentResolutionOptions,
   type ProviderError,
   type ProviderResult,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { isRecord } from '../guards.ts';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 

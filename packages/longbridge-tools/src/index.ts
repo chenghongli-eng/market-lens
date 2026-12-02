@@ -94,7 +94,7 @@ export { getAssets } from './tools/assets.ts';
 export { getCashFlow } from './tools/cash-flow.ts';
 export type { GetCashFlowOptions } from './tools/cash-flow.ts';
 
-export type { Quote, Kline, IntradayData } from '@finagent/core';
+export type { Quote, Kline, IntradayData } from '@marketlens/core';
 
 export type {
   CalendarEvent,

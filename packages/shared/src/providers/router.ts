@@ -9,7 +9,7 @@ import type {
   ProviderProvenance,
   ProviderResult,
   ProviderRoutingConfig,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { isRecord } from '../guards.ts';
 import { BROKER_CAPABILITY_IDS } from './coverage.ts';
 import { ProviderRegistry, type AnyProvider } from './registry.ts';

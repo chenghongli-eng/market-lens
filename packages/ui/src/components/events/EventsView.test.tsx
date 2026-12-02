@@ -1,10 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import type { CalendarEvent } from '@finagent/core'
+import type { CalendarEvent } from '@marketlens/core'
 import { getDefaultStore } from 'jotai'
 import { activeSymbolAtom, navSectionAtom } from '../../atoms'
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client'
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client'
 import { installHappyDom } from '../../test/setupHappyDom'
 import { I18nextProvider, makeTestI18n } from '../../test/i18nTest'
 import { EventsView } from './EventsView'
@@ -40,16 +40,16 @@ async function flushAsync(rounds = 4): Promise<void> {
   }
 }
 
-async function render(client: FinagentClient) {
+async function render(client: MarketLensClient) {
   const container = document.createElement('div')
   document.body.appendChild(container)
   const root = createRoot(container)
   await act(async () => {
     root.render(
       <I18nextProvider i18n={makeTestI18n('en-US')}>
-        <FinagentClientProvider client={client}>
+        <MarketLensClientProvider client={client}>
           <EventsView />
-        </FinagentClientProvider>
+        </MarketLensClientProvider>
       </I18nextProvider>,
     )
   })
@@ -74,12 +74,12 @@ describe('EventsView', () => {
   it('renders real calendar data without the sample badge', async () => {
     store.set(navSectionAtom, 'events')
     store.set(activeSymbolAtom, null)
-    const client: FinagentClient = {
+    const client: MarketLensClient = {
       ...fallbackClient,
       market: {
         ...fallbackClient.market,
         getCalendarEvents: async () => ({ ok: true, data: [EVENT] }),
-      } as FinagentClient['market'],
+      } as MarketLensClient['market'],
     }
     const { container, root } = await render(client)
     await flushAsync()
@@ -99,12 +99,12 @@ describe('EventsView', () => {
   })
 
   it('falls back to badged sample events instead of inventing unlabeled data when the provider errors', async () => {
-    const client: FinagentClient = {
+    const client: MarketLensClient = {
       ...fallbackClient,
       market: {
         ...fallbackClient.market,
         getCalendarEvents: async () => ({ ok: false, error: { code: 'OFFLINE', message: 'Calendar offline' } }),
-      } as FinagentClient['market'],
+      } as MarketLensClient['market'],
     }
     const { container, root } = await render(client)
     await flushAsync()

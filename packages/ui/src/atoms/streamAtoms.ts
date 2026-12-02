@@ -5,7 +5,7 @@
 // cancelled 显式状态等）。纯函数 reducer，可单测。
 
 import { atom } from 'jotai';
-import type { StreamEvent } from '@finagent/core';
+import type { StreamEvent } from '@marketlens/core';
 
 export interface StreamLogInput {
   sessionId: string;

@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
-import type { Message, Run, Session, SessionMeta } from '@finagent/core';
+import type { Message, Run, Session, SessionMeta } from '@marketlens/core';
 import type { MessageRepository, RunRepository, SessionRepository } from '../storage/index.ts';
 
 export interface SessionManagerOptions {
   sessions: SessionRepository;
   messages: MessageRepository;
   runs: RunRepository;
-  /** Directory holding one runtime session file per Folio session. */
+  /** Directory holding one runtime session file per MarketLens session. */
   piSessionDir: string;
   now?: () => number;
 }

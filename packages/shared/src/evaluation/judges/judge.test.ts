@@ -5,7 +5,7 @@ import type {
   EvaluationRun,
   EvaluationSettings,
   ToolCallRecord,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { EvaluatorRegistry, type EvaluationContext } from '../evaluator.ts';
 import type { JudgeClient } from '../judge-client.ts';
 import { runJudge, type JudgeRubric } from './judge-harness.ts';

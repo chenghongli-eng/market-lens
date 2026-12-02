@@ -34,7 +34,7 @@ async function main() {
   seedLocale(userDataDir, 'en-US');
   const proc = spawn(electronBinary, [electronMain, `--remote-debugging-port=${cdpPort}`, '--no-sandbox'], {
     cwd: repoRoot, stdio: 'ignore',
-    env: { ...process.env, FINAGENT_AGENT_PROVIDER: 'local', FINAGENT_FORCE_PROD_LOAD: '1', FINAGENT_E2E: '1', FINAGENT_E2E_HIDDEN: '1', FINAGENT_USER_DATA_DIR: userDataDir },
+    env: { ...process.env, MARKETLENS_AGENT_PROVIDER: 'local', MARKETLENS_FORCE_PROD_LOAD: '1', MARKETLENS_E2E: '1', MARKETLENS_E2E_HIDDEN: '1', MARKETLENS_USER_DATA_DIR: userDataDir },
   });
   let browser;
   const results = [];
@@ -91,7 +91,7 @@ async function main() {
       const growth = page.locator('[data-testid="strategy-card-growth"]');
       await growth.waitFor({ timeout: 5000 });
       const attrs = await growth.evaluate((el) => { const a = {}; for (const n of el.attributes) a[n.name] = n.value; return a; });
-      const stored = await page.evaluate(() => localStorage.getItem('folio.prefs.lastStrategy.NVDA.US'));
+      const stored = await page.evaluate(() => localStorage.getItem('marketlens.prefs.lastStrategy.NVDA.US'));
       if (!stored) throw new Error('no persisted strategy, attrs=' + JSON.stringify(attrs));
       if (!/growth/.test(stored)) throw new Error('persisted wrong strategy: ' + stored);
     });

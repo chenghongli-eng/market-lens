@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AlertRuleType } from '@finagent/core';
-import { ALERT_RULE_TYPES } from '@finagent/core';
+import type { AlertRuleType } from '@marketlens/core';
+import { ALERT_RULE_TYPES } from '@marketlens/core';
 import type { AlertRuleDraft } from '../../atoms';
 import { ALERT_TYPE_ICONS, ALERT_TYPE_KEYS } from './AlertCard';
 import { Button } from '../primitives/Button';

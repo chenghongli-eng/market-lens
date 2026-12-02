@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
-import type { ResearchDiff } from '@finagent/core';
+import type { ResearchDiff } from '@marketlens/core';
 import { unwrapIpcResult } from '../client/unwrap';
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { ResearchChange } from '@finagent/core'
+import type { ResearchChange } from '@marketlens/core'
 import {
   isMaterial,
   MATERIAL_CONFIDENCE_DELTA,

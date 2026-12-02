@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Type } from '@sinclair/typebox';
-import type { CapabilityResult, FinanceCapability } from '@finagent/core';
+import type { CapabilityResult, FinanceCapability } from '@marketlens/core';
 import { CapabilityExecutor } from './executor.ts';
 import { defineCapability } from './define.ts';
 

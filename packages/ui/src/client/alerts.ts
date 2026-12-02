@@ -1,10 +1,10 @@
-import type { AlertRule, AlertTriggerEvent, ApiResult } from '@finagent/core';
-import type { FinagentClient } from '../client';
+import type { AlertRule, AlertTriggerEvent, ApiResult } from '@marketlens/core';
+import type { MarketLensClient } from '../client';
 
 /**
  * Defensive loader for the alert IPC surface.
  *
- * `FinagentClient.alerts` still carries the V1 `{ load, save }` shape until the
+ * `MarketLensClient.alerts` still carries the V1 `{ load, save }` shape until the
  * Lead wires the new channels. Everything here degrades to an empty result when
  * a channel (or its methods) is missing, so the UI never crashes before wiring.
  */
@@ -19,13 +19,13 @@ export interface AlertsChannel {
 export const EMPTY_RULES: readonly AlertRule[] = [];
 export const EMPTY_EVENTS: readonly AlertTriggerEvent[] = [];
 
-function channel(client: FinagentClient): Partial<AlertsChannel> {
+function channel(client: MarketLensClient): Partial<AlertsChannel> {
   const alerts = (client as { alerts?: Partial<AlertsChannel> }).alerts;
   return alerts ?? {};
 }
 
 /** Load rules; returns [] when the channel is absent or fails. */
-export async function loadAlertRules(client: FinagentClient): Promise<AlertRule[]> {
+export async function loadAlertRules(client: MarketLensClient): Promise<AlertRule[]> {
   const loadRules = channel(client).loadRules;
   if (typeof loadRules !== 'function') return [...EMPTY_RULES];
   try {
@@ -37,7 +37,7 @@ export async function loadAlertRules(client: FinagentClient): Promise<AlertRule[
 }
 
 /** Persist rules; returns false (silently) when the channel is absent/fails. */
-export async function saveAlertRules(client: FinagentClient, rules: AlertRule[]): Promise<boolean> {
+export async function saveAlertRules(client: MarketLensClient, rules: AlertRule[]): Promise<boolean> {
   const saveRules = channel(client).saveRules;
   if (typeof saveRules !== 'function') return false;
   try {
@@ -49,7 +49,7 @@ export async function saveAlertRules(client: FinagentClient, rules: AlertRule[])
 }
 
 /** Load recent trigger events; returns [] when the channel is absent/fails. */
-export async function loadAlertEvents(client: FinagentClient): Promise<AlertTriggerEvent[]> {
+export async function loadAlertEvents(client: MarketLensClient): Promise<AlertTriggerEvent[]> {
   const listEvents = channel(client).listEvents;
   if (typeof listEvents !== 'function') return [...EMPTY_EVENTS];
   try {

@@ -9,7 +9,7 @@
 // Set EXPECT_CITATIONS=0 to capture the same scenario on main (Before shot).
 //
 // Env: ANTHROPIC_API_KEY (+ ANTHROPIC_BASE_URL / ANTHROPIC_MODEL /
-// FINAGENT_PI_MODEL) for the real model; FINAGENT_DEMO_DATA=1 supplies the
+// MARKETLENS_PI_MODEL) for the real model; MARKETLENS_DEMO_DATA=1 supplies the
 // market/news transport (no Longbridge CLI in the acceptance environment —
 // declared in the PR).
 import { execSync, spawn } from 'node:child_process';
@@ -81,7 +81,7 @@ async function main() {
   const piArgs = [
     'x', '@mariozechner/pi-coding-agent', '--mode', 'rpc', '--provider', 'anthropic',
     ...(process.env.ANTHROPIC_MODEL ? ['--model', process.env.ANTHROPIC_MODEL] : []),
-    '--extension', join(repoRoot, '.pi/extensions/finagent/index.ts'),
+    '--extension', join(repoRoot, '.pi/extensions/marketlens/index.ts'),
   ].join(' ');
   const electronProcess = spawn(
     electronBinary,
@@ -91,15 +91,15 @@ async function main() {
       stdio: 'ignore',
       env: {
         ...process.env,
-        FINAGENT_AGENT_PROVIDER: localMode ? 'local' : 'pi-runtime',
-        FINAGENT_DEMO_DATA: '1',
-        FINAGENT_FORCE_PROD_LOAD: '1',
-        FINAGENT_E2E: '1',
-        FINAGENT_E2E_HIDDEN: '1',
-        FINAGENT_USER_DATA_DIR: userDataDir,
+        MARKETLENS_AGENT_PROVIDER: localMode ? 'local' : 'pi-runtime',
+        MARKETLENS_DEMO_DATA: '1',
+        MARKETLENS_FORCE_PROD_LOAD: '1',
+        MARKETLENS_E2E: '1',
+        MARKETLENS_E2E_HIDDEN: '1',
+        MARKETLENS_USER_DATA_DIR: userDataDir,
         // GUI-launched Electron does not inherit the shell PATH where bunx
         // lives — point the runtime at the absolute bun executable.
-        ...(localMode ? {} : { FINAGENT_PI_COMMAND: bunExe, FINAGENT_PI_ARGS: piArgs }),
+        ...(localMode ? {} : { MARKETLENS_PI_COMMAND: bunExe, MARKETLENS_PI_ARGS: piArgs }),
       },
     }
   );
@@ -113,7 +113,7 @@ async function main() {
     // Mark onboarding completed through the preload IPC bridge, then reload so
     // the wizard never mounts (it is a multi-step modal that intercepts input).
     await page.evaluate(async () => {
-      const bridge = window.electronAPI ?? window.finagent;
+      const bridge = window.electronAPI ?? window.marketlens;
       if (bridge?.onboarding?.setCompleted) await bridge.onboarding.setCompleted({ completed: true });
     });
     await page.reload({ waitUntil: 'domcontentloaded' });

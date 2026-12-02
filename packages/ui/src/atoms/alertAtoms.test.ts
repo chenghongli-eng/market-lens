@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'bun:test';
 import { createStore } from 'jotai';
-import type { AlertRule, AlertTriggerEvent } from '@finagent/core';
-import type { FinagentClient } from '../client';
+import type { AlertRule, AlertTriggerEvent } from '@marketlens/core';
+import type { MarketLensClient } from '../client';
 import { loadAlertEvents, loadAlertRules, saveAlertRules } from '../client/alerts';
 import {
   addAlertAtom,
@@ -18,7 +18,7 @@ const sampleEvents: AlertTriggerEvent[] = [
   { id: 'e1', ruleId: 'r1', ruleType: 'price_above', symbol: 'NVDA.US', triggeredAt: 1234, title: 't', message: 'm' },
 ];
 
-function makeClient(rules: AlertRule[] = [], events: AlertTriggerEvent[] = []): FinagentClient {
+function makeClient(rules: AlertRule[] = [], events: AlertTriggerEvent[] = []): MarketLensClient {
   savedRules = [...rules];
   const client = {
     alerts: {
@@ -30,7 +30,7 @@ function makeClient(rules: AlertRule[] = [], events: AlertTriggerEvent[] = []): 
       },
     },
   };
-  return client as unknown as FinagentClient;
+  return client as unknown as MarketLensClient;
 }
 
 function makeRule(id: string, type: AlertRule['type']): AlertRule {
@@ -142,7 +142,7 @@ describe('alert atoms', () => {
 
 describe('defensive client loader', () => {
   it('degrades to empty when the alerts channel is missing', async () => {
-    const client = {} as unknown as FinagentClient;
+    const client = {} as unknown as MarketLensClient;
     expect(await loadAlertRules(client)).toEqual([]);
     expect(await loadAlertEvents(client)).toEqual([]);
     expect(await saveAlertRules(client, [makeRule('r1', 'price_above')])).toBe(false);

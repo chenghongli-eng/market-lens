@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { MIN_CALIBRATION_SAMPLES, WEIGHT_BOUNDS } from '@finagent/core';
+import { MIN_CALIBRATION_SAMPLES, WEIGHT_BOUNDS } from '@marketlens/core';
 
 /**
  * One calibration table card (spec §39–42, stretch).

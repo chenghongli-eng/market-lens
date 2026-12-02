@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, spyOn } from 'bun:test'
-import type { Kline, ProviderResult, Quote, StaticInfo } from '@finagent/core'
-import { DEFAULT_INSTRUMENT_CATALOG } from '@finagent/core'
+import type { Kline, ProviderResult, Quote, StaticInfo } from '@marketlens/core'
+import { DEFAULT_INSTRUMENT_CATALOG } from '@marketlens/core'
 import { ProviderRouter } from '../router.ts'
 import { TtlCache } from '../massive/cache.ts'
 import { YahooChartFinancialDataProvider } from './adapter.ts'

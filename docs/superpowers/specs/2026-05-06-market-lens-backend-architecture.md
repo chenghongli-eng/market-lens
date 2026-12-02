@@ -1,14 +1,14 @@
-# Finance Agent Backend Architecture Spec
+# MarketLens Backend Architecture Spec
 
 ## Summary
 
-Finance Agent now uses a replaceable backend boundary instead of embedding chat intent, tool execution, and LongBridge calls directly in Electron main. The MVP backend is `LocalFinanceAgentBackend`; it is deterministic, session-aware, and uses `MarketDataService` for shared market data access. A future `PiRuntimeAgentBackend` can be added behind the same `AgentBackend` interface without changing renderer IPC.
+MarketLens now uses a replaceable backend boundary instead of embedding chat intent, tool execution, and LongBridge calls directly in Electron main. The MVP backend is `LocalFinanceAgentBackend`; it is deterministic, session-aware, and uses `MarketDataService` for shared market data access. A future `PiRuntimeAgentBackend` can be added behind the same `AgentBackend` interface without changing renderer IPC.
 
 ## Current Architecture
 
 ```
 Renderer ChatArea
-  -> FinagentClient
+  -> MarketLensClient
   -> Electron preload IPC
   -> AgentGateway
   -> LocalFinanceAgentBackend
@@ -25,7 +25,7 @@ Renderer ChatArea
 - `AgentRequest` accepts `sessionId` and `content`.
 - `AgentResponse` includes display `content`, optional `toolName`, structured `details`, `toolCalls`, and a session snapshot.
 - `AgentBackendProvider` currently supports `local` and reserves `pi-runtime`.
-- `FinagentClient.agent.send()` accepts either a string or an `AgentRequest`; UI should pass `{ sessionId, content }`.
+- `MarketLensClient.agent.send()` accepts either a string or an `AgentRequest`; UI should pass `{ sessionId, content }`.
 
 ## Implementation Rules
 

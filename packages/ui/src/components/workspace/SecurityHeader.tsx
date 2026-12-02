@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
-import type { Quote, StaticInfo, MarketStatus } from '@finagent/core';
+import type { Quote, StaticInfo, MarketStatus } from '@marketlens/core';
 import { activeSymbolAtom, navSectionAtom } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import { currencyForSymbol, formatMoney } from '../../lib/money';
 import { DataFreshness } from '../primitives/DataFreshness';
 const DASH = '\u2014';
@@ -30,7 +30,7 @@ const StatCell: React.FC<StatCellProps> = ({ label, value }) => (
 
 export const SecurityHeader: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const symbol = useAtomValue(activeSymbolAtom);
   const setNavSection = useSetAtom(navSectionAtom);
   const [quote, setQuote] = useState<Quote | null>(null);

@@ -5,7 +5,7 @@ import {
   type ResearchOutcome,
   type SkillPerformance,
   type StrategyPerformance,
-} from '@finagent/core'
+} from '@marketlens/core'
 
 /**
  * V5 Performance aggregation (spec §36–38).

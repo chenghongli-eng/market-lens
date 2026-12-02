@@ -1,9 +1,9 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
-import type { MarketSource } from '@finagent/core';
+import type { MarketSource } from '@marketlens/core';
 import { activeSymbolAtom } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import { Button } from '../primitives/Button';
 import { DataFreshness } from '../primitives/DataFreshness';
 import { FinancialKLineChart } from '../chart/FinancialKLineChart';
@@ -16,7 +16,7 @@ type ChartStatus = 'loading' | 'ready' | 'error';
 
 export function ChartView() {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const symbol = useAtomValue(activeSymbolAtom);
 
   const [period, setPeriod] = useState<Period>('1d');

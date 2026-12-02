@@ -1,4 +1,4 @@
-# Folio Interaction Audit & Button-Contract Sweep
+# MarketLens Interaction Audit & Button-Contract Sweep
 
 Last sweep: **2026-08-14** — `apps/electron/e2e/interactions.mjs`, 31 controls
 probed (29 pass, 1 known-broken, 1 skipped).
@@ -16,8 +16,8 @@ that look clickable but do nothing or silently fail. When later slices land
 - File: `apps/electron/e2e/interactions.mjs` (plain Node runner over raw CDP,
   same pattern as `e2e/run.mjs`).
 - Launch: own Electron instance, `--remote-debugging-port=9337`,
-  `FINAGENT_FORCE_PROD_LOAD=1`, `FINAGENT_AGENT_PROVIDER=local`, isolated
-  `FINAGENT_USER_DATA_DIR=e2e/.user-data-interactions`.
+  `MARKETLENS_FORCE_PROD_LOAD=1`, `MARKETLENS_AGENT_PROVIDER=local`, isolated
+  `MARKETLENS_USER_DATA_DIR=e2e/.user-data-interactions`.
 - Run: `node e2e/interactions.mjs` (requires integration change: add
   `"test:interactions": "node e2e/interactions.mjs"` to `apps/electron/package.json`
   — Lead-owned, not edited here).
@@ -48,7 +48,7 @@ Status legend:
 | Close (traffic light) | `window.close()` IPC | — | 🟡 inspection (not asserted; kills the app) |
 | Minimize | `window.minimize()` IPC | — | 🟡 inspection |
 | Maximize / Restore | `window.maximize()`/`unmaximize()` + toggle | — | 🟡 inspection |
-| About (ⓘ) | opens "About Folio" dialog | `TitleBar > About (opens dialog)` | ✅ sweep (dialog) |
+| About (ⓘ) | opens "About MarketLens" dialog | `TitleBar > About (opens dialog)` | ✅ sweep (dialog) |
 | About dialog × | closes dialog | `TitleBar > About (close dialog)` | ❌ broken (Finding 2) |
 
 ### Sidebar
@@ -224,7 +224,7 @@ Status legend:
 ### Observation (not broken)
 
 - **Local runtime has no LLM models / thinking levels.** With
-  `FINAGENT_AGENT_PROVIDER=local`, the model dropdown is empty ("No models
+  `MARKETLENS_AGENT_PROVIDER=local`, the model dropdown is empty ("No models
   available") and the thinking selector is disabled (visible disabled state +
   tooltip). The model *dropdown* still opens/closes correctly, so no broken
   control — just an environment-limited "choose model" path that cannot be

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { ResearchSynthesisInput } from '@finagent/core';
+import type { ResearchSynthesisInput } from '@marketlens/core';
 import { LocalResearchSynthesizer } from './synthesizer-local.ts';
 
 const synthesizer = new LocalResearchSynthesizer();

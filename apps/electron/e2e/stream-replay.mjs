@@ -32,7 +32,7 @@ const userDataDir = join(appRoot, 'e2e/.user-data-stream');
 const logPath = join(appRoot, 'e2e/artifacts/stream-replay-electron.log');
 mkdirSync(dirname(logPath), { recursive: true });
 
-const KEEP_OPEN = process.env.FINAGENT_E2E_KEEP_OPEN === '1';
+const KEEP_OPEN = process.env.MARKETLENS_E2E_KEEP_OPEN === '1';
 
 let failures = 0;
 function pass(name) {

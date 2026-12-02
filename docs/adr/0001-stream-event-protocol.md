@@ -2,7 +2,7 @@
 
 - **Status:** Proposed (awaiting review on #27)
 - **Date:** 2026-09-11
-- **Deciders:** helsome/folio maintainers, contributor for #27
+- **Deciders:** chenghongli-eng/market-lens maintainers, contributor for #27
 
 ## Context
 
@@ -23,7 +23,7 @@ reconnect support.
 ## Decision
 
 Introduce **Stream Event Protocol v1** as pure type/enum definitions in
-`packages/core/src/stream-events.ts` (re-exported from `@finagent/core`). It is a
+`packages/core/src/stream-events.ts` (re-exported from `@marketlens/core`). It is a
 protocol-layer upgrade that coexists with `AgentEvent` during migration and
 gradually replaces it.
 

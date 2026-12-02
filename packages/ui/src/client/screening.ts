@@ -1,10 +1,10 @@
-import type { ApiResult, ScreeningRun, ScreeningStrategy } from '@finagent/core'
-import type { FinagentClient } from '../client'
+import type { ApiResult, ScreeningRun, ScreeningStrategy } from '@marketlens/core'
+import type { MarketLensClient } from '../client'
 
 /**
  * Defensive loader for the V5 screening IPC surface.
  *
- * `FinagentClient.screening` is wired by the Lead at integration (preload +
+ * `MarketLensClient.screening` is wired by the Lead at integration (preload +
  * renderer client). Everything here degrades to `null` / `[]` when the
  * channel (or one of its methods) is missing, so the Discover UI never
  * crashes before wiring — mirroring the alerts loader contract.
@@ -24,14 +24,14 @@ export interface ScreeningChannel {
   getRun: (input: { runId: string }) => Promise<ApiResult<ScreeningRun | undefined>>
 }
 
-function channel(client: FinagentClient): Partial<ScreeningChannel> {
-  // Structural extension point: the Lead adds `screening` to FinagentClient.
+function channel(client: MarketLensClient): Partial<ScreeningChannel> {
+  // Structural extension point: the Lead adds `screening` to MarketLensClient.
   const screening = (client as { screening?: Partial<ScreeningChannel> }).screening
   return screening ?? {}
 }
 
 /** Run one screening task; null when the channel is absent or fails. */
-export async function runScreening(client: FinagentClient, request: ScreeningRunRequest): Promise<ScreeningRun | null> {
+export async function runScreening(client: MarketLensClient, request: ScreeningRunRequest): Promise<ScreeningRun | null> {
   const run = channel(client).run
   if (typeof run !== 'function') return null
   try {
@@ -43,7 +43,7 @@ export async function runScreening(client: FinagentClient, request: ScreeningRun
 }
 
 /** Hydrate the previous-runs history; [] when the channel is absent or fails. */
-export async function listScreeningRuns(client: FinagentClient): Promise<ScreeningRun[]> {
+export async function listScreeningRuns(client: MarketLensClient): Promise<ScreeningRun[]> {
   const listRuns = channel(client).listRuns
   if (typeof listRuns !== 'function') return []
   try {
@@ -55,7 +55,7 @@ export async function listScreeningRuns(client: FinagentClient): Promise<Screeni
 }
 
 /** Re-open one run by id; null when the channel is absent or fails. */
-export async function getScreeningRun(client: FinagentClient, runId: string): Promise<ScreeningRun | null> {
+export async function getScreeningRun(client: MarketLensClient, runId: string): Promise<ScreeningRun | null> {
   const getRun = channel(client).getRun
   if (typeof getRun !== 'function') return null
   try {

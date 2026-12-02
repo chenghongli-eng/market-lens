@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { CalendarEvent, InvestmentThesis, Quote } from '@finagent/core'
+import type { CalendarEvent, InvestmentThesis, Quote } from '@marketlens/core'
 import { mapUpcomingEvents, thesesNeedingReview, topMovers } from './todayAtoms'
 
 function makeQuote(symbol: string, changePercent: number): Quote {

@@ -39,23 +39,23 @@ interface AgentApi {
   setActiveTools?: (tools: string[]) => void;
 }
 
-import { createCapabilityTools as buildCapabilityTools, fullCapabilities } from '@finagent/shared/capabilities';
-import { isPortfolioToolName } from '@finagent/shared';
-import type { PrivacyLevel } from '@finagent/core';
+import { createCapabilityTools as buildCapabilityTools, fullCapabilities } from '@marketlens/shared/capabilities';
+import { isPortfolioToolName } from '@marketlens/shared';
+import type { PrivacyLevel } from '@marketlens/core';
 import { listSkillResourcesTool, readSkillResourceTool } from './tools/skillResources.ts';
 
 /** Privacy level for Pi tool output, fixed once at module load (spec §60). */
 const PI_PRIVACY_LEVEL = readPrivacyLevelEnv(process.env);
 
 /**
- * Read the Finagent tool-output privacy level from an env object
- * (FINAGENT_PRIVACY_LEVEL=minimal|standard|full). Unknown, empty, or unset
+ * Read the MarketLens tool-output privacy level from an env object
+ * (MARKETLENS_PRIVACY_LEVEL=minimal|standard|full). Unknown, empty, or unset
  * values mean no privacy wrapping — tools keep their raw DATA blocks.
  */
 export function readPrivacyLevelEnv(
   env: Record<string, string | undefined>
 ): 'minimal' | 'standard' | 'full' | undefined {
-  const raw = env.FINAGENT_PRIVACY_LEVEL;
+  const raw = env.MARKETLENS_PRIVACY_LEVEL;
   if (!raw) return undefined;
   const level = raw.trim().toLowerCase();
   if (level === 'minimal' || level === 'standard' || level === 'full') return level;
@@ -100,7 +100,7 @@ function wrapPortfolioExecute(
         const summary = marker >= 0 ? block.text.slice(0, marker) : '';
         return {
           ...block,
-          text: `${summary}\n\n[Finagent privacy level ${level}: portfolio details redacted]`,
+          text: `${summary}\n\n[MarketLens privacy level ${level}: portfolio details redacted]`,
         };
       }),
     };
@@ -167,9 +167,9 @@ interface ProviderOverride {
   models?: ProviderModelConfig[];
 }
 
-/** Parse Folio-owned provider overrides from FINAGENT_PROVIDER_OVERRIDES. */
+/** Parse MarketLens-owned provider overrides from MARKETLENS_PROVIDER_OVERRIDES. */
 function readProviderOverrides(): ProviderOverride[] {
-  const raw = process.env.FINAGENT_PROVIDER_OVERRIDES;
+  const raw = process.env.MARKETLENS_PROVIDER_OVERRIDES;
   if (!raw) return [];
   try {
     const parsed = JSON.parse(raw);
@@ -209,5 +209,5 @@ export function registerProviderOverrides(agent: AgentApi) {
 }
 
 // Type exports
-export type { Quote, Portfolio, Kline, IntradayData } from '@finagent/core';
+export type { Quote, Portfolio, Kline, IntradayData } from '@marketlens/core';
 export type { Tool };

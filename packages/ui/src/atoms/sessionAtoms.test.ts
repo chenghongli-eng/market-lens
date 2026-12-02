@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'bun:test';
 import { createStore } from 'jotai';
-import type { FinagentClient } from '../client';
-import type { Run, SessionMeta } from '@finagent/core';
+import type { MarketLensClient } from '../client';
+import type { Run, SessionMeta } from '@marketlens/core';
 import {
   activeMessagesAtom,
   activeSessionIdAtom,
@@ -28,7 +28,7 @@ function makeSession(title: string): SessionMeta {
   };
 }
 
-function makeClient(): FinagentClient {
+function makeClient(): MarketLensClient {
   return {
     kernel: {
       hydrate: async () => ({ ok: true as const, data: { sessions: savedSessions } }),
@@ -117,7 +117,7 @@ describe('session atoms', () => {
 
   it('hides internal research sessions while preserving user sessions', async () => {
     const store = createStore();
-    savedSessions = [makeSession('Research'), makeSession('__folio_internal_research__'), makeSession('Session A')];
+    savedSessions = [makeSession('Research'), makeSession('__marketlens_internal_research__'), makeSession('Session A')];
 
     await store.set(hydrateSessionsAtom, makeClient());
 

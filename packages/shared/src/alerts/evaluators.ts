@@ -9,7 +9,7 @@ import type {
   PortfolioSnapshot,
   Quote,
   SymbolAlertRuleBase,
-} from '@finagent/core';
+} from '@marketlens/core';
 import type { AlertRuleSnapshot } from './rules-repository.ts';
 
 /**
@@ -22,7 +22,7 @@ import type { AlertRuleSnapshot } from './rules-repository.ts';
  * Unit convention: capability `data` timestamps are epoch SECONDS (the
  * Longbridge CLI convention, matching `Quote.timestamp` / `NewsItem.timestamp`);
  * rule fields (`lastCheckedAt`, `lastTriggeredAt`, `now()`) are epoch MILLISECONDS
- * per the `@finagent/core` contract. Evaluators convert seconds→ms before
+ * per the `@marketlens/core` contract. Evaluators convert seconds→ms before
  * comparing against rule cursors.
  */
 

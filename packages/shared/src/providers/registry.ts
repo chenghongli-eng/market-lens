@@ -1,4 +1,4 @@
-import type { BrokerAccountProvider, FinancialDataProvider } from '@finagent/core';
+import type { BrokerAccountProvider, FinancialDataProvider } from '@marketlens/core';
 
 /** Any provider the router can dispatch to (financial-data or broker-account). */
 export type AnyProvider = FinancialDataProvider | BrokerAccountProvider;

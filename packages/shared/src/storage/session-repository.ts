@@ -1,4 +1,4 @@
-import type { SessionMeta } from '@finagent/core';
+import type { SessionMeta } from '@marketlens/core';
 import type { JsonFileStore } from './json-file-store.ts';
 import { withWriteLock } from './write-lock.ts';
 

@@ -8,7 +8,7 @@
 
 import { atom, type PrimitiveAtom, type SetStateAction } from 'jotai';
 
-const PREFS_PREFIX = 'folio.prefs.';
+const PREFS_PREFIX = 'marketlens.prefs.';
 
 export interface StorageLike {
   getItem(key: string): string | null;

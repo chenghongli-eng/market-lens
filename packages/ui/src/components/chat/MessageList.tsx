@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Message } from '@finagent/core';
+import type { Message } from '@marketlens/core';
 import { TurnCard } from './TurnCard';
 
 interface MessageListProps {

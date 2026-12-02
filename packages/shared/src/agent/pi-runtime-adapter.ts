@@ -16,8 +16,8 @@ import type {
   ToolDefinition,
   WorkspaceContext,
   SupportedLocale,
-} from '@finagent/core';
-import type { SkillHub } from '@finagent/skill-hub';
+} from '@marketlens/core';
+import type { SkillHub } from '@marketlens/skill-hub';
 import { FinanceToolRegistry } from './finance-tool-registry.ts';
 import { createPhaseOneRegistry } from '../capabilities/index.ts';
 import { MarketDataService } from './market-data-service.ts';
@@ -36,7 +36,7 @@ export interface PiRuntimeAdapterOptions {
   marketData?: MarketDataService;
   rpcClient?: PiRpcClient;
   rpc?: PiRpcClientOptions;
-  /** Directory holding one JSONL session file per Folio session. */
+  /** Directory holding one JSONL session file per MarketLens session. */
   sessionDir?: string;
   /** Skill hub used to build the progressive skill index in the system prompt. */
   skillHub?: SkillHub;
@@ -71,11 +71,11 @@ interface RuntimeSessionState {
 const DEFAULT_THINKING_LEVELS = ['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
 
 /**
- * Pi runtime adapter: maps Folio sessions to Pi JSONL session files and turns
- * the raw Pi event stream into Folio AgentEvents.
+ * Pi runtime adapter: maps MarketLens sessions to Pi JSONL session files and turns
+ * the raw Pi event stream into MarketLens AgentEvents.
  *
  * One Pi process is shared; session isolation comes from per-session session
- * files (`switch_session`), so each Folio session keeps its own conversation
+ * files (`switch_session`), so each MarketLens session keeps its own conversation
  * that survives app restarts.
  */
 export class PiRuntimeAdapter implements AgentRuntime {
@@ -88,7 +88,7 @@ export class PiRuntimeAdapter implements AgentRuntime {
   private readonly sessions = new Map<string, RuntimeSessionState>();
   /** Active session file in the runtime. */
   private activePath: string | null = null;
-  /** Last configured Pi extension list + the Finagent-core-only subset. */
+  /** Last configured Pi extension list + the MarketLens-core-only subset. */
   private extensions: string[] = [];
   private coreExtensions: string[] = [];
   /** True once optional extensions were dropped for reliability (Diagnostics). */
@@ -100,7 +100,7 @@ export class PiRuntimeAdapter implements AgentRuntime {
     const marketData = options.marketData ?? new MarketDataService();
     this.registry = options.registry ?? new FinanceToolRegistry(createPhaseOneRegistry(marketData));
     this.rpcClient = options.rpcClient ?? new PiRpcClient(options.rpc);
-    this.sessionDir = options.sessionDir ?? join(homedir(), '.finagent', 'pi-sessions');
+    this.sessionDir = options.sessionDir ?? join(homedir(), '.marketlens', 'pi-sessions');
     this.skillHub = options.skillHub;
     this.readinessProvider = options.readinessProvider;
     this.now = options.now ?? Date.now;
@@ -117,7 +117,7 @@ export class PiRuntimeAdapter implements AgentRuntime {
    */
   setExtensions(extensions: string[]): void {
     this.extensions = extensions;
-    // The Finagent extension is the first entry (V7 listBundledPiExtensions);
+    // The MarketLens extension is the first entry (V7 listBundledPiExtensions);
     // everything after it is an optional observability extension. On failure
     // this slice is what the retry degrades to (V8.1 §37).
     this.coreExtensions = extensions.slice(0, 1).filter(Boolean);
@@ -152,7 +152,7 @@ export class PiRuntimeAdapter implements AgentRuntime {
   /** 
    * Run one prompt, with one retry at most. If the FIRST attempt dies at
    * startup with an optional-extension load failure (V8.1 §37), the retry
-   * drops the optional extensions and respawns with the Finagent core only —
+   * drops the optional extensions and respawns with the MarketLens core only —
    * observability can never block agent execution. The failed attempt's
    * run_failed event is suppressed on the retry path so the conversation does
    * not see a spurious infrastructure error.
@@ -168,7 +168,7 @@ export class PiRuntimeAdapter implements AgentRuntime {
 
       // First attempt ended without a terminal event → an infrastructure
       // startup failure attributable to an optional extension. Degrade once
-      // to the Finagent core extension and retry this same prompt.
+      // to the MarketLens core extension and retry this same prompt.
       this.rpcClient.updateExtensions(this.coreExtensions);
       await this.rpcClient.restart().catch(() => undefined);
       this.degraded = true;
@@ -300,7 +300,7 @@ export class PiRuntimeAdapter implements AgentRuntime {
   async disposeSession(sessionId: string): Promise<void> {
     const state = this.sessions.get(sessionId);
     this.sessions.delete(sessionId);
-    // Remove the Pi conversation file together with the Folio session. The
+    // Remove the Pi conversation file together with the MarketLens session. The
     // path is deterministic per session, so this works even when the session
     // was created but never ran.
     await unlink(join(this.sessionDir, `${sessionId}.jsonl`)).catch(() => undefined);
@@ -509,7 +509,7 @@ function buildPrompt(
     : '';
 
   return [
-    'You are Finagent, a finance agent backend.',
+    'You are MarketLens, a finance agent backend.',
     'Use only registered finance tools for market, K-line, intraday, and portfolio data.',
     'Never construct LongBridge CLI commands directly.',
     'Plan, call tools, observe results, then provide the final answer.',
@@ -535,8 +535,8 @@ function buildPrompt(
  */
 const TYPED_BLOCK_INSTRUCTION = [
   'Optional typed answer blocks: after your Markdown answer you may append up to two data blocks for concrete tool-returned figures.',
-  'A block is a fenced code block with language folio-block whose body is exactly one JSON object, e.g.',
-  '```folio-block',
+  'A block is a fenced code block with language marketlens-block whose body is exactly one JSON object, e.g.',
+  '```marketlens-block',
   '{"version":1,"type":"metric_grid","metrics":[{"label":"Last","value":123.45,"unit":"price","currency":"USD","asOf":"2026-01-15T00:00:00Z","evidenceIds":["tool-call-id"]}]}',
   '```',
   'Types: metric_grid (KPI cards), data_table (columns with keys/labels/units + rows), time_series_chart (points t=ISO ascending, v=number), comparison_table (columns + labeled rows).',
@@ -566,7 +566,7 @@ const CITATION_INSTRUCTION = [
   'Inline citations: when you state a fact taken from a tool result, append a citation marker immediately after the claim.',
   'A marker is exactly ⟦cite:<tool-call-id>⟧ where <tool-call-id> is the id from that tool result\'s EVIDENCE line.',
   'Example: "AAPL last traded at 182.31 USD.⟦cite:get_quote-1737012345678⟧"',
-  'Only cite ids that appeared in this conversation, never invent ids, and never place markers inside folio-block fences or code blocks.',
+  'Only cite ids that appeared in this conversation, never invent ids, and never place markers inside marketlens-block fences or code blocks.',
 ].join('\n');
 
 function buildSkillIndexSection(

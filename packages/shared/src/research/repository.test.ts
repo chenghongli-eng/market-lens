@@ -2,7 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
-import type { ResearchReport, ResearchRunSummary } from '@finagent/core';
+import type { ResearchReport, ResearchRunSummary } from '@marketlens/core';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { ResearchReportRepository } from './repository.ts';
 
@@ -10,7 +10,7 @@ let dir = '';
 let store: JsonFileStore;
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-research-'));
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-research-'));
   store = new JsonFileStore(dir);
 });
 

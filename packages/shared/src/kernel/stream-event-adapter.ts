@@ -2,8 +2,8 @@
 // 供 RunManager 在现有 AgentEvent 广播旁并行产出协议事件（issue #27，
 // docs/adr/0001-stream-event-protocol.md，Migration step 2）。
 
-import type { AgentEvent, StreamCancelReason, StreamEvent } from '@finagent/core';
-import { STREAM_EVENT_PROTOCOL_VERSION } from '@finagent/core';
+import type { AgentEvent, StreamCancelReason, StreamEvent } from '@marketlens/core';
+import { STREAM_EVENT_PROTOCOL_VERSION } from '@marketlens/core';
 
 /**
  * run_failed 的 error.code → 取消原因（ADR 0001 §Cross-cutting contracts）。

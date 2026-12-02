@@ -4,8 +4,8 @@ import type { LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next';
 import { useAtomValue, useSetAtom } from 'jotai'
-import type { AlertTriggerEvent, ApiResult, CalendarEvent, HeatmapTile, InvestmentThesis, ResearchReport } from '@finagent/core'
-import { formatShortDate } from '@finagent/i18n'
+import type { AlertTriggerEvent, ApiResult, CalendarEvent, HeatmapTile, InvestmentThesis, ResearchReport } from '@marketlens/core'
+import { formatShortDate } from '@marketlens/i18n'
 import {
   activeSymbolAtom,
   alertStateAtom,
@@ -25,7 +25,7 @@ import { DemoBadge } from '../primitives/DemoBadge'
 import { analyzePortfolioRiskAtom } from '../../atoms/portfolioRiskAtoms'
 import { loadSymbolReports } from '../../atoms/researchAtoms'
 import { loadTheses } from '../../client/thesis'
-import { useFinagentClient, type FinagentClient } from '../../client'
+import { useMarketLensClient, type MarketLensClient } from '../../client'
 import { formatMoney, formatPercent } from '../../lib/money'
 import { portfolioFailureDetail } from '../../lib/portfolioFailure'
 import { PortfolioCard } from '../portfolio/PortfolioCard'
@@ -53,7 +53,7 @@ function formatWhen(timestamp: number, t: TFunction): string {
 }
 
 /**
- * Defensive calendar-event loader. `FinagentClient.market` has no calendar
+ * Defensive calendar-event loader. `MarketLensClient.market` has no calendar
  * method yet (see "needed channel" in the completion report); this degrades to
  * `[]` so the Upcoming Events section renders its honest empty state.
  */
@@ -61,7 +61,7 @@ interface CalendarCapableMarket {
   getCalendarEvents?: (input: { eventType?: string; symbols?: string[] }) => Promise<ApiResult<CalendarEvent[]>>
 }
 
-async function loadUpcomingEvents(client: FinagentClient, symbols: string[]): Promise<CalendarEvent[]> {
+async function loadUpcomingEvents(client: MarketLensClient, symbols: string[]): Promise<CalendarEvent[]> {
   const market = client.market as unknown as CalendarCapableMarket
   const fetch = market?.getCalendarEvents
   if (typeof fetch !== 'function') return []
@@ -75,7 +75,7 @@ async function loadUpcomingEvents(client: FinagentClient, symbols: string[]): Pr
 
 export const TodayView: React.FC = () => {
   const { t } = useTranslation()
-  const client = useFinagentClient()
+  const client = useMarketLensClient()
   const watchlist = useAtomValue(watchlistAtom)
   const movers = useAtomValue(watchlistMoversAtom)
   const portfolioView = useAtomValue(portfolioViewAtom)
@@ -331,55 +331,55 @@ export const TodayView: React.FC = () => {
   })()
 
   return (
-    <div className="folio-today-view h-full overflow-y-auto bg-background px-6 py-6" data-testid="today-view">
-      <div className="folio-today-content mx-auto max-w-6xl">
-        <header className="folio-today-heading mb-6">
+    <div className="marketlens-today-view h-full overflow-y-auto bg-background px-6 py-6" data-testid="today-view">
+      <div className="marketlens-today-content mx-auto max-w-6xl">
+        <header className="marketlens-today-heading mb-6">
           <h1 className="font-display-lg text-foreground">{t('today.greeting')}</h1>
           <p>{t('today.heroSubtitle')}</p>
         </header>
-        <div className="folio-today-bento grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <section className="folio-stitch-card lg:col-span-2" data-testid="today-portfolio-glance">
-            <div className="folio-stitch-card-heading">
+        <div className="marketlens-today-bento grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <section className="marketlens-stitch-card lg:col-span-2" data-testid="today-portfolio-glance">
+            <div className="marketlens-stitch-card-heading">
               <h2>{t('portfolio.totalValue')}</h2>
               <span className="flex items-center gap-2">
                 {(portfolioCache.isDemo || quotesAreDemo) && <DemoBadge />}
-                <span className="folio-card-menu" aria-hidden="true">•••</span>
+                <span className="marketlens-card-menu" aria-hidden="true">•••</span>
               </span>
             </div>
             {portfolioContent}
-            <div className="folio-today-mover-columns mt-5 grid grid-cols-2 gap-4 border-t border-border pt-4">
-              <div><h3>{t('today.topGainers')}</h3>{movers.length > 0 ? movers.filter((item) => (item.changePercent ?? 0) >= 0).slice(0, 2).map((item) => <div className="folio-today-mini-row" key={item.symbol}><span>{item.symbol}</span><strong className="text-positive">{formatPercent(item.changePercent)}</strong></div>) : <div className="folio-today-muted">{DASH}</div>}</div>
-              <div className="border-l border-border pl-4"><h3>{t('today.topLosers')}</h3>{movers.length > 0 ? movers.filter((item) => (item.changePercent ?? 0) < 0).slice(0, 2).map((item) => <div className="folio-today-mini-row" key={item.symbol}><span>{item.symbol}</span><strong className="text-negative">{formatPercent(item.changePercent)}</strong></div>) : <div className="folio-today-muted">{DASH}</div>}</div>
+            <div className="marketlens-today-mover-columns mt-5 grid grid-cols-2 gap-4 border-t border-border pt-4">
+              <div><h3>{t('today.topGainers')}</h3>{movers.length > 0 ? movers.filter((item) => (item.changePercent ?? 0) >= 0).slice(0, 2).map((item) => <div className="marketlens-today-mini-row" key={item.symbol}><span>{item.symbol}</span><strong className="text-positive">{formatPercent(item.changePercent)}</strong></div>) : <div className="marketlens-today-muted">{DASH}</div>}</div>
+              <div className="border-l border-border pl-4"><h3>{t('today.topLosers')}</h3>{movers.length > 0 ? movers.filter((item) => (item.changePercent ?? 0) < 0).slice(0, 2).map((item) => <div className="marketlens-today-mini-row" key={item.symbol}><span>{item.symbol}</span><strong className="text-negative">{formatPercent(item.changePercent)}</strong></div>) : <div className="marketlens-today-muted">{DASH}</div>}</div>
             </div>
           </section>
 
-          <section className="folio-stitch-card" data-testid="today-upcoming-events">
-            <div className="folio-stitch-card-heading"><h2>{t('today.upcomingEvents')}</h2><span className="flex items-center gap-2">{eventsAreDemo && <DemoBadge />}<CalendarDays className="h-4 w-4 text-foreground/48" /></span></div>
+          <section className="marketlens-stitch-card" data-testid="today-upcoming-events">
+            <div className="marketlens-stitch-card-heading"><h2>{t('today.upcomingEvents')}</h2><span className="flex items-center gap-2">{eventsAreDemo && <DemoBadge />}<CalendarDays className="h-4 w-4 text-foreground/48" /></span></div>
             {upcomingContent}
-            <button type="button" onClick={() => setNavSection('events')} className="folio-stitch-secondary-button mt-5 w-full">{t('events.title')}</button>
+            <button type="button" onClick={() => setNavSection('events')} className="marketlens-stitch-secondary-button mt-5 w-full">{t('events.title')}</button>
           </section>
 
-          <section className="folio-stitch-card lg:col-span-3" data-testid="today-watchlist-activity">
-            <div className="folio-stitch-card-heading"><h2>{t('today.watchlistMovers')}</h2><span className="flex items-center gap-2">{quotesAreDemo && <DemoBadge />}<button type="button" onClick={() => setNavSection('watchlist')} className="folio-stitch-text-button">{t('navigation.watchlist')}</button></span></div>
+          <section className="marketlens-stitch-card lg:col-span-3" data-testid="today-watchlist-activity">
+            <div className="marketlens-stitch-card-heading"><h2>{t('today.watchlistMovers')}</h2><span className="flex items-center gap-2">{quotesAreDemo && <DemoBadge />}<button type="button" onClick={() => setNavSection('watchlist')} className="marketlens-stitch-text-button">{t('navigation.watchlist')}</button></span></div>
             {moversContent}
           </section>
         </div>
 
-        <div className="folio-today-actions mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="marketlens-today-actions mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
           <QuickAction icon={Search} label={t('today.quickActionDeepResearch')} hint={t('today.quickActionDeepResearchHint')} onClick={handleResearchStock} tone="blue" />
           <QuickAction icon={BriefcaseBusiness} label={t('today.quickActionReviewPortfolio')} hint={t('today.quickActionReviewPortfolioHint')} onClick={handleAnalyzePortfolio} tone="green" />
           <QuickAction icon={GitCompareArrows} label={t('today.quickActionCompareStocks')} hint={t('today.quickActionCompareStocksHint')} onClick={handleCompare} tone="violet" />
         </div>
 
-        <div className="folio-today-secondary mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="marketlens-today-secondary mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <DailyBriefSection onManage={() => setAutomationOpen(true)} />
           <MarketPulse />
           <TodaySection title={t('today.triggeredAlerts')}>{alertsContent}</TodaySection>
           <TodaySection title={t('today.recentResearch')}>{researchContent}</TodaySection>
           <TodaySection title={t('today.thesesNeedingReview')}>{thesesContent}</TodaySection>
         </div>
-        <section className="folio-stitch-card mt-4" data-testid="today-heatmap">
-          <div className="folio-stitch-card-heading"><h2>{t('portfolio.heatmap.title')}</h2>{quotesAreDemo && <DemoBadge />}</div>
+        <section className="marketlens-stitch-card mt-4" data-testid="today-heatmap">
+          <div className="marketlens-stitch-card-heading"><h2>{t('portfolio.heatmap.title')}</h2>{quotesAreDemo && <DemoBadge />}</div>
           <HeatmapPanel
             source={heatmapSource}
             onSelect={(tile) => setActiveSymbol(tile.workspaceSymbol)}
@@ -402,7 +402,7 @@ const QuickAction: React.FC<{
   tone: 'blue' | 'green' | 'violet'
   onClick: () => void
 }> = ({ icon: Icon, label, hint, tone, onClick }) => (
-  <button type="button" onClick={onClick} className={`folio-quick-action group flex items-center gap-3 rounded-[9px] border border-border px-3 py-2.5 text-left transition-smooth hover:border-[var(--mac-blue)]/35 hover:bg-[var(--mac-blue-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25 ${tone === 'blue' ? 'bg-accent/5' : tone === 'green' ? 'bg-positive/5' : 'bg-info/5'}`}>
+  <button type="button" onClick={onClick} className={`marketlens-quick-action group flex items-center gap-3 rounded-[9px] border border-border px-3 py-2.5 text-left transition-smooth hover:border-[var(--mac-blue)]/35 hover:bg-[var(--mac-blue-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25 ${tone === 'blue' ? 'bg-accent/5' : tone === 'green' ? 'bg-positive/5' : 'bg-info/5'}`}>
     <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] ${tone === 'blue' ? 'bg-accent/10 text-accent' : tone === 'green' ? 'bg-positive/10 text-positive' : 'bg-info/10 text-info'}`}><Icon className="h-4 w-4" strokeWidth={1.8} /></span>
     <span className="min-w-0 flex-1"><span className="block text-[12px] font-semibold text-foreground">{label}</span><span className="mt-0.5 block truncate text-[11px] text-foreground/44">{hint}</span></span>
     <ArrowUpRight className="h-3.5 w-3.5 text-accent/55 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

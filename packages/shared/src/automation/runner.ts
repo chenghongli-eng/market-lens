@@ -10,11 +10,11 @@ import type {
   Quote,
   ResearchDiff,
   StrategyId,
-} from '@finagent/core'
+} from '@marketlens/core'
 import { MATERIAL_PRICE_MOVE_PCT } from '../research-diff/materiality.ts'
 import type { ResearchDiffRepository } from '../research-diff/repository.ts'
 import { AUTOMATION_TYPE_KEYS } from './notifications.ts'
-import { createSyncI18n, type SupportedLocale } from '@finagent/i18n'
+import { createSyncI18n, type SupportedLocale } from '@marketlens/i18n'
 
 /**
  * The automation executor (spec §21–25).

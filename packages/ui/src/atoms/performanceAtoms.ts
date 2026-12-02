@@ -5,7 +5,7 @@ import type {
   SkillPerformance,
   StrategyCalibration,
   StrategyPerformance,
-} from '@finagent/core';
+} from '@marketlens/core';
 import {
   loadSkillCalibration,
   loadSkillPerformance,
@@ -69,4 +69,4 @@ export type {
   SkillPerformance,
   StrategyCalibration,
   StrategyPerformance,
-} from '@finagent/core';
+} from '@marketlens/core';

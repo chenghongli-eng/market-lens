@@ -2,7 +2,7 @@ import { afterAll, beforeAll, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider, createStore } from 'jotai';
-import type { InvestmentThesis, ResearchReport } from '@finagent/core';
+import type { InvestmentThesis, ResearchReport } from '@marketlens/core';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { TestI18n } from '../../test/testI18n';
 import { activeSymbolAtom } from '../../atoms/workspaceAtoms';

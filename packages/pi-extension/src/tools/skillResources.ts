@@ -2,7 +2,7 @@
 //
 // The agent receives a compact skill metadata index in its system prompt and
 // loads SKILL.md bodies / references on demand through these tools. Resources
-// live in the directory named by FINAGENT_SKILLS_DIR (set by the Folio main
+// live in the directory named by MARKETLENS_SKILLS_DIR (set by the MarketLens main
 // process when spawning the runtime).
 
 import { Type } from '@sinclair/typebox';
@@ -11,7 +11,7 @@ import { join, relative, resolve, sep } from 'node:path';
 import { validateParams } from './validation.ts';
 
 function skillsRoot(): string | null {
-  const root = process.env.FINAGENT_SKILLS_DIR;
+  const root = process.env.MARKETLENS_SKILLS_DIR;
   if (!root) return null;
   return resolve(root);
 }

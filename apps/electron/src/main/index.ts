@@ -3,28 +3,28 @@ import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { AgentKernelHost, toIpcResult } from './kernelHost.ts';
 import { registerAboutIpc } from './about.ts';
-import { writeSupportBundle } from '@finagent/shared/diagnostics';
-import { loadFinagentEnv } from './loadEnv.ts';
-import { getRuntimeRoot } from '@finagent/shared/resources';
+import { writeSupportBundle } from '@marketlens/shared/diagnostics';
+import { loadMarketLensEnv } from './loadEnv.ts';
+import { getRuntimeRoot } from '@marketlens/shared/resources';
 let mainWindow: BrowserWindow | null = null;
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const appRoot = join(__dirname, '../..');
 if (app.isPackaged) {
-  process.env.FINAGENT_PACKAGED = '1';
+  process.env.MARKETLENS_PACKAGED = '1';
 }
 const runtimeRoot = getRuntimeRoot();
 
-if (process.env.FINAGENT_USER_DATA_DIR) {
-  app.setPath('userData', process.env.FINAGENT_USER_DATA_DIR);
+if (process.env.MARKETLENS_USER_DATA_DIR) {
+  app.setPath('userData', process.env.MARKETLENS_USER_DATA_DIR);
 }
 
-loadFinagentEnv({
+loadMarketLensEnv({
   roots: [runtimeRoot, appRoot],
 });
 // Only one main process may reconcile/write checkpoints in a userData profile.
 if (!app.requestSingleInstanceLock()) app.exit(0);
 app.on('second-instance', () => {
-  if (process.env.FINAGENT_E2E_HIDDEN === '1') return;
+  if (process.env.MARKETLENS_E2E_HIDDEN === '1') return;
   if (mainWindow?.isMinimized()) mainWindow.restore();
   mainWindow?.focus();
 });
@@ -35,11 +35,11 @@ const isDev = !app.isPackaged;
 function createWindow() {
   // Test-harness window policy (see docs/release-gates.md §Test tiers):
   //   - default (real user): window is visible
-  //   - FINAGENT_E2E_HIDDEN=1 (all e2e harnesses): window never appears on
+  //   - MARKETLENS_E2E_HIDDEN=1 (all e2e harnesses): window never appears on
   //     screen — CDP/renderer keep working, nothing flashes on the desktop
-  //   - FINAGENT_E2E_VISIBLE=1 (manual debugging): force visible
+  //   - MARKETLENS_E2E_VISIBLE=1 (manual debugging): force visible
   const windowVisible =
-    process.env.FINAGENT_E2E_VISIBLE === '1' || process.env.FINAGENT_E2E_HIDDEN !== '1';
+    process.env.MARKETLENS_E2E_VISIBLE === '1' || process.env.MARKETLENS_E2E_HIDDEN !== '1';
   mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
@@ -59,9 +59,9 @@ function createWindow() {
   agentKernelHost.attach(mainWindow);
 
   // Load the app
-  if (isDev && process.env.FINAGENT_FORCE_PROD_LOAD !== '1') {
+  if (isDev && process.env.MARKETLENS_FORCE_PROD_LOAD !== '1') {
     mainWindow.loadURL('http://localhost:5173');
-    if (process.env.FINAGENT_OPEN_DEVTOOLS === '1') {
+    if (process.env.MARKETLENS_OPEN_DEVTOOLS === '1') {
       mainWindow.webContents.openDevTools();
     }
   } else {
@@ -181,7 +181,7 @@ ipcMain.handle('longbridge:getStatus', async () =>
   toIpcResult(() => agentKernelHost.getLongBridgeStatus())
 );
 
-// Folio V3: capabilities, skill readiness, research, thesis, compare, alerts, risk
+// MarketLens V3: capabilities, skill readiness, research, thesis, compare, alerts, risk
 ipcMain.handle('capabilities:list', async () =>
   toIpcResult(() => agentKernelHost.listCapabilities())
 );
@@ -412,8 +412,8 @@ ipcMain.handle('diagnostics:export', async () =>
   toIpcResult(async () => {
     const bundle = await agentKernelHost.collectDiagnostics();
     const result = await dialog.showSaveDialog({
-      title: 'Export Folio diagnostics',
-      defaultPath: join(app.getPath('documents'), `folio-diagnostics-${Date.now()}.json`),
+      title: 'Export MarketLens diagnostics',
+      defaultPath: join(app.getPath('documents'), `marketlens-diagnostics-${Date.now()}.json`),
       filters: [{ name: 'JSON', extensions: ['json'] }],
     });
     if (result.canceled || !result.filePath) return { canceled: true };

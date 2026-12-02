@@ -1,5 +1,5 @@
 {
-  "name": "@finagent/shared",
+  "name": "@marketlens/shared",
   "version": "0.1.0",
   "type": "module",
   "main": "./src/index.ts",
@@ -20,12 +20,12 @@
     "./providers/yahoo": "./src/providers/yahoo/index.ts"
   },
   "dependencies": {
-    "@finagent/core": "workspace:*",
-    "@finagent/i18n": "workspace:*",
-    "@finagent/longbridge-tools": "workspace:*",
+    "@marketlens/core": "workspace:*",
+    "@marketlens/i18n": "workspace:*",
+    "@marketlens/longbridge-tools": "workspace:*",
     "@sinclair/typebox": "^0.34.0",
     "zod": "^3.23.0",
-    "@finagent/skill-hub": "workspace:*"
+    "@marketlens/skill-hub": "workspace:*"
   },
   "scripts": {
     "test": "bun test",

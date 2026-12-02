@@ -5,8 +5,8 @@ import type {
   EvaluationExperiment,
   EvaluationResultRecord,
   EvaluationRun,
-} from '@finagent/core';
-import { useFinagentClient, type EvaluationExperimentDetail } from '../../client';
+} from '@marketlens/core';
+import { useMarketLensClient, type EvaluationExperimentDetail } from '../../client';
 import { Button } from '../primitives/Button';
 import { failureModeLabel, formatDate, metricKindLabel, metricLabel, scorePercent, shortSha } from './format';
 import type { CaseRef } from './EvaluationCenter';
@@ -53,7 +53,7 @@ export const ExperimentDetail: React.FC<{
   onOpenCase: (caseRef: CaseRef) => void;
 }> = ({ experimentId, detail, onLoadDetail, onBack, onOpenCase }) => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

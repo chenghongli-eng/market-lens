@@ -9,7 +9,7 @@ import { openSync, closeSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { Type } from '@sinclair/typebox';
-import type { AgentRuntime, AgentEvent, AgentRunInput, FinanceCapability } from '@finagent/core';
+import type { AgentRuntime, AgentEvent, AgentRunInput, FinanceCapability } from '@marketlens/core';
 import { AgentKernel } from '../../../packages/shared/src/kernel/agent-kernel';
 import { ResearchService } from '../../../packages/shared/src/research/service';
 import { ResearchReportRepository } from '../../../packages/shared/src/research/repository';
@@ -17,8 +17,8 @@ import { JsonFileStore } from '../../../packages/shared/src/storage/json-file-st
 import { createCapabilityRegistry } from '../../../packages/shared/src/capabilities';
 import { parseSynthesisJson } from '../../../packages/shared/src/research/agent-synth';
 
-const output = resolve(process.env.FINAGENT_RECOVERY_OUTPUT ?? 'apps/electron/e2e/artifacts/research-recovery-kernel');
-const model = process.env.FINAGENT_RECOVERY_MODEL ?? 'deepseek-chat';
+const output = resolve(process.env.MARKETLENS_RECOVERY_OUTPUT ?? 'apps/electron/e2e/artifacts/research-recovery-kernel');
+const model = process.env.MARKETLENS_RECOVERY_MODEL ?? 'deepseek-chat';
 const symbol = 'NVDA.US';
 const [mode, oldId] = process.argv.slice(2);
 await mkdir(output, { recursive: true });
@@ -95,7 +95,7 @@ if (!mode) {
     await save('final-report.json', report);
     const verification = {
       mode:'live AgentKernel + ResearchService; DeepSeek HTTP runtime; Longbridge news',
-      transport:process.env.FINAGENT_RECOVERY_NEWS_RELAY === '1' ? 'live MCP relay' : 'Longbridge CLI',
+      transport:process.env.MARKETLENS_RECOVERY_NEWS_RELAY === '1' ? 'live MCP relay' : 'Longbridge CLI',
       killedPid, killPoint:'first real model stream delta after durable news retrieval',
       beforeRunId:before.summary.id, afterRunId:after.summary.id,
       beforeAgentRunId:(await json('stream-started.json')).runId,
@@ -164,7 +164,7 @@ if (!mode) {
       const request={id:randomUUID(),symbol,requestedAt:Date.now()};
       await save('retrieval-request.json',request);
       let data;
-      if(process.env.FINAGENT_RECOVERY_NEWS_RELAY==='1') {
+      if(process.env.MARKETLENS_RECOVERY_NEWS_RELAY==='1') {
         const response=await until(async()=> {
           const value=await json('retrieval-response.json');
           return value.requestId===request.id ? value : undefined;

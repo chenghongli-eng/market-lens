@@ -10,7 +10,7 @@ import type {
   PortfolioSnapshot,
   Quote,
   ScreeningCandidate,
-} from '@finagent/core'
+} from '@marketlens/core'
 import { defineCapability } from '../capabilities/define.ts'
 import { createCapabilityRegistry } from '../capabilities/registry.ts'
 import { JsonFileStore } from '../storage/json-file-store.ts'
@@ -221,7 +221,7 @@ function candidate(symbol: string, changePercent: number): ScreeningCandidate {
 let dir = ''
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-pulse-'))
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-pulse-'))
 })
 
 afterEach(async () => {

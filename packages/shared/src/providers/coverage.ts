@@ -2,7 +2,7 @@ import type {
   CapabilityId,
   ProviderCoverage,
   ProviderRoutingConfig,
-} from '@finagent/core';
+} from '@marketlens/core';
 
 /**
  * The capabilities every broker-account provider serves (spec §7). These map

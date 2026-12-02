@@ -6,8 +6,8 @@ import type {
   ResearchOpinion,
   ResearchOutcome,
   OutcomeStatus,
-} from '@finagent/core'
-import { OUTCOME_ENGINE_VERSION } from '@finagent/core'
+} from '@marketlens/core'
+import { OUTCOME_ENGINE_VERSION } from '@marketlens/core'
 
 /**
  * Outcome Engine (spec §32–35). Turns a snapshotted ResearchOpinion plus the

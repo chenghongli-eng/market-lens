@@ -8,21 +8,21 @@ import { ThemeProvider } from './ThemeProvider';
 import { TooltipProvider } from '../ui/tooltip';
 import { Toaster } from 'sonner';
 import {
-  FinagentClientProvider,
+  MarketLensClientProvider,
   fallbackClient,
-  useFinagentClient,
-  type FinagentClient,
+  useMarketLensClient,
+  type MarketLensClient,
 } from '../../client';
 import { I18nProvider } from '../../i18n/I18nProvider';
-import type { LongBridgeStatus } from '@finagent/core';
+import type { LongBridgeStatus } from '@marketlens/core';
 
 interface AppShellProps {
-  client?: FinagentClient;
+  client?: MarketLensClient;
 }
 
 export const AppShell: React.FC<AppShellProps> = ({ client = fallbackClient }) => {
   return (
-    <FinagentClientProvider client={client}>
+    <MarketLensClientProvider client={client}>
       <I18nProvider>
         <ThemeProvider>
           <TooltipProvider delayDuration={450} skipDelayDuration={100}>
@@ -38,14 +38,14 @@ export const AppShell: React.FC<AppShellProps> = ({ client = fallbackClient }) =
           </TooltipProvider>
         </ThemeProvider>
       </I18nProvider>
-    </FinagentClientProvider>
+    </MarketLensClientProvider>
   );
 };
 
 const LongBridgeBanner: React.FC = () => {
   const [status, setStatus] = useState<LongBridgeStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
 
   useEffect(() => {
     let mounted = true;
@@ -76,7 +76,7 @@ const LongBridgeBanner: React.FC = () => {
   const title = paused ? 'LongBridge paused: ' : 'LongBridge setup needed: ';
 
   return (
-    <div className="folio-banner border-b px-4 py-2">
+    <div className="marketlens-banner border-b px-4 py-2">
       <span className="font-semibold text-foreground">{title}</span>
       <span className="text-foreground/78">{message}</span>
       <span className="ml-2 text-foreground/54">{action}</span>

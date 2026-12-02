@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import type { RiskSeverity } from '@finagent/core';
-import { createSyncI18n } from '@finagent/i18n';
+import type { RiskSeverity } from '@marketlens/core';
+import { createSyncI18n } from '@marketlens/i18n';
 import { severityVisual } from './portfolioRiskAtoms';
 
 describe('severityVisual', () => {

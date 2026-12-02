@@ -1,4 +1,4 @@
-import type { AgentSessionSnapshot } from '@finagent/core';
+import type { AgentSessionSnapshot } from '@marketlens/core';
 
 export type FinanceIntent = 'quote' | 'kline' | 'portfolio' | 'portfolio_risk' | 'intraday' | 'unsupported';
 

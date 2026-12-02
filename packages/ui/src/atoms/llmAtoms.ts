@@ -4,8 +4,8 @@ import type {
   LlmModel,
   LlmRuntimeState,
   ProviderStatus,
-} from '@finagent/core';
-import type { FinagentClient } from '../client';
+} from '@marketlens/core';
+import type { MarketLensClient } from '../client';
 
 // ---------------------------------------------------------------------------
 // LLM control-plane state: hydrated from the Pi runtime through the kernel.
@@ -40,7 +40,7 @@ export const llmCredentialsAtom = atom<CredentialInfo[]>([]);
 /** Hydrate the full LLM state snapshot from the kernel. */
 export const hydrateLlmAtom = atom(
   null,
-  async (_get, set, client: FinagentClient) => {
+  async (_get, set, client: MarketLensClient) => {
     set(llmStateAtom, (state) => ({ ...state, loading: true, error: null }));
     try {
       const result = await client.llm.getState();
@@ -74,7 +74,7 @@ export const hydrateLlmAtom = atom(
 
 export const refreshLlmModelsAtom = atom(
   null,
-  async (_get, set, client: FinagentClient) => {
+  async (_get, set, client: MarketLensClient) => {
     const result = await client.llm.listModels();
     if (result.ok) {
       set(llmModelsAtom, result.data);
@@ -85,7 +85,7 @@ export const refreshLlmModelsAtom = atom(
 
 export const refreshLlmProvidersAtom = atom(
   null,
-  async (_get, set, client: FinagentClient) => {
+  async (_get, set, client: MarketLensClient) => {
     const [providers, credentials] = await Promise.all([
       client.llm.getProviders(),
       client.llm.listCredentials(),
@@ -98,7 +98,7 @@ export const refreshLlmProvidersAtom = atom(
 
 export const setLlmModelAtom = atom(
   null,
-  async (_get, set, input: { client: FinagentClient; provider: string; modelId: string }) => {
+  async (_get, set, input: { client: MarketLensClient; provider: string; modelId: string }) => {
     const { client, provider, modelId } = input;
     set(llmStateAtom, (state) => ({ ...state, error: null }));
     const result = await client.llm.setModel(provider, modelId);
@@ -116,7 +116,7 @@ export const setLlmModelAtom = atom(
 
 export const setLlmThinkingAtom = atom(
   null,
-  async (_get, set, input: { client: FinagentClient; level: string }) => {
+  async (_get, set, input: { client: MarketLensClient; level: string }) => {
     const { client, level } = input;
     const result = await client.llm.setThinkingLevel(level);
     if (result.ok) {

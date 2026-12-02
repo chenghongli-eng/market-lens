@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import { initReactI18next } from 'react-i18next'
 import { createInstance } from 'i18next'
-import { buildI18nOptions } from '@finagent/i18n'
+import { buildI18nOptions } from '@marketlens/i18n'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import type {
@@ -10,7 +10,7 @@ import type {
   SkillPerformance,
   StrategyCalibration,
   StrategyPerformance,
-} from '@finagent/core'
+} from '@marketlens/core'
 import { installHappyDom } from '../../test/setupHappyDom'
 import { CalibrationCard, type CalibrationRowView } from './CalibrationCard'
 import { PerformanceCard, type PerformanceRowView } from './PerformanceCard'

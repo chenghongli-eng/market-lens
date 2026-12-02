@@ -7,7 +7,7 @@ import type {
   PortfolioSnapshot,
   Holding,
   Quote,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { defineCapability } from '../capabilities/define.ts';
 import type { CapabilityFetchers } from '../capabilities/fetchers.ts';
 import { createMarketQuoteCapability } from '../capabilities/manifests/market-quote.ts';

@@ -1,4 +1,4 @@
-// Folio interaction contract sweep — plain Node runner (same CDP harness
+// MarketLens interaction contract sweep — plain Node runner (same CDP harness
 // pattern as run.mjs). For each major user-facing control, asserts that a
 // click produces one of:
 //   aria    — aria-expanded/pressed/checked/selected state change
@@ -6,7 +6,7 @@
 //   structure — new/removed data-testid elements (navigation/render)
 //   content — text/content within the observed scope changed (data arrived)
 //
-//   FINAGENT_AGENT_PROVIDER=local bun run test:interactions
+//   MARKETLENS_AGENT_PROVIDER=local bun run test:interactions
 //
 // This is a CONTINUOUS audit: Connections/Today/Onboarding controls are
 // appended here as those slices land (see docs/interaction-audit.md).
@@ -33,10 +33,10 @@ const electronBinary = join(
 const CDP_PORT = 9337;
 const CDP_URL = `http://127.0.0.1:${CDP_PORT}`;
 
-// FINAGENT_E2E_KEEP_OPEN=1 — debugging only, NEVER in automated runs: leave
+// MARKETLENS_E2E_KEEP_OPEN=1 — debugging only, NEVER in automated runs: leave
 // the app running when the harness finishes and print where it is, instead of
 // killing it. Automated runs/CI rely on the harness cleaning up its port.
-const KEEP_OPEN = process.env.FINAGENT_E2E_KEEP_OPEN === '1';
+const KEEP_OPEN = process.env.MARKETLENS_E2E_KEEP_OPEN === '1';
 function shutdown(appProcess) {
   if (KEEP_OPEN) {
     console.log(
@@ -207,11 +207,11 @@ async function main() {
       stdio: 'ignore',
       env: {
         ...process.env,
-        FINAGENT_AGENT_PROVIDER: 'local',
-        FINAGENT_FORCE_PROD_LOAD: '1',
-        FINAGENT_E2E: '1',
-        FINAGENT_E2E_HIDDEN: '1',
-        FINAGENT_USER_DATA_DIR: userDataDir,
+        MARKETLENS_AGENT_PROVIDER: 'local',
+        MARKETLENS_FORCE_PROD_LOAD: '1',
+        MARKETLENS_E2E: '1',
+        MARKETLENS_E2E_HIDDEN: '1',
+        MARKETLENS_USER_DATA_DIR: userDataDir,
       },
     }
   );
@@ -489,7 +489,7 @@ async function main() {
       page,
       'TitleBar > About (opens dialog)',
       'aside',
-      () => page.getByRole('button', { name: 'About Folio' }).click(),
+      () => page.getByRole('button', { name: 'About MarketLens' }).click(),
       { expect: 'dialog' }
     );
     await probe(

@@ -1,5 +1,5 @@
-import type { AnswerBlock, CitationSource, FinancialEvidenceEnvelope, Message } from '@finagent/core';
-import { buildCitationNumbering } from '@finagent/core';
+import type { AnswerBlock, CitationSource, FinancialEvidenceEnvelope, Message } from '@marketlens/core';
+import { buildCitationNumbering } from '@marketlens/core';
 
 /**
  * #30 citation plumbing: assemble the citable origins of one assistant

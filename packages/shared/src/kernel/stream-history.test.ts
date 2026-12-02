@@ -1,7 +1,7 @@
 // Stream Event Protocol v1 — 内存 replay 历史单测。
 
 import { describe, expect, it } from 'bun:test';
-import type { StreamEvent } from '@finagent/core';
+import type { StreamEvent } from '@marketlens/core';
 import { StreamEventHistory } from './stream-history.ts';
 
 function make(runId: string, sequence: number, type: StreamEvent['type']): StreamEvent {

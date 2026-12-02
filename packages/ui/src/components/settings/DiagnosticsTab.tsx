@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import {
   collectDiagnosticsSnapshot,
   exportDiagnosticsBundle,
@@ -31,7 +31,7 @@ function fmtTime(at: number): string {
 
 export const DiagnosticsTab: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [bundle, setBundle] = useState<DiagnosticsBundle | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
@@ -237,7 +237,7 @@ const ErrorRow: React.FC<{ entry: DiagnosticsErrorEntry; t: (key: string) => str
 /** Human-readable one-line-ish summary used by the copy button. */
 function buildSummary(bundle: DiagnosticsBundle, t: (key: string, opts?: Record<string, unknown>) => string): string {
   const lines = [
-    t('diagnostics.summaryFolio', {
+    t('diagnostics.summaryMarketLens', {
       version: bundle.app.version,
       os: bundle.app.platform.os,
       arch: bundle.app.platform.arch,

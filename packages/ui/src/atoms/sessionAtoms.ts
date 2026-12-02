@@ -1,7 +1,7 @@
 import { atom } from 'jotai';
 import { atomFamily } from 'jotai/utils';
-import type { Message, SessionMeta } from '@finagent/core';
-import type { FinagentClient } from '../client';
+import type { Message, SessionMeta } from '@marketlens/core';
+import type { MarketLensClient } from '../client';
 
 // The kernel (main process) is the source of truth for sessions and messages;
 // these atoms are the renderer's view cache, hydrated from and updated by it.
@@ -29,12 +29,12 @@ export const loadedSessionIdsAtom = atom<Set<string>>(new Set<string>());
 
 /** Internal synthesis sessions are implementation details, not user chats. */
 function isInternalSession(title: string): boolean {
-  return title === 'Research' || title.startsWith('__folio_internal_');
+  return title === 'Research' || title.startsWith('__marketlens_internal_');
 }
 
 export const hydrateSessionsAtom = atom(
   null,
-  async (_get, set, client: FinagentClient) => {
+  async (_get, set, client: MarketLensClient) => {
     const result = await client.kernel.hydrate();
     if (!result.ok) return;
     const visibleSessions = result.data.sessions.filter((session) => !isInternalSession(session.title));
@@ -47,7 +47,7 @@ export const hydrateSessionsAtom = atom(
 
 export const loadMessagesAtom = atom(
   null,
-  async (_get, set, client: FinagentClient, sessionId: string) => {
+  async (_get, set, client: MarketLensClient, sessionId: string) => {
     const result = await client.kernel.getMessages(sessionId);
     if (!result.ok) return;
     set(messagesAtomFamily(sessionId), result.data);
@@ -61,7 +61,7 @@ export const loadMessagesAtom = atom(
 
 export const createSessionAtom = atom(
   null,
-  async (_get, set, client: FinagentClient, title?: string) => {
+  async (_get, set, client: MarketLensClient, title?: string) => {
     const result = await client.kernel.createSession(title);
     if (!result.ok) return null;
     set(sessionsAtom, (sessions) => [...sessions, result.data]);
@@ -73,7 +73,7 @@ export const createSessionAtom = atom(
 
 export const deleteSessionAtom = atom(
   null,
-  async (_get, set, client: FinagentClient, sessionId: string) => {
+  async (_get, set, client: MarketLensClient, sessionId: string) => {
     const result = await client.kernel.deleteSession(sessionId);
     if (!result.ok) return;
     set(sessionsAtom, (sessions) => sessions.filter((session) => session.id !== sessionId));

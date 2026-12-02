@@ -7,8 +7,8 @@ import type {
   PortfolioSnapshot,
   Quote,
   TimeSeriesChartBlock,
-} from '@finagent/core';
-import { ANSWER_BLOCK_FENCE_LANG } from '@finagent/core';
+} from '@marketlens/core';
+import { ANSWER_BLOCK_FENCE_LANG } from '@marketlens/core';
 
 /**
  * Deterministic builders that turn local-provider tool results into typed

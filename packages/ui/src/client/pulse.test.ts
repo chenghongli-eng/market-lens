@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { ScreeningCandidate } from '@finagent/core'
-import { fallbackClient, type FinagentClient } from '../client'
+import type { ScreeningCandidate } from '@marketlens/core'
+import { fallbackClient, type MarketLensClient } from '../client'
 import { loadPulseSnapshot, partitionPulseMovers, type MarketPulseSnapshot, type PulseSnapshotInput } from './pulse'
 
 function mover(symbol: string, changePercent: number): ScreeningCandidate {
@@ -39,7 +39,7 @@ describe('loadPulseSnapshot', () => {
           return { ok: true, data: SNAPSHOT }
         },
       },
-    } as unknown as FinagentClient
+    } as unknown as MarketLensClient
 
     const input: PulseSnapshotInput = {
       watchlist: [{ symbol: 'AAPL.US', lastPrice: 100 }],
@@ -54,7 +54,7 @@ describe('loadPulseSnapshot', () => {
     const failing = {
       ...fallbackClient,
       pulse: { snapshot: async () => ({ ok: false, error: 'boom' }) },
-    } as unknown as FinagentClient
+    } as unknown as MarketLensClient
     expect(await loadPulseSnapshot(failing)).toBeNull()
 
     const throwing = {
@@ -64,7 +64,7 @@ describe('loadPulseSnapshot', () => {
           throw new Error('ipc down')
         },
       },
-    } as unknown as FinagentClient
+    } as unknown as MarketLensClient
     expect(await loadPulseSnapshot(throwing)).toBeNull()
   })
 })

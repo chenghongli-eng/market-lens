@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import type { AnswerBlock, Message } from '@finagent/core';
-import { CITATION_MARKER_START, parseAnswerBlock, parseCitationSegments } from '@finagent/core';
+import type { AnswerBlock, Message } from '@marketlens/core';
+import { CITATION_MARKER_START, parseAnswerBlock, parseCitationSegments } from '@marketlens/core';
 import { parseAnswerSegments } from './blocks/parseAnswerSegments';
 import { AnswerBlockView } from './blocks/AnswerBlockView';
 import { MarkdownContent } from './MarkdownContent';

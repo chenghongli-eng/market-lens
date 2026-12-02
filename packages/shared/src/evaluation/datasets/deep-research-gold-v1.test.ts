@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { assertValidGoldCaseDataset, validateGoldCaseDataset } from '@finagent/core';
+import { assertValidGoldCaseDataset, validateGoldCaseDataset } from '@marketlens/core';
 import { deepResearchGoldV1Dataset } from './deep-research-gold-v1.ts';
 import { embeddedDatasets } from './index.ts';
 

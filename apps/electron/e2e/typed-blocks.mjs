@@ -1,14 +1,14 @@
 // Typed financial answer blocks (#31) — real-app Copilot E2E.
 //
 // Runs the packaged-path Electron app with the deterministic local provider
-// and FINAGENT_DEMO_DATA=1 (offline sample data, labeled 'demo'), then drives
+// and MARKETLENS_DEMO_DATA=1 (offline sample data, labeled 'demo'), then drives
 // the Copilot through quote / portfolio / portfolio-risk asks and asserts the
 // typed blocks render: metric_grid + time_series_chart, data_table, and
 // comparison_table, each with its DemoBadge and evidence hooks. Screenshots
 // land in e2e/artifacts/ for the PR demo.
 //
 // Hidden by default; run via `bun run test:typed-blocks` (or
-// FINAGENT_E2E_VISIBLE=1 bun run test:typed-blocks).
+// MARKETLENS_E2E_VISIBLE=1 bun run test:typed-blocks).
 import { execSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -62,12 +62,12 @@ function launch() {
       stdio: ['ignore', 'inherit', 'inherit'],
       env: {
         ...process.env,
-        FINAGENT_AGENT_PROVIDER: 'local',
-        FINAGENT_DEMO_DATA: '1',
-        FINAGENT_FORCE_PROD_LOAD: '1',
-        FINAGENT_E2E: '1',
-        FINAGENT_E2E_HIDDEN: process.env.FINAGENT_E2E_VISIBLE === '1' ? undefined : '1',
-        FINAGENT_USER_DATA_DIR: userDataDir,
+        MARKETLENS_AGENT_PROVIDER: 'local',
+        MARKETLENS_DEMO_DATA: '1',
+        MARKETLENS_FORCE_PROD_LOAD: '1',
+        MARKETLENS_E2E: '1',
+        MARKETLENS_E2E_HIDDEN: process.env.MARKETLENS_E2E_VISIBLE === '1' ? undefined : '1',
+        MARKETLENS_USER_DATA_DIR: userDataDir,
       },
     }
   );
@@ -114,14 +114,14 @@ async function centerBlockInPanel(page, selector) {
 
 /**
  * Capture the current frame via CDP. Playwright's page.screenshot waits for
- * render quiescence, which a hidden (FINAGENT_E2E_HIDDEN=1) Electron window
+ * render quiescence, which a hidden (MARKETLENS_E2E_HIDDEN=1) Electron window
  * throttles; Page.captureScreenshot just grabs the last presented frame.
  */
 async function screenshotPage(page, path, timeoutMs = 10_000) {
   // A visible window presents frames normally, so prefer Playwright's
-  // screenshot; a hidden (FINAGENT_E2E_HIDDEN=1) window throttles frames, so
+  // screenshot; a hidden (MARKETLENS_E2E_HIDDEN=1) window throttles frames, so
   // grab the raw renderer surface via CDP and never block the run on it.
-  if (process.env.FINAGENT_E2E_VISIBLE === '1') {
+  if (process.env.MARKETLENS_E2E_VISIBLE === '1') {
     await page.screenshot({ path, animations: 'disabled' });
     return;
   }

@@ -10,7 +10,7 @@ import type {
   ProviderResult,
   Quote,
   StaticInfo,
-} from '@finagent/core'
+} from '@marketlens/core'
 import { isRecord } from '../../guards.ts'
 import { bindProviderInput, stampProviderResult, type BoundProviderInput } from '../instrument.ts'
 import { TtlCache } from '../massive/cache.ts'
@@ -51,7 +51,7 @@ const NON_US_MARKET_SUFFIXES: Record<string, true> = {
 }
 
 /**
- * Folio index symbols → Yahoo index tickers. `SPX` is the usual Longbridge
+ * MarketLens index symbols → Yahoo index tickers. `SPX` is the usual Longbridge
  * form; `^GSPC` is what the chart host expects.
  */
 const INDEX_TICKERS: Record<string, string> = {
@@ -139,7 +139,7 @@ export class YahooChartFinancialDataProvider implements FinancialDataProvider {
         ok: false,
         error: {
           code: 'UNSUPPORTED_CAPABILITY',
-          message: 'Yahoo Finance in Folio only provides US market data',
+          message: 'Yahoo Finance in MarketLens only provides US market data',
         },
       }
     }
@@ -151,7 +151,7 @@ export class YahooChartFinancialDataProvider implements FinancialDataProvider {
           ok: false,
           error: {
             code: 'UNSUPPORTED_CAPABILITY',
-            message: 'Yahoo Finance in Folio provides daily and weekly candles only',
+            message: 'Yahoo Finance in MarketLens provides daily and weekly candles only',
           },
         }
       }

@@ -4,7 +4,7 @@ import type {
   ResearchChange,
   ResearchReport,
   ResearchSection,
-} from '@finagent/core'
+} from '@marketlens/core'
 import { buildDiff, diffIdFor, thesisImpactFromDiff } from './diff-service.ts'
 
 function evidence(capabilityId: string, runId: string, summary: string): EvidenceRef {

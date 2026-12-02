@@ -10,7 +10,7 @@ import type {
   Quote,
   ToolCallRecord,
   ToolDefinition,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { FinanceToolRegistry, type FinanceToolName } from './finance-tool-registry.ts';
 import { routeFinanceIntent, unsupportedFinanceMessage, type FinanceIntent } from './intent-router.ts';
 import { MarketDataService } from './market-data-service.ts';

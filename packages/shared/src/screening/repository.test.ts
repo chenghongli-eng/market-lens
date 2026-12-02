@@ -2,7 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
-import type { ScreeningRun } from '@finagent/core'
+import type { ScreeningRun } from '@marketlens/core'
 import { JsonFileStore } from '../storage/json-file-store.ts'
 import { ScreeningRunRepository } from './repository.ts'
 
@@ -21,7 +21,7 @@ function run(id: string, strategy: ScreeningRun['strategy']): ScreeningRun {
 describe('ScreeningRunRepository', () => {
   let dir = ''
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'finagent-screening-repo-'))
+    dir = await mkdtemp(join(tmpdir(), 'marketlens-screening-repo-'))
   })
   afterEach(async () => {
     await rm(dir, { recursive: true, force: true })

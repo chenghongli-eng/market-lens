@@ -1,7 +1,7 @@
 import { expect, it } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { i18nCurrentLocale, i18nSetCurrentLocale } from '@finagent/i18n';
+import { i18nCurrentLocale, i18nSetCurrentLocale } from '@marketlens/i18n';
 import { parsePaste } from '../../../../shared/src/portfolio-import/parsers.ts';
 import { createDraft, draftToPortfolioInput } from '../../../../shared/src/portfolio-import/draft.ts';
 import { withI18n } from '../../test/i18n';

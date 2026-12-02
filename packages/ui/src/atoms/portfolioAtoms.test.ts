@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { createStore } from 'jotai';
-import type { PortfolioSnapshot } from '@finagent/core';
-import { fallbackClient, type FinagentClient } from '../client';
+import type { PortfolioSnapshot } from '@marketlens/core';
+import { fallbackClient, type MarketLensClient } from '../client';
 import { fetchPortfolioAtom, portfolioCacheAtom, portfolioViewAtom } from './portfolioAtoms';
 
 const SNAPSHOT: PortfolioSnapshot = {
@@ -11,7 +11,7 @@ const SNAPSHOT: PortfolioSnapshot = {
   fetchedAt: 1,
 };
 
-function clientWith(getPortfolio: FinagentClient['market']['getPortfolio']): FinagentClient {
+function clientWith(getPortfolio: MarketLensClient['market']['getPortfolio']): MarketLensClient {
   return { ...fallbackClient, market: { ...fallbackClient.market, getPortfolio } };
 }
 

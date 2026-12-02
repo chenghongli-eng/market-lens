@@ -1,7 +1,7 @@
 // Stream Event Protocol v1 — renderer 事件缓冲 reducer 单测。
 
 import { describe, expect, it } from 'bun:test';
-import type { StreamEvent } from '@finagent/core';
+import type { StreamEvent } from '@marketlens/core';
 import { reduceStreamLog, type StreamLogState } from './streamAtoms.ts';
 
 function make(input: { runId?: string; sequence: number; type: StreamEvent['type'] }): StreamEvent {

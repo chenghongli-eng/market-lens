@@ -8,7 +8,7 @@ import {
   type SkillCalibration,
   type StrategyCalibration,
   type WeightBounds,
-} from '@finagent/core'
+} from '@marketlens/core'
 
 /**
  * V5 Adaptive Calibration computation (spec §39–42, stretch).

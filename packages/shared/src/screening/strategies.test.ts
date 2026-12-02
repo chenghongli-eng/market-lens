@@ -5,7 +5,7 @@ import type {
   Kline,
   Quote,
   ScreeningStrategy,
-} from '@finagent/core'
+} from '@marketlens/core'
 import {
   BREAKOUT_VOLUME_MULT,
   DIVIDEND_YIELD_PCT,

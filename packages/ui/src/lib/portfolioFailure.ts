@@ -1,4 +1,4 @@
-import type { PortfolioFailure, PortfolioFailureKind, PortfolioSnapshot } from '@finagent/core'
+import type { PortfolioFailure, PortfolioFailureKind, PortfolioSnapshot } from '@marketlens/core'
 
 /**
  * Portfolio failure classification for the UI (spec §19). The renderer receives

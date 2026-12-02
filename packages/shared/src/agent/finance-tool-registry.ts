@@ -3,7 +3,7 @@ import type {
   FinanceCapability,
   ToolDefinition,
   ToolResultProvenance,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { CapabilityExecutor } from '../capabilities/executor.ts';
 import { createPhaseOneRegistry } from '../capabilities/index.ts';
 import { createCodeError } from './errors.ts';

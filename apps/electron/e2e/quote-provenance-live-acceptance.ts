@@ -2,7 +2,7 @@
 //
 // This is intentionally not a fixture, shim, fake provider, or hand-built
 // structured result. It starts the real Pi RPC runtime with the repository's
-// Finagent extension, asks the model to call get_quote, and checks the real
+// MarketLens extension, asks the model to call get_quote, and checks the real
 // tool result that RunManager persists as financialEvidence. A fresh
 // MessageRepository instance then proves the evidence survives reload.
 //
@@ -13,9 +13,9 @@
 //     production Pi extension uses the configured Longbridge provider.
 //
 // Optional:
-//   FINAGENT_QUOTE_ACCEPTANCE_OUTPUT — fresh artifact directory
-//   FINAGENT_PI_COMMAND — Pi launcher (defaults to the current Bun executable)
-//   FINAGENT_PI_PROVIDER / FINAGENT_PI_MODEL — model selection overrides
+//   MARKETLENS_QUOTE_ACCEPTANCE_OUTPUT — fresh artifact directory
+//   MARKETLENS_PI_COMMAND — Pi launcher (defaults to the current Bun executable)
+//   MARKETLENS_PI_PROVIDER / MARKETLENS_PI_MODEL — model selection overrides
 //
 // Example from the repository root:
 //   bun apps/electron/e2e/quote-provenance-live-acceptance.ts
@@ -24,14 +24,14 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { platform, release } from 'node:os';
-import type { AgentEvent } from '@finagent/core';
+import type { AgentEvent } from '@marketlens/core';
 import { AgentKernel } from '../../../packages/shared/src/kernel/agent-kernel.ts';
 import { JsonFileStore } from '../../../packages/shared/src/storage/json-file-store.ts';
 import { MessageRepository } from '../../../packages/shared/src/storage/message-repository.ts';
 
 const repoRoot = resolve('.');
 const output = resolve(
-  process.env.FINAGENT_QUOTE_ACCEPTANCE_OUTPUT
+  process.env.MARKETLENS_QUOTE_ACCEPTANCE_OUTPUT
     ?? join('apps/electron/e2e/artifacts/quote-provenance-live', `run-${Date.now()}`)
 );
 const storageDir = join(output, 'store');
@@ -45,23 +45,23 @@ const question = [
   'Use only the tool result; do not invent or estimate missing fields.',
 ].join(' ');
 
-const modelProvider = process.env.FINAGENT_PI_PROVIDER ?? 'anthropic';
-const model = process.env.FINAGENT_PI_MODEL ?? process.env.ANTHROPIC_MODEL;
+const modelProvider = process.env.MARKETLENS_PI_PROVIDER ?? 'anthropic';
+const model = process.env.MARKETLENS_PI_MODEL ?? process.env.ANTHROPIC_MODEL;
 const hasModelCredential = Boolean(
   process.env.ANTHROPIC_API_KEY
     || process.env.ANTHROPIC_AUTH_TOKEN
     || process.env.OPENAI_API_KEY
-    || process.env.FINAGENT_PROVIDER_OVERRIDES
+    || process.env.MARKETLENS_PROVIDER_OVERRIDES
 );
 assert.ok(
   hasModelCredential,
-  'No live Pi model credential found. Set ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, OPENAI_API_KEY, or FINAGENT_PROVIDER_OVERRIDES.'
+  'No live Pi model credential found. Set ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, OPENAI_API_KEY, or MARKETLENS_PROVIDER_OVERRIDES.'
 );
 
 await mkdir(storageDir, { recursive: true });
 await mkdir(piSessionDir, { recursive: true });
 
-const piCommand = process.env.FINAGENT_PI_COMMAND ?? process.execPath;
+const piCommand = process.env.MARKETLENS_PI_COMMAND ?? process.execPath;
 const piArgs = [
   ...(piCommand.toLowerCase().endsWith('bun.exe') ? ['x'] : []),
   '@mariozechner/pi-coding-agent',
@@ -71,7 +71,7 @@ const piArgs = [
   modelProvider,
   ...(model ? ['--model', model] : []),
   '--extension',
-  resolve('.pi/extensions/finagent/index.ts'),
+  resolve('.pi/extensions/marketlens/index.ts'),
   '--session-dir',
   piSessionDir,
 ];

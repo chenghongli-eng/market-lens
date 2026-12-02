@@ -22,13 +22,13 @@ const app = await electron.launch({
   cwd: repoRoot,
   env: {
     ...process.env,
-    FINAGENT_FORCE_PROD_LOAD: '1',
-    FINAGENT_AGENT_PROVIDER: 'local',
-    FINAGENT_DEMO_DATA: '1',
-    FINAGENT_E2E: '1',
-    FINAGENT_E2E_HIDDEN: '1',
-    FINAGENT_E2E_VISIBLE: '0',
-    FINAGENT_USER_DATA_DIR: userDataDir,
+    MARKETLENS_FORCE_PROD_LOAD: '1',
+    MARKETLENS_AGENT_PROVIDER: 'local',
+    MARKETLENS_DEMO_DATA: '1',
+    MARKETLENS_E2E: '1',
+    MARKETLENS_E2E_HIDDEN: '1',
+    MARKETLENS_E2E_VISIBLE: '0',
+    MARKETLENS_USER_DATA_DIR: userDataDir,
   },
 });
 

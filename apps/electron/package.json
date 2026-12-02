@@ -1,8 +1,8 @@
 {
-  "name": "@finagent/electron",
+  "name": "@marketlens/electron",
   "version": "0.4.0-beta.2",
   "private": true,
-  "folio": {
+  "marketlens": {
     "channel": "beta"
   },
   "type": "module",
@@ -22,22 +22,22 @@
     "test:package-smoke": "node e2e/package-smoke.mjs",
     "build:preload": "bun build src/preload/index.ts --outfile src/preload/index.cjs --target node --format cjs --external electron",
     "build:main": "bun build src/main/index.ts --outfile src/main/index.js --bundle --target node --format esm --external electron",
-    "build:extension": "bun build ../../.pi/extensions/finagent/index.ts --outfile build/extensions/finagent/index.js --bundle --target node --format esm && bun build ../../.pi/extensions/langsmith/index.ts --outfile build/extensions/langsmith/index.js --bundle --target node --format esm",
+    "build:extension": "bun build ../../.pi/extensions/marketlens/index.ts --outfile build/extensions/marketlens/index.js --bundle --target node --format esm && bun build ../../.pi/extensions/langsmith/index.ts --outfile build/extensions/langsmith/index.js --bundle --target node --format esm",
     "package": "bun run build && bun run build:extension && bun run package:builder",
     "package:builder": "electron-builder",
     "test:v5": "node e2e/v5.mjs",
     "test:typed-blocks": "node e2e/typed-blocks.mjs"
   },
   "dependencies": {
-    "@finagent/core": "workspace:*",
-    "@finagent/longbridge-tools": "workspace:*",
-    "@finagent/pi-extension": "workspace:*",
-    "@finagent/shared": "workspace:*",
-    "@finagent/skill-hub": "workspace:*",
-    "@finagent/ui": "workspace:*",
+    "@marketlens/core": "workspace:*",
+    "@marketlens/longbridge-tools": "workspace:*",
+    "@marketlens/pi-extension": "workspace:*",
+    "@marketlens/shared": "workspace:*",
+    "@marketlens/skill-hub": "workspace:*",
+    "@marketlens/ui": "workspace:*",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
-    "@finagent/i18n": "workspace:*"
+    "@marketlens/i18n": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.2.4",
@@ -53,8 +53,8 @@
     "electron": "^39.0.0"
   },
   "build": {
-    "appId": "com.finagent.app",
-    "productName": "Folio",
+    "appId": "com.marketlens.app",
+    "productName": "MarketLens",
     "directories": {
       "output": "../../dist/electron"
     },

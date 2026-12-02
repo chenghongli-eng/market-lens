@@ -5,7 +5,7 @@ Hand-run evaluation/verification tooling for the agent-evaluation domain
 
 ## `trace-smoke.mjs`
 
-Spawns the Pi runtime with the Finagent + LangSmith extensions and sends a
+Spawns the Pi runtime with the MarketLens + LangSmith extensions and sends a
 minimal prompt, verifying runtime startup, prompt completion, and (when a
 LangSmith key is configured) that a trace run with `metadata.thread_id` equal
 to the Pi session id landed in LangSmith.
@@ -32,7 +32,7 @@ optional — it is only needed for ad-hoc Pi runs outside this repo.
 | `TRACE_TO_LANGSMITH` | `true`/`1`/`yes`/`on` enables tracing (OFF by default; the smoke script sets it from the key) |
 | `LANGSMITH_PI_API_KEY` | LangSmith API key (falls back to `LANGSMITH_API_KEY`) |
 | `LANGSMITH_PI_ENDPOINT` | custom/self-hosted API URL (default `https://api.smith.langchain.com`) |
-| `LANGSMITH_PI_PROJECT` | project name (default `pi-coding-agent`; the smoke script defaults to `folio-agent`) |
+| `LANGSMITH_PI_PROJECT` | project name (default `pi-coding-agent`; the smoke script defaults to `marketlens-agent`) |
 | `LANGSMITH_PI_METADATA` | JSON merged into root trace metadata |
 
 ### Local run
@@ -43,7 +43,7 @@ bun run scripts/eval/trace-smoke.mjs
 ```
 
 Without an LLM credential (`ANTHROPIC_API_KEY` or any key listed in
-`FINAGENT_LLM_ENV_KEYS`) the script prints `skipped: no LLM credential` and
+`MARKETLENS_LLM_ENV_KEYS`) the script prints `skipped: no LLM credential` and
 exits 0; without `LANGSMITH_PI_API_KEY` the prompt still runs but the LangSmith
 query step is skipped.
 
@@ -66,7 +66,7 @@ Flags:
 
 | Flag | Meaning |
 |---|---|
-| `--dataset <id>` | Embedded dataset id (default `folio-agent-v1`) |
+| `--dataset <id>` | Embedded dataset id (default `marketlens-agent-v1`) |
 | `--mode fixture\|live` | Runtime mode (default `fixture`) |
 | `--model <id>` | Agent model under test (e.g. `anthropic/claude-sonnet-4-5`); a `provider/model` value implies the provider |
 | `--provider <id>` | Agent provider override |
@@ -81,13 +81,13 @@ Flags:
 | `--baseline <id>` | Gate the run against a stored baseline |
 | `--save-baseline <name>` | Store the run's aggregates as a new baseline |
 | `--out <path>` | Write the full JSON artifact to `<path>` |
-| `--store <path>` | Eval store dir (default `~/.finagent/eval`) |
+| `--store <path>` | Eval store dir (default `~/.marketlens/eval`) |
 | `--preflight-only` | Live mode: run readiness checks and exit (0 ready / 2 not ready) without any case |
 
 **Modes.** `fixture` uses the deterministic local runtime (`LocalRuntimeAdapter`)
 with canned per-symbol market data — no LLM credentials, no network, CI-safe
 (spec §106). `live` uses the Pi runtime with real providers; credentials come
-from env (`ANTHROPIC_API_KEY` or `FINAGENT_PROVIDER_OVERRIDES`), and an
+from env (`ANTHROPIC_API_KEY` or `MARKETLENS_PROVIDER_OVERRIDES`), and an
 **explicit `--model <provider>/<id>` is required**. Every live run starts with a
 preflight (issue #113) that checks the Pi runtime, model availability, model
 credentials (one-token prompt), the LongBridge data source, and judge readiness
@@ -95,7 +95,7 @@ before any case runs; failures are reported with status only (never secrets)
 and exit `2` without running the suite.
 
 **Judges.** Configure the judge separately with
-`FINAGENT_JUDGE_PROVIDER` / `FINAGENT_JUDGE_MODEL` / `FINAGENT_JUDGE_API_KEY`
+`MARKETLENS_JUDGE_PROVIDER` / `MARKETLENS_JUDGE_MODEL` / `MARKETLENS_JUDGE_API_KEY`
 (or the `--judge-*` flags). Without a judge the run uses deterministic
 evaluators only and the summary explicitly lists the unmeasured judge metrics.
 A judge that was requested but is missing settings fails the live preflight
@@ -121,11 +121,11 @@ errors, no valid case); `3` = cancelled.
 
 | Variable | Meaning |
 |---|---|
-| `FINAGENT_JUDGE_PROVIDER` / `FINAGENT_JUDGE_MODEL` / `FINAGENT_JUDGE_API_KEY` | Judge credentials (CLI); see also `--judge-*` flags |
-| `FINAGENT_JUDGE_BASE_URL` | Judge endpoint override (falls back to `ANTHROPIC_BASE_URL` / `OPENAI_BASE_URL`) |
-| `FINAGENT_JUDGE_HEADERS` | JSON object of extra judge HTTP headers (relays/gateways that need routing/session headers) |
+| `MARKETLENS_JUDGE_PROVIDER` / `MARKETLENS_JUDGE_MODEL` / `MARKETLENS_JUDGE_API_KEY` | Judge credentials (CLI); see also `--judge-*` flags |
+| `MARKETLENS_JUDGE_BASE_URL` | Judge endpoint override (falls back to `ANTHROPIC_BASE_URL` / `OPENAI_BASE_URL`) |
+| `MARKETLENS_JUDGE_HEADERS` | JSON object of extra judge HTTP headers (relays/gateways that need routing/session headers) |
 | `TRACE_TO_LANGSMITH` | `true`/`1` enables LangSmith tracing (live mode) |
 | `LANGSMITH_PI_API_KEY` | LangSmith API key (falls back to `LANGSMITH_API_KEY`) |
 | `LANGSMITH_PI_PROJECT` / `LANGSMITH_PI_ENDPOINT` | LangSmith project / endpoint overrides |
-| `ANTHROPIC_API_KEY` / `FINAGENT_PROVIDER_OVERRIDES` | Live agent provider credentials |
-| `FINAGENT_PI_VERSION` | Recorded as `metadata.piVersion` |
+| `ANTHROPIC_API_KEY` / `MARKETLENS_PROVIDER_OVERRIDES` | Live agent provider credentials |
+| `MARKETLENS_PI_VERSION` | Recorded as `metadata.piVersion` |

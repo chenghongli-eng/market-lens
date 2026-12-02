@@ -6,12 +6,12 @@ import type {
   FinancialEvidenceMetadata,
   FinancialEvidenceValue,
   ToolCall,
-} from '@finagent/core';
+} from '@marketlens/core';
 import {
   FINANCIAL_EVIDENCE_SCHEMA_VERSION,
   FINANCIAL_NORMALIZATION_VERSION,
   readInstrumentId,
-} from '@finagent/core';
+} from '@marketlens/core';
 
 const SECRET_KEY = /(authorization|api[-_]?key|access[-_]?token|refresh[-_]?token|password|cookie|secret|credential)/i;
 const MAX_VALUES = 200;
@@ -61,7 +61,7 @@ export function buildFinancialEvidence(input: BuildFinancialEvidenceInput): Fina
       ...(result.evidence?.lineage ?? []),
       {
         kind: 'normalization',
-        description: 'Mapped provider output into the canonical Folio capability result.',
+        description: 'Mapped provider output into the canonical MarketLens capability result.',
         version: FINANCIAL_NORMALIZATION_VERSION,
       },
     ];

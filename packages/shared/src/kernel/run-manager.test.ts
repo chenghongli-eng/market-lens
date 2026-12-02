@@ -10,7 +10,7 @@ import type {
   ApiResult,
   RuntimeSession,
   ToolDefinition,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { MessageRepository } from '../storage/message-repository.ts';
 import { RunRepository } from '../storage/run-repository.ts';
@@ -46,7 +46,7 @@ class ManualScheduler {
 }
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-kernel-'));
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-kernel-'));
   clock = 1000;
 });
 

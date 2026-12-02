@@ -1,5 +1,5 @@
 import { Type } from '@sinclair/typebox';
-import type { AccountAssets, CashFlowRecord, FinanceCapability, Holding } from '@finagent/core';
+import type { AccountAssets, CashFlowRecord, FinanceCapability, Holding } from '@marketlens/core';
 import type {
   CalendarEvent,
   CapitalFlow,
@@ -10,7 +10,7 @@ import type {
   InstitutionRating,
   MarketTemperature,
   TradeTick,
-} from '@finagent/longbridge-tools';
+} from '@marketlens/longbridge-tools';
 import { defineCapability } from '../define.ts';
 import { normalizeSymbol } from '../validate.ts';
 import type { CapabilityFetchers } from '../fetchers.ts';

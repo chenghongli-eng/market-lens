@@ -1,6 +1,6 @@
-# Finance Agent - Coding Agent Instructions
+# MarketLens - Coding Agent Instructions
 
-This document provides guidance for AI coding agents working on the Finance Agent project.
+This document provides guidance for AI coding agents working on the MarketLens project.
 
 ---
 
@@ -20,7 +20,7 @@ When starting work on this project, Claude Code will automatically:
 
 ## Skill System
 
-Finance Agent uses a **Skill Hub** system for extensibility. Skills are loaded
+MarketLens uses a **Skill Hub** system for extensibility. Skills are loaded
 from `SKILL.md` files (`<skillsDir>/<name>/SKILL.md`) with frontmatter
 (name/keywords) and can be enabled/disabled; the choice persists to
 `skills-state.json`. Marketplace and editor features are out of scope for V1.
@@ -30,7 +30,7 @@ main process:
 
 ```
 Renderer ChatArea
-  -> FinagentClient (kernel.startRun / onAgentEvent)
+  -> MarketLensClient (kernel.startRun / onAgentEvent)
   -> Electron preload IPC (runs:* / agent:event)
   -> AgentKernelHost -> AgentKernel
   -> RunManager -> AgentRuntime
@@ -42,7 +42,7 @@ Renderer ChatArea
 Sessions, runs, and messages are persisted by the kernel (JSON repositories
 under `<userData>/store`); the renderer only hydrates from it and projects the
 `agent:event` stream into Jotai. Do not put Node, Electron, or LongBridge
-imports in `packages/ui`. UI code talks only through `FinagentClient`.
+imports in `packages/ui`. UI code talks only through `MarketLensClient`.
 
 ### Skill Types
 
@@ -59,7 +59,7 @@ imports in `packages/ui`. UI code talks only through `FinagentClient`.
 3. **Expose tool behavior** through `packages/shared/src/agent/FinanceToolRegistry`.
 4. **Route user language** in `packages/shared/src/agent/intent-router.ts`.
 5. **Register Pi-compatible metadata** in `packages/pi-extension` when the tool should appear in the tool list or future Pi runtime.
-6. **Add UI** in `packages/ui` only through `FinagentClient`.
+6. **Add UI** in `packages/ui` only through `MarketLensClient`.
 
 ### Example: Adding a Tool Skill
 
@@ -99,7 +99,7 @@ Prompt Skills are stored as JSON and editable via UI:
   },
   "metadata": {
     "description": "生成市场概览摘要",
-    "author": "finagent",
+    "author": "marketlens",
     "version": "1.0.0",
     "tags": ["market", "summary"],
     "enabled": true,
@@ -116,7 +116,7 @@ Prompt Skills are stored as JSON and editable via UI:
 
 ```bash
 # Navigate to the project directory
-cd folio
+cd market-lens
 
 # Check git status
 git status
@@ -149,7 +149,7 @@ Follow this pattern for any new feature:
    ↓
 4. Pi-compatible tool metadata, if needed
    ↓
-5. UI component or atom, through FinagentClient
+5. UI component or atom, through MarketLensClient
    ↓
 6. Tests and Electron smoke
 ```
@@ -162,7 +162,7 @@ Follow this pattern for any new feature:
 // packages/longbridge-tools/src/tools/quote.ts
 import { executeLongBridge } from '../executor.ts';
 import { validateSymbolOrThrow } from '../validator.ts';
-import type { Quote } from '@finagent/core';
+import type { Quote } from '@marketlens/core';
 
 export async function getQuote(symbol: string): Promise<Quote> {
   validateSymbolOrThrow(symbol);
@@ -191,7 +191,7 @@ if (input.name === 'get_quote') {
 // packages/pi-extension/src/tools/get-quote.ts
 import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
 import { Type } from "typebox";
-import { getQuote } from '@finagent/longbridge-tools';
+import { getQuote } from '@marketlens/longbridge-tools';
 
 export function registerGetQuoteTool(pi: ExtensionAPI) {
   pi.registerTool({
@@ -232,7 +232,7 @@ function formatQuote(quote: Quote): string {
 ```typescript
 // apps/electron/src/main/ipc.ts
 import { ipcMain } from 'electron';
-import { getQuote } from '@finagent/longbridge-tools';
+import { getQuote } from '@marketlens/longbridge-tools';
 
 export function registerMarketIpcHandlers() {
   ipcMain.handle('market:getQuote', async (_, symbol: string) => {
@@ -367,8 +367,8 @@ import { execa } from 'execa';
 import { clsx } from 'clsx';
 
 // 3. Internal packages
-import type { Quote } from '@finagent/core';
-import { execLongBridge } from '@finagent/longbridge-tools';
+import type { Quote } from '@marketlens/core';
+import { execLongBridge } from '@marketlens/longbridge-tools';
 
 // 4. Local components
 import { Button } from '../ui';

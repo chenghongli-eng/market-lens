@@ -1,9 +1,9 @@
-import type { AutomationRule, AutomationType } from '@finagent/core';
-import { createSyncI18n, type SupportedLocale } from '@finagent/i18n';
+import type { AutomationRule, AutomationType } from '@marketlens/core';
+import { createSyncI18n, type SupportedLocale } from '@marketlens/i18n';
 
 /**
  * Bilingual automation notification copy (spec §47, §80). Pure helper —
- * returns {title, body} resolved through @finagent/i18n for a locale.
+ * returns {title, body} resolved through @marketlens/i18n for a locale.
  * Intent: wired into notification senders (kernelHost integration later), not
  * the renderer. Domain identifiers (type ids) are never translated.
  */

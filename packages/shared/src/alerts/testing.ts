@@ -1,5 +1,5 @@
 import { Type } from '@sinclair/typebox';
-import type { AlertRule, AlertRuleBase, CapabilityRegistry, FinanceCapability } from '@finagent/core';
+import type { AlertRule, AlertRuleBase, CapabilityRegistry, FinanceCapability } from '@marketlens/core';
 import { defineCapability } from '../capabilities/define.ts';
 import { createCapabilityRegistry } from '../capabilities/registry.ts';
 import type { AlertEvaluatorContext, AlertRuleSnapshot } from './evaluators.ts';

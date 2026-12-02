@@ -77,12 +77,12 @@ export const CompareWorkspace: React.FC = () => {
   };
 
   return (
-    <div className="folio-compare-view flex h-full flex-col overflow-y-auto bg-surface-raised p-5" data-testid="compare-workspace">
-      <div className="folio-compare-header flex items-end justify-between gap-4 border-b border-border pb-4">
+    <div className="marketlens-compare-view flex h-full flex-col overflow-y-auto bg-surface-raised p-5" data-testid="compare-workspace">
+      <div className="marketlens-compare-header flex items-end justify-between gap-4 border-b border-border pb-4">
         <div>
-          <p className="folio-eyebrow">{t('compare.title')}</p>
-          <h2 className="folio-compare-title">{t('compare.title')}</h2>
-          <p className="folio-compare-subtitle">{t('compare.agentContext')}</p>
+          <p className="marketlens-eyebrow">{t('compare.title')}</p>
+          <h2 className="marketlens-compare-title">{t('compare.title')}</h2>
+          <p className="marketlens-compare-subtitle">{t('compare.agentContext')}</p>
         </div>
         <DataFreshness
           providerName={state.data?.sources?.join(', ')}
@@ -92,7 +92,7 @@ export const CompareWorkspace: React.FC = () => {
         />
       </div>
 
-      <div className="folio-compare-controls mt-4 rounded-[10px] border border-border bg-background/45 p-3">
+      <div className="marketlens-compare-controls mt-4 rounded-[10px] border border-border bg-background/45 p-3">
         <CompareSavedViewsBar
           symbols={symbols}
           settings={settings}
@@ -150,7 +150,7 @@ export const CompareWorkspace: React.FC = () => {
             density={settings.density}
           />
         ) : (
-          <div className="folio-compare-empty rounded-[10px] border border-dashed border-border px-4 py-8 text-center text-[12.5px] text-text-muted">
+          <div className="marketlens-compare-empty rounded-[10px] border border-dashed border-border px-4 py-8 text-center text-[12.5px] text-text-muted">
             {t('compare.addTwo')}
           </div>
         )}

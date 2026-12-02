@@ -13,7 +13,7 @@
  */
 import { describe, expect, it } from 'bun:test';
 import { Type } from '@sinclair/typebox';
-import type { CapabilityResult } from '@finagent/core';
+import type { CapabilityResult } from '@marketlens/core';
 import { classifyFailure, isRetryableKind } from './resilience.ts';
 import { defineCapability } from '../capabilities/define.ts';
 

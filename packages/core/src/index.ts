@@ -1,4 +1,4 @@
-// Core type definitions for Finagent
+// Core type definitions for MarketLens
 
 import type { SupportedLocale } from './locale.ts';
 import type { FinancialEvidenceEnvelope } from './financial-evidence.ts';
@@ -12,7 +12,7 @@ export * from './heatmap.ts';
 
 export interface Quote {
   symbol: string;
-  /** Folio canonical instrument id when the quote was resolved through the catalog. */
+  /** MarketLens canonical instrument id when the quote was resolved through the catalog. */
   instrumentId?: string;
   lastPrice: number;
   change: number;
@@ -73,14 +73,14 @@ export interface NewsItem {
   url: string;
   timestamp: number;
   symbols: string[];
-  /** Folio canonical instrument id when news was fetched for a resolved listing. */
+  /** MarketLens canonical instrument id when news was fetched for a resolved listing. */
   instrumentId?: string;
 }
 
 /** Static reference info for a security. */
 export interface StaticInfo {
   symbol: string;
-  /** Folio canonical instrument id when profile data was resolved through the catalog. */
+  /** MarketLens canonical instrument id when profile data was resolved through the catalog. */
   instrumentId?: string;
   name: string;
   /** Provider-reported industry. Group by classification and code/name together. */
@@ -311,7 +311,7 @@ export type AgentEventPayload =
   | RunCompletedPayload
   | RunFailedPayload;
 
-/** Runtime-side session handle that maps a Folio session to a runtime conversation. */
+/** Runtime-side session handle that maps a MarketLens session to a runtime conversation. */
 export interface RuntimeSession {
   sessionId: string;
   runtimeSessionId?: string;
@@ -531,7 +531,7 @@ export interface LlmTestResult {
 /**
  * Long-lived agent runtime abstraction.
  *
- * A runtime owns runtime conversations (one per Folio session), executes runs
+ * A runtime owns runtime conversations (one per MarketLens session), executes runs
  * as streaming AgentEvent sequences, and supports cancellation.
  */
 export interface AgentRuntime {
@@ -584,7 +584,7 @@ export interface Skill {
   };
 }
 
-// ── Folio V3 domains ───────────────────────────────────────────────────────
+// ── MarketLens V3 domains ───────────────────────────────────────────────────────
 export * from './answer-blocks.ts';
 export * from './citations.ts';
 export * from './capability.ts';

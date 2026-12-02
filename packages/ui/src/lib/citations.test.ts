@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test';
-import type { Message } from '@finagent/core';
+import type { Message } from '@marketlens/core';
 import { assignCitationNumbers, collectBlockEvidenceIds, collectCitationSources } from './citations';
-import type { FinancialEvidenceEnvelope } from '@finagent/core';
+import type { FinancialEvidenceEnvelope } from '@marketlens/core';
 
 function envelope(overrides: Partial<FinancialEvidenceEnvelope> = {}): FinancialEvidenceEnvelope {
   return {
     schemaVersion: 'financial-evidence/v1',
-    normalizationVersion: 'folio-normalization/v1',
+    normalizationVersion: 'marketlens-normalization/v1',
     id: 'fe_abc123',
     sessionId: 's',
     runId: 'r',

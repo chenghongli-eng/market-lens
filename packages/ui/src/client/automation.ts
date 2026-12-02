@@ -1,9 +1,9 @@
-import type { AutomationRule, AutomationRun, ApiResult } from '@finagent/core'
-import type { FinagentClient } from '../client'
+import type { AutomationRule, AutomationRun, ApiResult } from '@marketlens/core'
+import type { MarketLensClient } from '../client'
 
 /**
  * Renderer-facing mirror of the automation domain
- * (`@finagent/shared/automation` — node/executor code, never imported here;
+ * (`@marketlens/shared/automation` — node/executor code, never imported here;
  * see the diagnostics mirror for the same convention).
  *
  * The main process owns the canonical shapes (`rules-repository.ts`,
@@ -47,13 +47,13 @@ export interface AutomationChannel {
 const EMPTY_RULES: readonly AutomationRule[] = []
 const EMPTY_RUNS: readonly AutomationRun[] = []
 
-function channel(client: FinagentClient): Partial<AutomationChannel> {
+function channel(client: MarketLensClient): Partial<AutomationChannel> {
   const automation = (client as { automation?: Partial<AutomationChannel> }).automation
   return automation ?? {}
 }
 
 /** Load rules; [] when the channel is absent or fails. */
-export async function loadAutomationRules(client: FinagentClient): Promise<AutomationRule[]> {
+export async function loadAutomationRules(client: MarketLensClient): Promise<AutomationRule[]> {
   const listRules = channel(client).listRules
   if (typeof listRules !== 'function') return [...EMPTY_RULES]
   try {
@@ -65,7 +65,7 @@ export async function loadAutomationRules(client: FinagentClient): Promise<Autom
 }
 
 /** Load recent runs; [] when the channel is absent or fails. */
-export async function loadAutomationRuns(client: FinagentClient): Promise<AutomationRun[]> {
+export async function loadAutomationRuns(client: MarketLensClient): Promise<AutomationRun[]> {
   const listRuns = channel(client).listRuns
   if (typeof listRuns !== 'function') return [...EMPTY_RUNS]
   try {
@@ -77,7 +77,7 @@ export async function loadAutomationRuns(client: FinagentClient): Promise<Automa
 }
 
 /** Persist a rule (toggle/edit); false when the channel is absent or fails. */
-export async function saveAutomationRule(client: FinagentClient, rule: AutomationRule): Promise<boolean> {
+export async function saveAutomationRule(client: MarketLensClient, rule: AutomationRule): Promise<boolean> {
   const saveRule = channel(client).saveRule
   if (typeof saveRule !== 'function') return false
   try {
@@ -89,7 +89,7 @@ export async function saveAutomationRule(client: FinagentClient, rule: Automatio
 }
 
 /** Remove a rule; false when the channel is absent or fails. */
-export async function removeAutomationRule(client: FinagentClient, ruleId: string): Promise<boolean> {
+export async function removeAutomationRule(client: MarketLensClient, ruleId: string): Promise<boolean> {
   const removeRule = channel(client).removeRule
   if (typeof removeRule !== 'function') return false
   try {
@@ -102,7 +102,7 @@ export async function removeAutomationRule(client: FinagentClient, ruleId: strin
 
 /** Run a rule on demand; null when the channel is absent or fails. */
 export async function runAutomationRule(
-  client: FinagentClient,
+  client: MarketLensClient,
   ruleId: string
 ): Promise<AutomationRun | null> {
   const runRule = channel(client).runRule
@@ -116,7 +116,7 @@ export async function runAutomationRule(
 }
 
 /** Build the Daily Brief; null when the channel is absent or fails. */
-export async function loadDailyBrief(client: FinagentClient): Promise<DailyBrief | null> {
+export async function loadDailyBrief(client: MarketLensClient): Promise<DailyBrief | null> {
   const buildBrief = channel(client).buildBrief
   if (typeof buildBrief !== 'function') return null
   try {

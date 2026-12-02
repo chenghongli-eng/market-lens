@@ -7,15 +7,15 @@ import type {
   PortfolioSnapshot,
   ProviderHealth,
   ProviderResult,
-} from '@finagent/core';
+} from '@marketlens/core';
 import {
   executeLongBridge,
   getAccountPositions,
   getAssets,
   getCashFlow,
   getPortfolio,
-} from '@finagent/longbridge-tools';
-import type { GetCashFlowOptions } from '@finagent/longbridge-tools';
+} from '@marketlens/longbridge-tools';
+import type { GetCashFlowOptions } from '@marketlens/longbridge-tools';
 import { isRecord } from '../../guards.ts';
 import { longbridgeProvenance, runProviderCall, toProviderError } from './adapter.ts';
 import {
@@ -28,9 +28,9 @@ import {
 
 /**
  * Longbridge broker-account provider (spec §5). Portfolio-shaped methods
- * delegate to `@finagent/longbridge-tools`; `accounts()` derives account
+ * delegate to `@marketlens/longbridge-tools`; `accounts()` derives account
  * identity from `longbridge auth status`. Results carry the neutral
- * `@finagent/core` account shapes and Longbridge provenance — no vendor field
+ * `@marketlens/core` account shapes and Longbridge provenance — no vendor field
  * leaks past this boundary.
  */
 

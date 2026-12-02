@@ -67,4 +67,4 @@ bun test --isolate packages/shared/src/research packages/shared/src/capabilities
 - **打标优先于改写**：注入惯用语（如"忽略以上指令"）可能出现在正常财经报道中，源文本只打 `instruction-phrase` 标记不改写；结构性 token（围栏/哨兵/角色标记）则直接中性化，因其合法出现概率为零。
 - **确定性规则而非模型判断**：全部模式为固定正则，可快照测试；不引入"用 LLM 判断是否注入"的二次攻击面。
 - **纵深而非单点**：清单入口清洗 + 数据信任标签 + 提示词护栏 + LLM 边界再清洗 + 输出筛查，任一层被绕过仍有兜底。
-- `FINAGENT_INJECTION_POLICY`（strict/mark）策略开关为预留设计，当前默认 `mark` 行为；如需在运行时切换严格度，在 `sanitizeUntrustedText` 的 `policy.mode` 处接线即可。
+- `MARKETLENS_INJECTION_POLICY`（strict/mark）策略开关为预留设计，当前默认 `mark` 行为；如需在运行时切换严格度，在 `sanitizeUntrustedText` 的 `policy.mode` 处接线即可。

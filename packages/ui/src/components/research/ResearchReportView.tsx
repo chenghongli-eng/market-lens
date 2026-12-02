@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
-import type { ResearchReport, ResearchSection } from '@finagent/core';
+import type { ResearchReport, ResearchSection } from '@marketlens/core';
 import { loadResearchDiff, researchDiffAtom } from '../../atoms/diffAtoms';
 import { loadResearchReport } from '../../atoms/researchAtoms';
 import { EvidenceList } from './EvidenceList';
@@ -54,11 +54,11 @@ export const ResearchReportView: React.FC<{
   }, [report.symbol, report.id, setDiffState]);
 
   return (
-    <div className="folio-pilot-report" data-testid="research-report">
-      <div className="folio-pilot-verdict">
-        <div className="folio-pilot-verdict-top">
+    <div className="marketlens-pilot-report" data-testid="research-report">
+      <div className="marketlens-pilot-verdict">
+        <div className="marketlens-pilot-verdict-top">
           <div>
-            <div className="folio-pilot-verdict-label">
+            <div className="marketlens-pilot-verdict-label">
               {t('research.reportFor', { symbol: report.symbol })}
             </div>
             <h3 className={`mt-1 text-[17px] font-bold ${STANCE_TONE[report.stance]}`}>
@@ -67,18 +67,18 @@ export const ResearchReportView: React.FC<{
           </div>
           <div className="flex items-start gap-3">
             <div className="text-right">
-              <div className="folio-pilot-verdict-label">
+              <div className="marketlens-pilot-verdict-label">
                 {t('research.confidence')}
               </div>
-              <div className="folio-pilot-confidence">
+              <div className="marketlens-pilot-confidence">
                 {confidence}%
               </div>
             </div>
             <ExportMenu report={report} />
           </div>
         </div>
-        <MarkdownContent content={report.summary} className="folio-pilot-summary" />
-        <div className="folio-pilot-report-meta">
+        <MarkdownContent content={report.summary} className="marketlens-pilot-summary" />
+        <div className="marketlens-pilot-report-meta">
           {report.runStatus === 'partial'
             ? t('research.partialRun')
             : t('research.allCompleted')}{' '}
@@ -95,7 +95,7 @@ export const ResearchReportView: React.FC<{
         />
       )}
 
-      <div id="research-signals" className="folio-pilot-report-sections">
+      <div id="research-signals" className="marketlens-pilot-report-sections">
         {report.sections.map((section) => (
           <SectionCard key={section.key} section={section} />
         ))}
@@ -106,11 +106,11 @@ export const ResearchReportView: React.FC<{
       <CaseColumn title={t('research.catalysts')} points={report.catalysts} />
       <CaseColumn title={t('research.risks')} points={report.risks} />
 
-      <section id="research-evidence-detail" className="folio-pilot-evidence">
-        <h4 className="folio-pilot-evidence-heading">
+      <section id="research-evidence-detail" className="marketlens-pilot-evidence">
+        <h4 className="marketlens-pilot-evidence-heading">
           {t('research.evidence')}
         </h4>
-        <p className="folio-pilot-evidence-note">
+        <p className="marketlens-pilot-evidence-note">
           {t('research.evidenceNote')}
         </p>
         <div className="mt-3 flex flex-col gap-2">
@@ -126,14 +126,14 @@ export const ResearchReportView: React.FC<{
 const SectionCard: React.FC<{ section: ResearchSection }> = ({ section }) => {
   const { t } = useTranslation();
   return (
-    <article className="folio-pilot-report-section">
+    <article className="marketlens-pilot-report-section">
       <div className="flex items-center justify-between">
         <span className="text-[12.5px] font-semibold text-foreground">{section.title}</span>
         <span className={`text-[11px] font-semibold ${VERDICT_TONE[section.verdict]}`}>
           {t(`research.verdict.${section.verdict}`)}
         </span>
       </div>
-      <MarkdownContent content={section.summary} className="folio-pilot-report-section-summary" />
+      <MarkdownContent content={section.summary} className="marketlens-pilot-report-section-summary" />
       {section.evidence.length > 0 && (
         <div className="mt-1.5 text-[10.5px] text-text-muted">
           {t(
@@ -151,7 +151,7 @@ const SectionCard: React.FC<{ section: ResearchSection }> = ({ section }) => {
 const CaseColumn: React.FC<{ title: string; points: string[] }> = ({ title, points }) => {
   if (points.length === 0) return null;
   return (
-    <section className="folio-pilot-case">
+    <section className="marketlens-pilot-case">
       <h4>
         {title}
       </h4>

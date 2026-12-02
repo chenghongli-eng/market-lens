@@ -1,7 +1,7 @@
 // Live preflight tests (issue #113): every readiness dimension must surface
 // as an explicit failure, and no check may leak a credential value.
 import { describe, expect, it } from 'bun:test';
-import type { LlmModel, LlmRuntimeState, LlmTestResult } from '@finagent/core';
+import type { LlmModel, LlmRuntimeState, LlmTestResult } from '@marketlens/core';
 import type { LlmRuntimeApi } from '../../packages/shared/src/agent/pi-runtime-adapter.ts';
 import type { LongBridgeStatus } from '../../packages/longbridge-tools/src/status.ts';
 import { formatPreflight, runLivePreflight, type JudgeReadiness } from './preflight.ts';
@@ -143,7 +143,7 @@ describe('runLivePreflight', () => {
       judge: {
         requested: true,
         resolved: false,
-        missing: ['model (--judge-model / FINAGENT_JUDGE_MODEL)'],
+        missing: ['model (--judge-model / MARKETLENS_JUDGE_MODEL)'],
       },
       llm: fakeLlm(),
       dataSource: readySource,
@@ -152,7 +152,7 @@ describe('runLivePreflight', () => {
     expect(result.ok).toBe(false);
     const check = result.checks.find((entry) => entry.id === 'judge');
     expect(check?.status).toBe('failed');
-    expect(check?.detail).toContain('FINAGENT_JUDGE_MODEL');
+    expect(check?.detail).toContain('MARKETLENS_JUDGE_MODEL');
   });
 
   it('reports a resolved judge and formats a readable report', async () => {

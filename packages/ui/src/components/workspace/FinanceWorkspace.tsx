@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
-import type { WorkspaceView } from '@finagent/core';
+import type { WorkspaceView } from '@marketlens/core';
 import { navSectionAtom, activeSymbolAtom, activeViewAtom } from '../../atoms';
 import { SecurityHeader } from './SecurityHeader';
 import { OverviewView } from './OverviewView';
@@ -78,7 +78,7 @@ export const FinanceWorkspace: React.FC = () => {
   }
 
   return (
-    <div className="folio-finance-workspace h-full" data-testid="finance-workspace">
+    <div className="marketlens-finance-workspace h-full" data-testid="finance-workspace">
       {content}
     </div>
   );
@@ -106,7 +106,7 @@ const SecurityWorkspace: React.FC = () => {
   }
 
   return (
-    <div className="folio-security-workspace flex h-full flex-col bg-[#f7f8fa]">
+    <div className="marketlens-security-workspace flex h-full flex-col bg-[#f7f8fa]">
       <SecurityHeader />
       <div className="border-b border-[var(--mac-border)] bg-white px-4">
         <Tabs value={activeView} onValueChange={(value) => setActiveView(value as WorkspaceView)}>

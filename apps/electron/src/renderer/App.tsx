@@ -1,7 +1,7 @@
 import React from 'react';
-import { AppShell } from '@finagent/ui';
-import { finagentClient } from './finagentClient';
+import { AppShell } from '@marketlens/ui';
+import { marketlensClient } from './marketlensClient';
 
 export default function App() {
-  return <AppShell client={finagentClient} />;
+  return <AppShell client={marketlensClient} />;
 }

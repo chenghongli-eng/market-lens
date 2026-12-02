@@ -1,4 +1,4 @@
-import { executeLongBridge } from '@finagent/longbridge-tools';
+import { executeLongBridge } from '@marketlens/longbridge-tools';
 import { REDACTION_POLICY } from './redact.ts';
 import type { DiagnosticsBundle, DiagnosticsInput, ErrorLogEntry } from './types.ts';
 

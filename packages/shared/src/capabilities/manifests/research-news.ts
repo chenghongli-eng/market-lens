@@ -1,6 +1,6 @@
 import { Type } from '@sinclair/typebox';
-import type { NewsItem } from '@finagent/core';
-import type { FinanceCapability } from '@finagent/core';
+import type { NewsItem } from '@marketlens/core';
+import type { FinanceCapability } from '@marketlens/core';
 import { defineCapability } from '../define.ts';
 import { normalizeSymbol } from '../validate.ts';
 import type { CapabilityFetchers } from '../fetchers.ts';

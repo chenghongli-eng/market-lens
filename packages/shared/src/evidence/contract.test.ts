@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import type {
   FinancialEvidenceEnvelope,
   NewsItem,
-} from '@finagent/core';
+} from '@marketlens/core';
 import {
   buildEvidenceBundle,
   isEvidenceBundle,
@@ -17,7 +17,7 @@ import {
 function envelope(overrides: Partial<FinancialEvidenceEnvelope> = {}): FinancialEvidenceEnvelope {
   return {
     schemaVersion: 'financial-evidence/v1',
-    normalizationVersion: 'folio-normalization/v1',
+    normalizationVersion: 'marketlens-normalization/v1',
     id: 'fe_abc123',
     sessionId: 'session-1',
     runId: 'run-1',
@@ -109,9 +109,9 @@ describe('evidence contract identity', () => {
   });
 
   it('rejects payloads with unknown schema versions', () => {
-    expect(parseEvidenceBundle(JSON.stringify({ schemaVersion: 'folio-evidence-contract/v0', sources: [], evidence: [], claims: [] }))).toBeUndefined();
+    expect(parseEvidenceBundle(JSON.stringify({ schemaVersion: 'marketlens-evidence-contract/v0', sources: [], evidence: [], claims: [] }))).toBeUndefined();
     expect(parseEvidenceBundle('not json')).toBeUndefined();
-    expect(isEvidenceBundle({ schemaVersion: 'folio-evidence-contract/v1', sources: [], evidence: [], claims: [] })).toBe(true);
+    expect(isEvidenceBundle({ schemaVersion: 'marketlens-evidence-contract/v1', sources: [], evidence: [], claims: [] })).toBe(true);
     expect(isEvidenceBundle({ schemaVersion: 'other/v1' })).toBe(false);
   });
 });
@@ -295,7 +295,7 @@ describe('evidence bundle mixed-source integration', () => {
     });
     const bundle = buildEvidenceBundle(financial, refs, newsProjection, filing);
 
-    expect(bundle.schemaVersion).toBe('folio-evidence-contract/v1');
+    expect(bundle.schemaVersion).toBe('marketlens-evidence-contract/v1');
     expect(bundle.sources.map((source) => source.kind)).toEqual(['structured_finance', 'tool', 'news', 'filing']);
     expect(bundle.evidence.some((item) => item.kind === 'structured_value')).toBe(true);
     expect(bundle.evidence.some((item) => item.kind === 'text_excerpt' && item.excerpt?.location === 'paragraph.7')).toBe(true);

@@ -8,8 +8,8 @@ import type {
   EvaluationCase,
   EvaluationCategory,
   EvaluationDifficulty,
-} from '@finagent/core';
-import { folioAgentV1Dataset } from './folio-agent-v1.ts';
+} from '@marketlens/core';
+import { marketlensAgentV1Dataset } from './marketlens-agent-v1.ts';
 import { embeddedDatasets } from './index.ts';
 
 /** The twenty capability ids of the Capability Registry (spec §20). */
@@ -77,8 +77,8 @@ function capabilitySets(
   };
 }
 
-describe('folio-agent-v1 dataset', () => {
-  const { cases } = folioAgentV1Dataset;
+describe('marketlens-agent-v1 dataset', () => {
+  const { cases } = marketlensAgentV1Dataset;
 
   it('ships between 50 and 100 hand-authored cases', () => {
     expect(cases.length).toBeGreaterThanOrEqual(50);
@@ -141,10 +141,10 @@ describe('folio-agent-v1 dataset', () => {
     }
   });
 
-  it('registers as the embedded folio-agent-v1 dataset', () => {
-    const embedded = embeddedDatasets.find((entry) => entry.id === 'folio-agent-v1');
+  it('registers as the embedded marketlens-agent-v1 dataset', () => {
+    const embedded = embeddedDatasets.find((entry) => entry.id === 'marketlens-agent-v1');
     expect(embedded).toBeDefined();
-    expect(embedded?.version).toBe(folioAgentV1Dataset.version);
-    expect(embedded?.load()).toBe(folioAgentV1Dataset);
+    expect(embedded?.version).toBe(marketlensAgentV1Dataset.version);
+    expect(embedded?.load()).toBe(marketlensAgentV1Dataset);
   });
 });

@@ -6,7 +6,7 @@
 
 1. **来源链错误**：真实 Yahoo adapter + router 在合成 HTTP 响应下返回 `yahoo / delayed=true / fallbackUsed=true`，但 kline/profile capability 与金融证据 envelope 写成 Longbridge、缺少 delayed/fallback。新增可选的 `getKlineResult` / `getStaticInfoResult`，沿用 quote 的 reportProvider 接口贯通 provenance；原有 payload-only fetchers 兼容保留。quote、kline、profile 三者现在均保留 Yahoo、延迟与 fallback lineage。显式离线 demo 的 kline companion 同时保留 demo provenance，不会因新接口绕过既有 opt-in。
 2. **失败示例价格混入**：AAPL 成功、TSLA 失败时，原 Watchlist 静默显示 TSLA 示例 `$175.22 / -2.10%`，顶部却标 Yahoo 与刚生成的示例时间。现在失败清除该行数据与时间，显示“行情暂不可用”，详情保留 provider 错误；来源/新鲜度只汇总成功的非 demo 行。覆盖部分失败、全部失败与已有价格刷新失败。
-3. **集成测试加载失败**：`apps/electron/src/main/kernelHost.test.ts` 的 `@finagent/shared` mock 缺少新增 Yahoo class。已补齐。基线单文件为 0 pass / 1 fail / 1 error；更旧 main ec0b8d27 同文件17 pass。原错误：`SyntaxError: Export named 'YahooChartFinancialDataProvider' not found in module '.../packages/shared/src/index.ts'.`
+3. **集成测试加载失败**：`apps/electron/src/main/kernelHost.test.ts` 的 `@marketlens/shared` mock 缺少新增 Yahoo class。已补齐。基线单文件为 0 pass / 1 fail / 1 error；更旧 main ec0b8d27 同文件17 pass。原错误：`SyntaxError: Export named 'YahooChartFinancialDataProvider' not found in module '.../packages/shared/src/index.ts'.`
 4. **昨收基准错误风险**：移除多日范围 `previousClose/chartPreviousClose` 兜底，不以价格相等判断日线身份，也不使用本机今天。quote 请求1个月日线，以 `regularMarketTime` 在 `exchangeTimezoneName` 的日期为报价会话，严格使用之前会话的 Close。按交易所日期归并重复行并保留 null 槽位；盘中 `[100,105,null]` + regularMarketPrice108 得到昨收105、涨跌3。周末/周一盘前若报价仍属周五，则昨收是周四；周一盘中报价则取周五。
 
 实现位置：[router companions](../../packages/shared/src/providers/router-fetchers.ts)、[K线 capability](../../packages/shared/src/capabilities/manifests/market-kline.ts)、[profile capability](../../packages/shared/src/capabilities/manifests/company-profile.ts)、[Yahoo adapter](../../packages/shared/src/providers/yahoo/adapter.ts)、[quote atoms](../../packages/ui/src/atoms/quoteAtoms.ts)、[Watchlist](../../packages/ui/src/components/stock/Watchlist.tsx)。
@@ -39,7 +39,7 @@ bun run i18n:check
 bun run build
 → renderer / preload / main 全部成功，exit 0；保留既有大 chunk warning
 
-FINAGENT_AGENT_PROVIDER=local bun scripts/eval/run.ts --smoke --mode fixture --store <isolated-store> --out <artifact.json>
+MARKETLENS_AGENT_PROVIDER=local bun scripts/eval/run.ts --smoke --mode fixture --store <isolated-store> --out <artifact.json>
 → 15 requested / started / evaluated，0 infraFailed / skipped，valid，exit 0
 
 独立 node / Playwright CDP 脚本，真实 Electron + Xvfb

@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { ApiResult } from '@finagent/core';
+import type { ApiResult } from '@marketlens/core';
 import {
   fallbackClient,
-  FinagentClientProvider,
-  type FinagentClient,
+  MarketLensClientProvider,
+  type MarketLensClient,
 } from '../../client';
 import type { ConnectionEntry } from '../../client/connections';
 import { installHappyDom } from '../../test/setupHappyDom';
@@ -41,7 +41,7 @@ const ENTRY: ConnectionEntry = {
   error: null,
 };
 
-function clientWith(overrides: Partial<FinagentClient['connections']> = {}): FinagentClient {
+function clientWith(overrides: Partial<MarketLensClient['connections']> = {}): MarketLensClient {
   return {
     ...fallbackClient,
     connections: {
@@ -58,15 +58,15 @@ function clientWith(overrides: Partial<FinagentClient['connections']> = {}): Fin
   };
 }
 
-async function render(client: FinagentClient) {
+async function render(client: MarketLensClient) {
   const container = document.createElement('div');
   document.body.appendChild(container);
   const root = createRoot(container);
   await act(async () => {
     root.render(
-      <FinagentClientProvider client={client}>
+      <MarketLensClientProvider client={client}>
         <ConnectionsCenter />
-      </FinagentClientProvider>
+      </MarketLensClientProvider>
     );
   });
   return { container, root };
@@ -83,7 +83,7 @@ describe('ConnectionsCenter', () => {
   });
 
   it('shows a notice when the channel is not wired', async () => {
-    const client: FinagentClient = { ...fallbackClient, connections: undefined };
+    const client: MarketLensClient = { ...fallbackClient, connections: undefined };
     const { container } = await render(client);
     expect(container.textContent).toContain("aren't wired");
   });

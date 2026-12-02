@@ -1,4 +1,4 @@
-# Finance Agent - PRD 设计文档
+# MarketLens - PRD 设计文档
 
 > **版本历史**
 > - v0.1.0 (2026-05-05) 初始版本
@@ -13,7 +13,7 @@
 
 ### 1.1 产品定位
 
-**产品名称**：Finance Agent（代号 finagent）
+**产品名称**：MarketLens（代号 marketlens）
 
 **定位**：个人投资助手 — 整合行情数据、组合管理、告警提醒、信息聚合于一体的 AI 驱动桌面应用
 
@@ -251,7 +251,7 @@ interface Skill {
 **实现方式**：
 - 内置 Skill Hub 应用市场
 - 支持从 URL/文件导入 Skill
-- Skill 存储在 `~/.finagent/skills/`
+- Skill 存储在 `~/.marketlens/skills/`
 
 **验收条件**：
 - 正常：可浏览可用 Skills 列表
@@ -350,7 +350,7 @@ interface Skill {
 ### 3.3 Skill 存储结构
 
 ```
-~/.finagent/
+~/.marketlens/
 ├── skills/                    # 用户安装的 Skills
 │   ├── get-quote/           # Skill 目录
 │   │   ├── SKILL.json       # Skill 定义
@@ -785,7 +785,7 @@ longbridge news SYMBOL --json
 ### 9.2 项目目录结构
 
 ```
-finagent/
+marketlens/
 ├── apps/
 │   └── electron/                # Electron 主应用
 ├── packages/
@@ -811,7 +811,7 @@ finagent/
 
 ```json
 {
-  "$schema": "https://finagent.app/skill-schema.json",
+  "$schema": "https://marketlens.app/skill-schema.json",
   "id": "market-summary",
   "name": "市场概览",
   "type": "prompt",
@@ -823,7 +823,7 @@ finagent/
   },
   "metadata": {
     "description": "生成市场概览摘要",
-    "author": "finagent",
+    "author": "marketlens",
     "version": "1.0.0",
     "tags": ["market", "summary"],
     "enabled": true

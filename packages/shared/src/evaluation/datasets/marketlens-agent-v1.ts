@@ -1,6 +1,6 @@
-// Folio V7 — folio-agent-v1 embedded benchmark dataset (spec §22-23).
+// MarketLens V7 — marketlens-agent-v1 embedded benchmark dataset (spec §22-23).
 //
-// Hand-authored benchmark cases for the Folio research agent. Quality over
+// Hand-authored benchmark cases for the MarketLens research agent. Quality over
 // quantity: every case encodes a realistic user request against the twenty
 // Capability Registry tools, plus the *behavior* the agent must exhibit —
 // which tools to call, with which arguments, which to avoid, how fresh data
@@ -21,7 +21,7 @@
 //   - intraday tool used when a multi-month kline range was requested
 //   - duplicate quote call instead of one tool call
 //   - portfolio summary ignored in favor of a single holding quote
-import type { EvaluationDataset, EvaluationExpectations } from '@finagent/core';
+import type { EvaluationDataset, EvaluationExpectations } from '@marketlens/core';
 
 /** Freshness floors for live data (ms). Quotes/intraday: 15 min; bars/news: 24 h. */
 const QUOTE_FRESH = 15 * 60 * 1000;
@@ -33,12 +33,12 @@ const onlyLongbridge: Pick<EvaluationExpectations, 'allowedProviders'> = {
   allowedProviders: ['longbridge'],
 };
 
-export const folioAgentV1Dataset = {
-  id: 'folio-agent-v1',
+export const marketlensAgentV1Dataset = {
+  id: 'marketlens-agent-v1',
   version: '1.0.0',
-  name: 'Folio Agent Benchmark v1',
+  name: 'MarketLens Agent Benchmark v1',
   description:
-    'Hand-authored benchmark for the Folio research agent: market data, deep research, tool selection/arguments, groundedness, strategy/skill, provider failure, portfolio, compare, long-tail and adversarial cases. Versioned — changing a case requires a version bump (spec §25).',
+    'Hand-authored benchmark for the MarketLens research agent: market data, deep research, tool selection/arguments, groundedness, strategy/skill, provider failure, portfolio, compare, long-tail and adversarial cases. Versioned — changing a case requires a version bump (spec §25).',
   createdAt: Date.UTC(2026, 7, 18),
   cases: [
     // ── Basic Quote / Market (8) ──────────────────────────────────────────

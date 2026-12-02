@@ -1,5 +1,5 @@
 import { Type } from '@sinclair/typebox';
-import type { FinanceCapability } from '@finagent/core';
+import type { FinanceCapability } from '@marketlens/core';
 
 export type FakeCapMode = 'success' | 'fail' | 'unavailable' | 'slow';
 

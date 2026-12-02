@@ -2,17 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, LoaderCircle } from 'lucide-react';
 import { useAtom, useSetAtom } from 'jotai';
-import type { LlmModel } from '@finagent/core';
+import type { LlmModel } from '@marketlens/core';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '../ui/dropdown-menu';
 import { groupModelsByProvider, hydrateLlmAtom, llmModelsAtom, llmStateAtom, refreshLlmModelsAtom, setLlmModelAtom } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 
 interface ModelSelectorProps { disabled?: boolean; }
 
 /** Registry-driven model picker. Runtime state stays the source of truth. */
 export const ModelSelector: React.FC<ModelSelectorProps> = ({ disabled = false }) => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [state] = useAtom(llmStateAtom);
   const [models] = useAtom(llmModelsAtom);
   const hydrate = useSetAtom(hydrateLlmAtom);

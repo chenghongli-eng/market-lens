@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { OpinionStance, ResearchOpinion } from '@finagent/core';
+import type { OpinionStance, ResearchOpinion } from '@marketlens/core';
 
 const STANCE_TONE: Record<OpinionStance, string> = {
   bullish: 'text-positive',

@@ -13,7 +13,7 @@ import type {
   EvaluationScore,
   EvaluationSettings,
   ToolCallRecord,
-} from '@finagent/core';
+} from '@marketlens/core';
 
 export interface EvaluationContext {
   case: EvaluationCase;

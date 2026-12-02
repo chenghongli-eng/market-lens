@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
-import type { ResearchSynthesis, ResearchSynthesisInput } from '@finagent/core';
+import type { ResearchSynthesis, ResearchSynthesisInput } from '@marketlens/core';
 import { createCapabilityRegistry } from '../capabilities/index.ts';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { ResearchReportRepository } from './repository.ts';
@@ -14,7 +14,7 @@ import { LocalResearchSynthesizer } from './synthesizer-local.ts';
 import { fakeCap } from './test-helpers.ts';
 
 let dir: string;
-beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), 'folio-synthesis-cancel-')); });
+beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), 'marketlens-synthesis-cancel-')); });
 afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
 const local = new LocalResearchSynthesizer();

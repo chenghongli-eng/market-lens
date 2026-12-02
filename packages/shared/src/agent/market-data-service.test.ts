@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { ProviderProvenance, Quote } from '@finagent/core';
+import type { ProviderProvenance, Quote } from '@marketlens/core';
 import { MarketDataService } from './market-data-service.ts';
 
 const quote: Quote = { symbol: 'AAPL.US', lastPrice: 100, change: 1, changePercent: 1, volume: 10, timestamp: 1_800_000_000, high: 101, low: 99, open: 99, prevClose: 99 };

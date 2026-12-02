@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { DEFAULT_INSTRUMENT_CATALOG, type CanonicalInstrument, type InstrumentResolution, type ProviderProvenance, type Quote, type StaticInfo } from '@finagent/core';
+import { DEFAULT_INSTRUMENT_CATALOG, type CanonicalInstrument, type InstrumentResolution, type ProviderProvenance, type Quote, type StaticInfo } from '@marketlens/core';
 import { MarketDataService, type MarketDataFetchers } from '../agent/market-data-service.ts';
 import { HeatmapService, parseHeatmapSource } from './service.ts';
 

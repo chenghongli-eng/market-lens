@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Folio release gate runner (spec §39, §69).
+// MarketLens release gate runner (spec §39, §69).
 //
 //   bun run release:check
 //
@@ -7,7 +7,7 @@
 //   1. unit/integration tests (`bun test`)
 //   2. typecheck (`bun run typecheck`)
 //   3. build (`bun run build`)
-//   4. electron e2e golden path, local provider (FINAGENT_AGENT_PROVIDER=local)
+//   4. electron e2e golden path, local provider (MARKETLENS_AGENT_PROVIDER=local)
 //   5. package (`bun run release:package` — DMG + SHA256SUMS.txt)
 //   6. packaged smoke (`bun run test:package-smoke`)
 //
@@ -45,7 +45,7 @@ const GATES = [
     command: 'bun',
     args: ['run', 'test:e2e'],
     cwd: electronRoot,
-    env: { FINAGENT_AGENT_PROVIDER: 'local' },
+    env: { MARKETLENS_AGENT_PROVIDER: 'local' },
   },
   {
     name: 'package (DMG + checksums)',
@@ -70,7 +70,7 @@ const GATES = [
     command: 'bun',
     args: ['run', 'test:v5'],
     cwd: electronRoot,
-    env: { FINAGENT_AGENT_PROVIDER: 'local' },
+    env: { MARKETLENS_AGENT_PROVIDER: 'local' },
   },
 ];
 

@@ -1,11 +1,11 @@
-import type { MarketStatus, ScreeningCandidate } from '@finagent/core'
-import type { FinagentClient } from '../client'
+import type { MarketStatus, ScreeningCandidate } from '@marketlens/core'
+import type { MarketLensClient } from '../client'
 import { unwrapIpcResult } from './unwrap'
 
 /**
  * Defensive loader for the `pulse:snapshot` IPC surface.
  *
- * `FinagentClient.pulse` is wired by the Lead at integration (preload +
+ * `MarketLensClient.pulse` is wired by the Lead at integration (preload +
  * renderer client + kernelHost handler). Everything here degrades to
  * `null` / empty when the channel (or its method) is missing, so the Market
  * Pulse card renders its honest empty states instead of crashing — mirroring
@@ -13,7 +13,7 @@ import { unwrapIpcResult } from './unwrap'
  *
  * The snapshot types below are the renderer-facing MIRROR of
  * `packages/shared/src/pulse/service.ts` (the UI never imports
- * `@finagent/shared` — that package drags node/executor code into the
+ * `@marketlens/shared` — that package drags node/executor code into the
  * renderer; same convention as `discoverAtoms`/`diagnostics`). Keep the two
  * shapes in sync when the IPC payload changes.
  */
@@ -66,8 +66,8 @@ export interface PulseSnapshotInput {
   portfolioSummary?: unknown
 }
 
-function channel(client: FinagentClient): Partial<PulseChannel> {
-  // Structural extension point: the Lead adds `pulse` to FinagentClient.
+function channel(client: MarketLensClient): Partial<PulseChannel> {
+  // Structural extension point: the Lead adds `pulse` to MarketLensClient.
   const pulse = (client as { pulse?: Partial<PulseChannel> }).pulse
   return pulse ?? {}
 }
@@ -78,7 +78,7 @@ function channel(client: FinagentClient): Partial<PulseChannel> {
  * already has, so the main process can map movers onto the user's exposure.
  */
 export async function loadPulseSnapshot(
-  client: FinagentClient,
+  client: MarketLensClient,
   input?: PulseSnapshotInput
 ): Promise<MarketPulseSnapshot | null> {
   const snapshot = channel(client).snapshot

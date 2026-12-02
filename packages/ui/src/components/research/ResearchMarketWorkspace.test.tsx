@@ -2,11 +2,11 @@ import { afterAll, beforeAll, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createStore, Provider } from 'jotai';
-import type { ApiResult, Quote, StaticInfo } from '@finagent/core';
-import { formatDateTime } from '@finagent/i18n';
+import type { ApiResult, Quote, StaticInfo } from '@marketlens/core';
+import { formatDateTime } from '@marketlens/i18n';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { TestI18n } from '../../test/testI18n';
-import { FinagentClientProvider, fallbackClient, type FinagentClient } from '../../client';
+import { MarketLensClientProvider, fallbackClient, type MarketLensClient } from '../../client';
 import { quoteCacheAtomFamily } from '../../atoms/quoteAtoms';
 
 let restore: () => void;
@@ -55,7 +55,7 @@ const HK_QUOTE: Quote = {
 
 const HK_INFO: StaticInfo = { symbol: '0700.HK', name: 'Tencent Holdings', currency: 'HKD' };
 
-function stubClient(quote: Quote, info: StaticInfo): FinagentClient {
+function stubClient(quote: Quote, info: StaticInfo): MarketLensClient {
   return {
     ...fallbackClient,
     market: {
@@ -85,7 +85,7 @@ async function renderWorkspace(quote: Quote, info: StaticInfo) {
     root.render(
       <TestI18n>
         <Provider store={store}>
-          <FinagentClientProvider client={stubClient(quote, info)}>
+          <MarketLensClientProvider client={stubClient(quote, info)}>
             <ResearchMarketWorkspace
               symbol={quote.symbol}
               report={null}
@@ -93,7 +93,7 @@ async function renderWorkspace(quote: Quote, info: StaticInfo) {
               loading={false}
               onStart={() => undefined}
             />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         </Provider>
       </TestI18n>
     );
@@ -113,7 +113,7 @@ async function textOf(quote: Quote, info: StaticInfo, selector: string): Promise
 }
 
 it('formats the quote price through the unified money layer', async () => {
-  const price = await textOf(US_QUOTE, US_INFO, '.folio-research-price-line strong');
+  const price = await textOf(US_QUOTE, US_INFO, '.marketlens-research-price-line strong');
   // en-US: `$812.31`. The old local helper produced "812.31 USD" — the
   // "plain number + ISO code" shape `lib/money.ts` reserves for currencies it
   // cannot format, which made one USD quote render two ways in the same app.
@@ -123,19 +123,19 @@ it('formats the quote price through the unified money layer', async () => {
 it('prices a Hong Kong instrument in HKD, not "<number> HKD"', async () => {
   // The old helper rendered `350.00 HKD`; the unified layer renders `HK$350.00`,
   // matching every other quote surface in the app.
-  const price = await textOf(HK_QUOTE, HK_INFO, '.folio-research-price-line strong');
+  const price = await textOf(HK_QUOTE, HK_INFO, '.marketlens-research-price-line strong');
   expect(price).toBe('HK$350.00');
 });
 
 it('formats the open/high/low/prev-close strip through the unified money layer', async () => {
-  const strip = await textOf(HK_QUOTE, HK_INFO, '.folio-research-stat-strip');
+  const strip = await textOf(HK_QUOTE, HK_INFO, '.marketlens-research-stat-strip');
   const money = strip.match(/HK\$[\d,.]+/g) ?? [];
   // open, high, low, prevClose — the volume/market-status cells are not money.
   expect(money).toEqual(['HK$352.00', 'HK$355.00', 'HK$348.00', 'HK$351.50']);
 });
 
 it('formats the last-updated line through the i18n date layer', async () => {
-  const meta = await textOf(US_QUOTE, US_INFO, '.folio-research-market-meta');
+  const meta = await textOf(US_QUOTE, US_INFO, '.marketlens-research-market-meta');
   // The old line used `new Date(ts).toLocaleString()`, which follows the OS
   // locale instead of the app locale chosen in the UI.
   expect(meta).toContain(formatDateTime(QUOTE_TS_SECONDS * 1000));

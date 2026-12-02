@@ -1,4 +1,4 @@
-import type { FinanceCapability, NewsItem } from '@finagent/core';
+import type { FinanceCapability, NewsItem } from '@marketlens/core';
 import { validateInput } from './validate.ts';
 import { sanitizeNewsItem, sanitizeUntrustedText } from '../research/sanitize.ts';
 

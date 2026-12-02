@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { InvestmentThesis, ThesisImpactEvaluator, ThesisImpactInput, ThesisImpactKind } from '@finagent/core';
+import type { InvestmentThesis, ThesisImpactEvaluator, ThesisImpactInput, ThesisImpactKind } from '@marketlens/core';
 import { createCodeError } from '../agent/errors.ts';
 import { extractJsonObject, thesisSchema } from './converter.ts';
 

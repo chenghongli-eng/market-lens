@@ -1,10 +1,10 @@
-// Folio Skills page interaction test — standalone Node runner over raw CDP
+// MarketLens Skills page interaction test — standalone Node runner over raw CDP
 // (playwright-core; the same harness style as e2e/run.mjs). Covers the Skills
 // home rework: loading/list, readiness badge, detail drawer, advanced
 // expand/collapse, resource content, keyboard activation, and optimistic
 // enable/disable toggling.
 //
-//   FINAGENT_AGENT_PROVIDER=local bun run test:skills-interactions
+//   MARKETLENS_AGENT_PROVIDER=local bun run test:skills-interactions
 //
 // The IPC-failure path (rollback + inline error) is exercised at unit level in
 // packages/ui/src/components/settings/SkillsView.test.tsx with a stubbed
@@ -32,10 +32,10 @@ const electronBinary = join(
 const CDP_PORT = 9338;
 const CDP_URL = `http://127.0.0.1:${CDP_PORT}`;
 
-// FINAGENT_E2E_KEEP_OPEN=1 — debugging only, NEVER in automated runs: leave
+// MARKETLENS_E2E_KEEP_OPEN=1 — debugging only, NEVER in automated runs: leave
 // the app running when the harness finishes and print where it is, instead of
 // killing it. Automated runs/CI rely on the harness cleaning up its port.
-const KEEP_OPEN = process.env.FINAGENT_E2E_KEEP_OPEN === '1';
+const KEEP_OPEN = process.env.MARKETLENS_E2E_KEEP_OPEN === '1';
 function shutdown(appProcess) {
   if (KEEP_OPEN) {
     console.log(
@@ -107,11 +107,11 @@ async function main() {
       stdio: 'ignore',
       env: {
         ...process.env,
-        FINAGENT_AGENT_PROVIDER: 'local',
-        FINAGENT_FORCE_PROD_LOAD: '1',
-        FINAGENT_E2E: '1',
-        FINAGENT_E2E_HIDDEN: '1',
-        FINAGENT_USER_DATA_DIR: userDataDir,
+        MARKETLENS_AGENT_PROVIDER: 'local',
+        MARKETLENS_FORCE_PROD_LOAD: '1',
+        MARKETLENS_E2E: '1',
+        MARKETLENS_E2E_HIDDEN: '1',
+        MARKETLENS_USER_DATA_DIR: userDataDir,
       },
     }
   );

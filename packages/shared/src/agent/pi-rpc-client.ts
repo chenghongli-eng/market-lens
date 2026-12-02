@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { spawn, type ChildProcessWithoutNullStreams, type SpawnOptionsWithoutStdio } from 'node:child_process';
-import type { AgentTraceEvent, LlmModel, ToolCallRecord } from '@finagent/core';
+import type { AgentTraceEvent, LlmModel, ToolCallRecord } from '@marketlens/core';
 import { createCodeError } from './errors.ts';
 type SpawnProcess = Pick<ChildProcessWithoutNullStreams, 'stdin' | 'stdout' | 'stderr' | 'kill' | 'killed' | 'pid'> & {
   on: ChildProcessWithoutNullStreams['on'];
@@ -25,7 +25,7 @@ export interface PiRpcClientOptions {
   /**
    * Additional Pi extensions appended as repeated `--extension` flags (V7).
    * Each entry is a path to an extension entry file, resolved against `cwd`.
-   * The Finagent extension is included by default via the args default;
+   * The MarketLens extension is included by default via the args default;
    * pass this list to add LangSmith or other extensions (spec §6-7).
    */
   extensions?: string[];
@@ -470,7 +470,7 @@ export class PiRpcClient {
       throw createCodeError(
         'PI_LLM_ENV_MISSING',
         `Pi runtime is missing required LLM environment: ${missingEnvKeys.join(', ')}.`,
-        'Set the missing variables in your shell, .env.local, or FINAGENT_ENV_FILE before launching Electron.'
+        'Set the missing variables in your shell, .env.local, or MARKETLENS_ENV_FILE before launching Electron.'
       );
     }
 
@@ -781,28 +781,28 @@ function parseArgs(value: string | undefined) {
 }
 
 function readDefaultPiCommand() {
-  return process.env.FINAGENT_PI_COMMAND ?? 'bunx';
+  return process.env.MARKETLENS_PI_COMMAND ?? 'bunx';
 }
 
 /**
- * Extra extension entry paths (V7 §6-7): FINAGENT_PI_EXTENSIONS is a
+ * Extra extension entry paths (V7 §6-7): MARKETLENS_PI_EXTENSIONS is a
  * comma-separated list; each entry becomes its own `--extension` flag.
  */
 function readDefaultPiExtensions(): string[] {
-  // FINAGENT_PI_EXTENSIONS is authoritative when set (multi-extension, V7).
-  const raw = process.env.FINAGENT_PI_EXTENSIONS;
+  // MARKETLENS_PI_EXTENSIONS is authoritative when set (multi-extension, V7).
+  const raw = process.env.MARKETLENS_PI_EXTENSIONS;
   const list = parseArgs(raw)
     ?.flatMap((value) => value.split(','))
     .map((value) => value.trim())
     .filter(Boolean) ?? [];
   if (list.length > 0) return list;
   // Back-compat: the single-extension env var applies when no list is set.
-  const legacy = process.env.FINAGENT_PI_EXTENSION;
-  return legacy ? [legacy] : ['.pi/extensions/finagent/index.ts'];
+  const legacy = process.env.MARKETLENS_PI_EXTENSION;
+  return legacy ? [legacy] : ['.pi/extensions/marketlens/index.ts'];
 }
 
 function readDefaultPiArgs(extensions: string[] = readDefaultPiExtensions()) {
-  const explicitArgs = parseArgs(process.env.FINAGENT_PI_ARGS);
+  const explicitArgs = parseArgs(process.env.MARKETLENS_PI_ARGS);
   if (explicitArgs) return explicitArgs;
 
   const args = [
@@ -810,10 +810,10 @@ function readDefaultPiArgs(extensions: string[] = readDefaultPiExtensions()) {
     '--mode',
     'rpc',
     '--provider',
-    process.env.FINAGENT_PI_PROVIDER ?? 'anthropic',
+    process.env.MARKETLENS_PI_PROVIDER ?? 'anthropic',
   ];
 
-  const model = process.env.FINAGENT_PI_MODEL ?? process.env.ANTHROPIC_MODEL;
+  const model = process.env.MARKETLENS_PI_MODEL ?? process.env.ANTHROPIC_MODEL;
   if (model) {
     args.push('--model', model);
   }
@@ -915,7 +915,7 @@ function normalizeSpawnError(error: unknown, command: string) {
     return createCodeError(
       'PI_RUNTIME_NOT_FOUND',
       `Pi runtime command was not found: ${command}.`,
-      'Install the Pi CLI or set FINAGENT_PI_COMMAND to a JSONL/stdio runtime command before launching Electron.'
+      'Install the Pi CLI or set MARKETLENS_PI_COMMAND to a JSONL/stdio runtime command before launching Electron.'
     );
   }
 
@@ -923,7 +923,7 @@ function normalizeSpawnError(error: unknown, command: string) {
     return createCodeError(
       'PI_RUNTIME_NOT_EXECUTABLE',
       `Pi runtime command is not executable: ${command}.`,
-      'Fix the runtime file permissions or set FINAGENT_PI_COMMAND to an executable JSONL/stdio runtime command.'
+      'Fix the runtime file permissions or set MARKETLENS_PI_COMMAND to an executable JSONL/stdio runtime command.'
     );
   }
 

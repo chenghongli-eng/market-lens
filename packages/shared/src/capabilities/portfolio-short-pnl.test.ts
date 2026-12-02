@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import type { PortfolioSnapshot } from '@finagent/core';
-import { parsePortfolioResponse } from '@finagent/longbridge-tools';
+import type { PortfolioSnapshot } from '@marketlens/core';
+import { parsePortfolioResponse } from '@marketlens/longbridge-tools';
 import type { CapabilityFetchers } from './fetchers.ts';
 import { CapabilityExecutor } from './executor.ts';
 import { createPortfolioSummaryCapability } from './manifests/portfolio-summary.ts';

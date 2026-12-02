@@ -4,7 +4,7 @@ import type {
   SkillPerformance,
   StrategyCalibration,
   StrategyPerformance,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { unwrapIpcResult } from './unwrap';
 
 /**

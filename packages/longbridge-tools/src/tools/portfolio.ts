@@ -1,6 +1,6 @@
 import { executeLongBridge } from '../executor.ts';
 import { parsePortfolioResponse } from '../parser.ts';
-import type { Holding, PortfolioSnapshot } from '@finagent/core';
+import type { Holding, PortfolioSnapshot } from '@marketlens/core';
 
 export async function getPortfolio(): Promise<PortfolioSnapshot> {
   const output = await executeLongBridge(['portfolio', '--format', 'json']);

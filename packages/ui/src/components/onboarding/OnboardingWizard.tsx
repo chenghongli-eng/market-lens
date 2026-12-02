@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAtom, useSetAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 import { completeOnboardingAtom, disclaimersAcceptedAtom, llmStateAtom } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import {
   loadConnections,
   loadHealthCheck,
@@ -27,7 +27,7 @@ const STEP_SHORT_KEY: Record<WizardStep, string> = {
 /** The first-run onboarding flow (spec §27–30). */
 export const OnboardingWizard: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [llmState] = useAtom(llmStateAtom);
   const [disclaimersAccepted] = useAtom(disclaimersAcceptedAtom);
   const complete = useSetAtom(completeOnboardingAtom);
@@ -147,7 +147,7 @@ export const OnboardingWizard: React.FC<{ onComplete: () => void }> = ({ onCompl
             disabled={!canContinue}
             data-testid={isLast ? 'onboarding-finish' : 'onboarding-continue'}
           >
-            {isLast ? t('onboarding.startFolio') : t('onboarding.continue')}
+            {isLast ? t('onboarding.startMarketLens') : t('onboarding.continue')}
           </Button>
         </div>
       </footer>

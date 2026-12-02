@@ -1,4 +1,4 @@
-// Folio UI visual QA. Captures the main workbench states at the target sizes
+// MarketLens UI visual QA. Captures the main workbench states at the target sizes
 // from the V6 brief so screenshots can be inspected alongside E2E assertions.
 
 import { execSync, spawn } from 'node:child_process';
@@ -71,11 +71,11 @@ async function main() {
       stdio: 'ignore',
       env: {
         ...process.env,
-        FINAGENT_AGENT_PROVIDER: 'local',
-        FINAGENT_FORCE_PROD_LOAD: '1',
-        FINAGENT_E2E: '1',
-        FINAGENT_E2E_HIDDEN: '1',
-        FINAGENT_USER_DATA_DIR: userDataDir,
+        MARKETLENS_AGENT_PROVIDER: 'local',
+        MARKETLENS_FORCE_PROD_LOAD: '1',
+        MARKETLENS_E2E: '1',
+        MARKETLENS_E2E_HIDDEN: '1',
+        MARKETLENS_USER_DATA_DIR: userDataDir,
       },
     }
   );

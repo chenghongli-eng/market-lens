@@ -8,14 +8,14 @@ import type {
   LlmTestResult,
   ProviderStatus,
   ProviderStatusKind,
-} from '@finagent/core';
+} from '@marketlens/core';
 import {
   groupModelsByProvider,
   llmModelsAtom,
   llmStateAtom,
   refreshLlmProvidersAtom,
 } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import { ModelSelector } from '../agent/ModelSelector';
 import { ThinkingSelector } from '../agent/ThinkingSelector';
 
@@ -72,7 +72,7 @@ const emptyCustomForm = {
 /** Core LLM settings: runtime/model, reasoning, providers, credentials, custom providers. */
 export const ModelsTab: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [llmState] = useAtom(llmStateAtom);
   const [models] = useAtom(llmModelsAtom);
   const refreshProviders = useSetAtom(refreshLlmProvidersAtom);

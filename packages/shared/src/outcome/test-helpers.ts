@@ -1,4 +1,4 @@
-import type { Kline, ResearchOpinion, ResearchReport, ResearchSection } from '@finagent/core'
+import type { Kline, ResearchOpinion, ResearchReport, ResearchSection } from '@marketlens/core'
 
 /**
  * Deterministic fixtures for outcome tests. `makeReport` builds a report

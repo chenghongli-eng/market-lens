@@ -1,7 +1,7 @@
 // Stream Event Protocol v1 — AgentEvent→StreamEvent 映射完整性测试。
 
 import { describe, expect, it } from 'bun:test';
-import type { AgentEvent } from '@finagent/core';
+import type { AgentEvent } from '@marketlens/core';
 import { toStreamEvents } from './stream-event-adapter.ts';
 
 /**

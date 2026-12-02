@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Quote } from '@finagent/core';
+import type { Quote } from '@marketlens/core';
 import { currencyForSymbol, formatMoney } from '../../lib/money';
 
 interface StockCardProps {

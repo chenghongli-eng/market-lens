@@ -17,12 +17,12 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@finagent/ui': resolve(rootPkg, 'packages/ui/src'),
-      '@finagent/core': resolve(rootPkg, 'packages/core/src'),
-      '@finagent/shared': resolve(rootPkg, 'packages/shared/src'),
-      '@finagent/i18n': resolve(rootPkg, 'packages/i18n/src'),
-      '@finagent/longbridge-tools': resolve(rootPkg, 'packages/longbridge-tools/src'),
-      '@finagent/pi-extension': resolve(rootPkg, 'packages/pi-extension/src'),
+      '@marketlens/ui': resolve(rootPkg, 'packages/ui/src'),
+      '@marketlens/core': resolve(rootPkg, 'packages/core/src'),
+      '@marketlens/shared': resolve(rootPkg, 'packages/shared/src'),
+      '@marketlens/i18n': resolve(rootPkg, 'packages/i18n/src'),
+      '@marketlens/longbridge-tools': resolve(rootPkg, 'packages/longbridge-tools/src'),
+      '@marketlens/pi-extension': resolve(rootPkg, 'packages/pi-extension/src'),
     },
   },
   server: {
@@ -31,6 +31,6 @@ export default defineConfig({
   },
   // Disable dependency optimization to work around bun rolldown issue
   optimizeDeps: {
-    exclude: ['@finagent/*'],
+    exclude: ['@marketlens/*'],
   },
 });

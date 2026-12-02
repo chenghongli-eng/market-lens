@@ -9,7 +9,7 @@ import type {
   ProviderHealth,
   ProviderProvenance,
   ProviderResult,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { createPortfolioAssetsCapability } from '../capabilities/manifests/phase-two.ts';
 import { createRouterFetchers } from './router-fetchers.ts';
 import { ProviderRouter } from './router.ts';

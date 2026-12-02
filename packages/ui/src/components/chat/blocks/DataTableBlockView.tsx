@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, Copy } from 'lucide-react';
-import type { DataTableBlock } from '@finagent/core';
+import type { DataTableBlock } from '@marketlens/core';
 import { formatBlockValue } from './blockFormat';
 import { AnswerBlockFrame } from './AnswerBlockFrame';
 

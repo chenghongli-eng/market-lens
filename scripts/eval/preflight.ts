@@ -80,7 +80,7 @@ export async function runLivePreflight(input: LivePreflightInput): Promise<Prefl
       label: 'Agent model',
       status: 'failed',
       detail:
-        'No model selected. Pass --model <provider>/<model-id> (or set FINAGENT_EVAL_MODEL). ' +
+        'No model selected. Pass --model <provider>/<model-id> (or set MARKETLENS_EVAL_MODEL). ' +
         'Live suites must not rely on ambient runtime defaults.',
     });
   } else {

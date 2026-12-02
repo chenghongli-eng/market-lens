@@ -1,4 +1,4 @@
-import type { InvestmentThesis, ResearchReport, ThesisImpact } from '@finagent/core';
+import type { InvestmentThesis, ResearchReport, ThesisImpact } from '@marketlens/core';
 import { unwrapIpcResult } from './unwrap';
 
 /**

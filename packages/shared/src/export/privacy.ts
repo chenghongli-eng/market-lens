@@ -1,4 +1,4 @@
-import type { ResearchReport } from '@finagent/core'
+import type { ResearchReport } from '@marketlens/core'
 
 /**
  * Privacy hardening for share/export (spec §55).

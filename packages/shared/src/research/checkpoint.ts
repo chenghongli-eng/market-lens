@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { Type } from '@sinclair/typebox';
 import { Value } from '@sinclair/typebox/value';
-import type { ResearchExecutionIdentity, ResearchReport, ResearchRunSummary, ResearchSynthesis } from '@finagent/core';
+import type { ResearchExecutionIdentity, ResearchReport, ResearchRunSummary, ResearchSynthesis } from '@marketlens/core';
 import type { RunOutcome } from '../capabilities/executor.ts';
 import { BUDGET_KEYS, type RunBudgetLimits, type RunBudgetUsage } from '../kernel/run-budget.ts';
 import { createCodeError } from '../agent/errors.ts';

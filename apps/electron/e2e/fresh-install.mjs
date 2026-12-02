@@ -27,15 +27,15 @@ const appRoot = join(here, '..');
 const repoRoot = join(here, '../../..');
 const packagedBinary = join(
   repoRoot,
-  'dist/electron/mac-arm64/Folio.app/Contents/MacOS/Folio'
+  'dist/electron/mac-arm64/MarketLens.app/Contents/MacOS/MarketLens'
 );
 const CDP_PORT = 9347;
 const userDataDir = join(appRoot, 'e2e/.user-data-fresh');
 
-// FINAGENT_E2E_KEEP_OPEN=1 — debugging only, NEVER in automated runs: leave
+// MARKETLENS_E2E_KEEP_OPEN=1 — debugging only, NEVER in automated runs: leave
 // the app running when the harness finishes and print where it is, instead of
 // killing it. Automated runs/CI rely on the harness cleaning up its port.
-const KEEP_OPEN = process.env.FINAGENT_E2E_KEEP_OPEN === '1';
+const KEEP_OPEN = process.env.MARKETLENS_E2E_KEEP_OPEN === '1';
 function shutdown(appProcess) {
   if (KEEP_OPEN) {
     console.log(
@@ -67,10 +67,10 @@ function freshUserEnv() {
   return {
     ...process.env,
     PATH: pathEntries.join(':'),
-    FINAGENT_AGENT_PROVIDER: 'local',
-    FINAGENT_E2E: '1',
-    FINAGENT_E2E_HIDDEN: '1',
-    FINAGENT_USER_DATA_DIR: userDataDir,
+    MARKETLENS_AGENT_PROVIDER: 'local',
+    MARKETLENS_E2E: '1',
+    MARKETLENS_E2E_HIDDEN: '1',
+    MARKETLENS_USER_DATA_DIR: userDataDir,
   };
 }
 
@@ -134,7 +134,7 @@ async function main() {
       await page.locator('[data-testid="onboarding-overlay"]').waitFor({ timeout: 30_000 });
       await page.locator('[data-testid="onboarding-wizard"]').waitFor({ timeout: 15_000 });
       const welcome = await page.locator('[data-testid="onboarding-wizard"]').textContent();
-      if (!/Welcome to Folio/.test(welcome ?? '')) throw new Error('Welcome text missing');
+      if (!/Welcome to MarketLens/.test(welcome ?? '')) throw new Error('Welcome text missing');
       pass('F1: fresh install shows onboarding wizard');
     } catch (error) {
       fail('F1: fresh install shows onboarding wizard', error);
@@ -162,7 +162,7 @@ async function main() {
       if (!/Connect AI/i.test(stepText ?? '')) throw new Error('Connect AI step not shown');
       await page.locator('[data-testid="onboarding-skip"]').click();
       await page.waitForTimeout(500);
-      const flag = await page.evaluate(() => localStorage.getItem('folio.onboarding.completed.v1'));
+      const flag = await page.evaluate(() => localStorage.getItem('marketlens.onboarding.completed.v1'));
       console.log('COMPLETED FLAG AFTER SKIP:', JSON.stringify(flag));
       pass('F3: wizard advances to Connect AI and Skip completes it');
     } catch (error) {
@@ -195,7 +195,7 @@ async function main() {
     const page = context.pages()[context.pages().length - 1];
     await page.waitForLoadState('domcontentloaded');
     await page.waitForTimeout(4000);
-    const flag2 = await page.evaluate(() => localStorage.getItem('folio.onboarding.completed.v1'));
+    const flag2 = await page.evaluate(() => localStorage.getItem('marketlens.onboarding.completed.v1'));
     console.log('COMPLETED FLAG ON RELAUNCH:', JSON.stringify(flag2));
     const overlayGone = (await page.locator('[data-testid="onboarding-overlay"]').count()) === 0;
     if (!overlayGone) throw new Error('Onboarding overlay reappeared after restart');

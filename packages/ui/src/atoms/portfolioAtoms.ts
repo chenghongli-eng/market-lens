@@ -1,6 +1,6 @@
 import { atom } from 'jotai';
-import type { Holding, PortfolioAccount, PortfolioFailure, PortfolioSnapshot } from '@finagent/core';
-import type { FinagentClient } from '../client';
+import type { Holding, PortfolioAccount, PortfolioFailure, PortfolioSnapshot } from '@marketlens/core';
+import type { MarketLensClient } from '../client';
 import { portfolioFailureFromError, portfolioFailureFromSnapshot } from '../lib/portfolioFailure';
 import { manualPortfoliosAtom } from './portfolioImportAtoms';
 import { demoPortfolioSnapshot } from '../demo/demoData';
@@ -29,7 +29,7 @@ export const portfolioCacheAtom = atom<PortfolioCache>({
 
 export const fetchPortfolioAtom = atom(
   null,
-  async (_get, set, client: FinagentClient) => {
+  async (_get, set, client: MarketLensClient) => {
     set(portfolioCacheAtom, (cache) => ({ ...cache, loading: true, error: null }));
 
     try {

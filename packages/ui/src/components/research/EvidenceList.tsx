@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ResearchSection } from '@finagent/core';
+import type { ResearchSection } from '@marketlens/core';
 import { semanticCapabilityLabelKey } from '../../lib/agentPresentation';
 
 /**
@@ -13,16 +13,16 @@ export const EvidenceList: React.FC<{ section: ResearchSection }> = ({ section }
   const { t } = useTranslation();
   if (section.evidence.length === 0) return null;
   return (
-    <div className="folio-pilot-evidence-list">
+    <div className="marketlens-pilot-evidence-list">
       {section.evidence.map((ref) => {
         const label = t(semanticCapabilityLabelKey(ref.capabilityId));
         return (
           <div
             key={ref.runId}
-            className="folio-pilot-evidence-row"
+            className="marketlens-pilot-evidence-row"
           >
-            <span className="folio-pilot-evidence-claim">{ref.claim}</span>
-            <span className="folio-pilot-evidence-meta">
+            <span className="marketlens-pilot-evidence-claim">{ref.claim}</span>
+            <span className="marketlens-pilot-evidence-meta">
               {label} · {new Date(ref.fetchedAt).toLocaleTimeString()}
               {ref.summary ? ` · ${ref.summary}` : ''}
             </span>

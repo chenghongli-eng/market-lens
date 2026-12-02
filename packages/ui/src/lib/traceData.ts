@@ -1,7 +1,7 @@
 /**
  * Renderer-side trace data assembly (V9.1 §2–6).
  *
- * The projection itself lives in @finagent/core (pure). This module fetches
+ * The projection itself lives in @marketlens/core (pure). This module fetches
  * AUTHORITATIVE persisted sources over existing IPC and hands them to the
  * projection. It never uses current renderer atoms to reconstruct historical
  * context; live-run context is only passed explicitly when the run is
@@ -11,15 +11,15 @@ import type {
   EvaluationCase,
   EvaluationResultRecord,
   EvaluationRun,
-  FolioTrace,
+  MarketLensTrace,
   Message,
   Run,
   ToolCall,
   TraceReference,
   WorkspaceContext,
-} from '@finagent/core';
-import { projectTrace } from '@finagent/core';
-import type { FinagentClient } from '../client';
+} from '@marketlens/core';
+import { projectTrace } from '@marketlens/core';
+import type { MarketLensClient } from '../client';
 
 export interface SessionTraceSource {
   run: Run;
@@ -30,8 +30,8 @@ export interface SessionTraceSource {
   traceRef?: TraceReference;
 }
 
-/** Build a FolioTrace for a session run from persisted run + transcript. */
-export function projectSessionTrace(source: SessionTraceSource): FolioTrace {
+/** Build a MarketLensTrace for a session run from persisted run + transcript. */
+export function projectSessionTrace(source: SessionTraceSource): MarketLensTrace {
   const liveContextText: Record<string, string> = {};
   if (source.liveContext) {
     const parts: string[] = [];
@@ -56,8 +56,8 @@ export interface EvaluationTraceSource {
   traceLink?: TraceReference;
 }
 
-/** Build a FolioTrace for an evaluation run (case input is authoritative). */
-export function projectEvaluationTrace(source: EvaluationTraceSource): FolioTrace {
+/** Build a MarketLensTrace for an evaluation run (case input is authoritative). */
+export function projectEvaluationTrace(source: EvaluationTraceSource): MarketLensTrace {
   return projectTrace({
     evaluationRun: source.evaluationRun,
     evaluationResult: source.evaluationResult,
@@ -75,7 +75,7 @@ export function projectEvaluationTrace(source: EvaluationTraceSource): FolioTrac
  * correlation algorithm.
  */
 export async function loadSessionTraceSources(
-  client: FinagentClient,
+  client: MarketLensClient,
   sessionId: string,
   runId: string
 ): Promise<SessionTraceSource | null> {

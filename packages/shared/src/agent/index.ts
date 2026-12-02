@@ -1,4 +1,4 @@
-export { LocalFinanceAgentBackend, type LocalFinanceAgentBackendOptions } from './local-finance-agent-backend.ts';
+export { LocalFinanceAgentBackend, type LocalFinanceAgentBackendOptions } from './local-market-lens-backend.ts';
 export { LocalRuntimeAdapter } from './local-runtime-adapter.ts';
 export { PiRuntimeAdapter } from './pi-runtime-adapter.ts';
 export { PiEventAdapter } from './pi-event-adapter.ts';

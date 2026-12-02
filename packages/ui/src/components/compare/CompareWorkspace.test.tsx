@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'bun:test'
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createStore, Provider } from 'jotai';
-import type { Comparison } from '@finagent/core';
+import type { Comparison } from '@marketlens/core';
 import { compareSymbolsAtom, compareViewSettingsAtom } from '../../atoms/compareAtoms';
 import { readPersisted } from '../../lib/persistedPrefs';
 import { installHappyDom } from '../../test/setupHappyDom';

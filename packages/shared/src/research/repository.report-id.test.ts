@@ -2,12 +2,12 @@ import { describe, expect, it } from 'bun:test';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { ResearchReport } from '@finagent/core';
+import type { ResearchReport } from '@marketlens/core';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { ResearchReportRepository } from './repository.ts';
 
 async function withRepository(work: (repository: ResearchReportRepository, root: string) => Promise<void>): Promise<void> {
-  const root = await mkdtemp(join(tmpdir(), 'folio-research-report-id-'));
+  const root = await mkdtemp(join(tmpdir(), 'marketlens-research-report-id-'));
   try {
     await work(new ResearchReportRepository(new JsonFileStore(root)), root);
   } finally {

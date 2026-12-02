@@ -8,7 +8,7 @@
 import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { safeStorage } from 'electron';
-import type { CredentialInfo, CustomProviderConfig } from '@finagent/core';
+import type { CredentialInfo, CustomProviderConfig } from '@marketlens/core';
 
 export interface StoredCredential {
   apiKey: string;

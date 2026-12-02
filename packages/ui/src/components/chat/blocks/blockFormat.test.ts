@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { i18nSetCurrentLocale } from '@finagent/i18n';
+import { i18nSetCurrentLocale } from '@marketlens/i18n';
 import { formatBlockChange, formatBlockValue } from './blockFormat';
 
 i18nSetCurrentLocale('en-US');

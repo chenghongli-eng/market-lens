@@ -3,7 +3,7 @@ import type {
   FinancialDataProvider,
   FinancialProviderRouter,
   ProviderHealth,
-} from '@finagent/core';
+} from '@marketlens/core';
 
 /**
  * Collect per-provider health snapshots. `status()` MUST be cheap — it is

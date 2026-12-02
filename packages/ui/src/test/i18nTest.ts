@@ -2,7 +2,7 @@
  * Test-scoped i18next instance for the App shell / Today / Discover /
  * Command palette slices.
  *
- * Imports the namespace resource files directly (not the @finagent/i18n
+ * Imports the namespace resource files directly (not the @marketlens/i18n
  * bundle) so these tests stay isolated from other agents' in-flight namespace
  * work and from any unrelated registration that is mid-edit.
  */

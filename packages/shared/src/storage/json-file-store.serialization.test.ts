@@ -14,7 +14,7 @@ describe('JsonFileStore serialization', () => {
 
   for (const [name, value] of unsupportedValues) {
     it(`rejects ${name} without replacing the last readable snapshot`, async () => {
-      const root = await mkdtemp(join(tmpdir(), 'folio-json-serialization-'));
+      const root = await mkdtemp(join(tmpdir(), 'marketlens-json-serialization-'));
       try {
         const store = new JsonFileStore(root);
         const snapshot = { messages: [{ role: 'user', content: 'keep this message' }] };
@@ -33,7 +33,7 @@ describe('JsonFileStore serialization', () => {
   }
 
   it('does not create directories or files for an unsupported first write', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'folio-json-serialization-'));
+    const root = await mkdtemp(join(tmpdir(), 'marketlens-json-serialization-'));
     try {
       const store = new JsonFileStore(root);
       await expect(store.write('nested/state.json', undefined)).rejects.toMatchObject({ code: 'STORAGE_WRITE_FAILED' });
@@ -44,7 +44,7 @@ describe('JsonFileStore serialization', () => {
   });
 
   it('continues to round-trip valid falsy JSON values and custom serialization', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'folio-json-serialization-'));
+    const root = await mkdtemp(join(tmpdir(), 'marketlens-json-serialization-'));
     try {
       const store = new JsonFileStore(root);
       for (const value of [null, false, 0, '']) {

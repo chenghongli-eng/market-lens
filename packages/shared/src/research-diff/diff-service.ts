@@ -9,7 +9,7 @@ import type {
   ResearchReport,
   ResearchSection,
   ResearchVerdict,
-} from '@finagent/core'
+} from '@marketlens/core'
 import {
   CONFIDENCE_LABEL,
   isMaterial,

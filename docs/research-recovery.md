@@ -43,22 +43,22 @@ bun test --isolate packages/shared/src/research packages/ui/src/components/resea
 ## Live Electron acceptance
 
 1. Install dependencies, build Electron and renderer, and install the official [Longbridge CLI](https://open.longbridge.com/docs/cli/install).
-2. Create a separate test profile via `FINAGENT_USER_DATA_DIR`. In Folio Settings, configure and test a real model provider; select the model. Connect Longbridge and verify real news retrieval. Account registration, agreements, and authentication must be completed by the account owner.
-3. Close that Folio instance. Run with the same profile, using Node and the built application:
+2. Create a separate test profile via `MARKETLENS_USER_DATA_DIR`. In MarketLens Settings, configure and test a real model provider; select the model. Connect Longbridge and verify real news retrieval. Account registration, agreements, and authentication must be completed by the account owner.
+3. Close that MarketLens instance. Run with the same profile, using Node and the built application:
 
 ```sh
-FINAGENT_RECOVERY_USER_DATA=/absolute/path/to/test-profile \
+MARKETLENS_RECOVERY_USER_DATA=/absolute/path/to/test-profile \
   node apps/electron/e2e/research-recovery.mjs
 ```
 
 PowerShell equivalent:
 
 ```powershell
-$env:FINAGENT_RECOVERY_USER_DATA = 'C:\path\to\test-profile'
+$env:MARKETLENS_RECOVERY_USER_DATA = 'C:\path\to\test-profile'
 node apps/electron/e2e/research-recovery.mjs
 ```
 
-Optional variables: `FINAGENT_RECOVERY_SYMBOL` (default NVDA.US), `FINAGENT_RECOVERY_OUTPUT` (default ignored e2e/artifacts/research-recovery).
+Optional variables: `MARKETLENS_RECOVERY_SYMBOL` (default NVDA.US), `MARKETLENS_RECOVERY_OUTPUT` (default ignored e2e/artifacts/research-recovery).
 
 The harness requires real news provenance and a model stream event linked to the checkpoint, kills Electron before synthesis is saved, relaunches, clicks the real Resume button, and verifies the same run id, unchanged saved outcomes/attempts, and a single report without duplicate evidence/sections. It writes before/after checkpoints, final report, screenshots, and `verification.json` with the kill point. It fails if these conditions are not reached; it does not substitute fixtures.
 
@@ -71,13 +71,13 @@ The Electron/Pi desktop variant is not verified in the author environment: the W
 `apps/electron/e2e/research-recovery-kernel.ts` hosts the actual AgentKernel and ResearchService in a separate OS process. Its opt-in HTTP AgentRuntime uses real DeepSeek streaming, with no tools or local synthesis. News comes from Longbridge CLI by default. Only news is registered, so the final report is honestly partial for the other planned dimensions.
 
 ```sh
-DEEPSEEK_API_KEY=<set-locally> FINAGENT_RECOVERY_OUTPUT=/absolute/fresh/artifact-dir \
+DEEPSEEK_API_KEY=<set-locally> MARKETLENS_RECOVERY_OUTPUT=/absolute/fresh/artifact-dir \
   bun apps/electron/e2e/research-recovery-kernel.ts
 ```
 
-`LONGBRIDGE_BIN` may point to an authenticated CLI. `FINAGENT_RECOVERY_MODEL` defaults to the accepted DeepSeek alias `deepseek-chat`; the tested API resolved it to `deepseek-flash`. The script rejects an already-used output directory.
+`LONGBRIDGE_BIN` may point to an authenticated CLI. `MARKETLENS_RECOVERY_MODEL` defaults to the accepted DeepSeek alias `deepseek-chat`; the tested API resolved it to `deepseek-flash`. The script rejects an already-used output directory.
 
-When CLI credential storage is unavailable but the Longbridge MCP connector is authorized, `FINAGENT_RECOVERY_NEWS_RELAY=1` uses an external live relay: after `retrieval-request.json` appears, call Longbridge `news` for its symbol and write `retrieval-response.json` containing `{requestId, fetchedAt, data}`. Use the matching request id and the newly fetched article array, within the capability's 20-second timeout. The relay must call the real service after the request; do not substitute captured fixtures. This is the transport used in the attached evidence.
+When CLI credential storage is unavailable but the Longbridge MCP connector is authorized, `MARKETLENS_RECOVERY_NEWS_RELAY=1` uses an external live relay: after `retrieval-request.json` appears, call Longbridge `news` for its symbol and write `retrieval-response.json` containing `{requestId, fetchedAt, data}`. Use the matching request id and the newly fetched article array, within the capability's 20-second timeout. The relay must call the real service after the request; do not substitute captured fixtures. This is the transport used in the attached evidence.
 
 The parent observes the first actual model stream delta and its durable kernel run link, sends SIGKILL to the process hosting both kernel and workflow, then starts a fresh process. It verifies interruption, unchanged run id/outcomes/retrieval attempts, one additional synthesis attempt, and one report without duplicate sections/evidence. The committed [test report](research-recovery-test-report.md) links the before/after checkpoints, final report and verification record.
 

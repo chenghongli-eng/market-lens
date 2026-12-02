@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { i18nCurrentLocale, i18nSetCurrentLocale } from '@finagent/i18n';
+import { i18nCurrentLocale, i18nSetCurrentLocale } from '@marketlens/i18n';
 import { currencyForSymbol, formatMoney, formatQuantity } from './money';
 
 describe('formatQuantity', () => {
@@ -31,7 +31,7 @@ describe('formatQuantity', () => {
   });
 });
 
-describe('currencyForSymbol (renderer mirror of @finagent/shared)', () => {
+describe('currencyForSymbol (renderer mirror of @marketlens/shared)', () => {
   it('routes each symbol suffix to its ISO currency', () => {
     expect(currencyForSymbol('AAPL.US')).toBe('USD');
     expect(currencyForSymbol('0700.HK')).toBe('HKD');

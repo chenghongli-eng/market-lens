@@ -1,11 +1,11 @@
-import type { AnswerBlockUnit } from '@finagent/core';
+import type { AnswerBlockUnit } from '@marketlens/core';
 import {
   formatCurrency,
   formatDate,
   formatNumber,
   formatPercent,
   formatPercentRatio,
-} from '@finagent/i18n';
+} from '@marketlens/i18n';
 
 /**
  * Map a canonical block unit to the repo-wide locale formatters. `percent`

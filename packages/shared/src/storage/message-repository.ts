@@ -1,4 +1,4 @@
-import type { Message } from '@finagent/core';
+import type { Message } from '@marketlens/core';
 import type { JsonFileStore } from './json-file-store.ts';
 import { withWriteLock } from './write-lock.ts';
 

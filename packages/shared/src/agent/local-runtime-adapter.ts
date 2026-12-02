@@ -9,8 +9,8 @@ import type {
   ToolCall,
   ToolCallRecord,
   ToolDefinition,
-} from '@finagent/core';
-import { LocalFinanceAgentBackend, type LocalFinanceAgentBackendOptions } from './local-finance-agent-backend.ts';
+} from '@marketlens/core';
+import { LocalFinanceAgentBackend, type LocalFinanceAgentBackendOptions } from './local-market-lens-backend.ts';
 
 export interface LocalRuntimeAdapterOptions extends LocalFinanceAgentBackendOptions {
   backend?: LocalFinanceAgentBackend;

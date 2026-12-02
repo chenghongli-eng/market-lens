@@ -10,7 +10,7 @@ import type {
   PortfolioSnapshot,
   Quote,
   StaticInfo,
-} from '@finagent/core';
+} from '@marketlens/core';
 import type {
   CalendarEvent,
   CapitalFlow,
@@ -21,7 +21,7 @@ import type {
   InstitutionRating,
   MarketTemperature,
   TradeTick,
-} from '@finagent/longbridge-tools';
+} from '@marketlens/longbridge-tools';
 import {
   getAccountPositions,
   getAssets,
@@ -48,7 +48,7 @@ import {
   type GetCashFlowOptions,
   type GetKlineOptions,
   type LongBridgeStatus,
-} from '@finagent/longbridge-tools';
+} from '@marketlens/longbridge-tools';
 import type { CapabilityFetchResult } from '../capabilities/fetchers.ts';
 
 export interface MarketDataServiceOptions {

@@ -1,6 +1,6 @@
 # 统一证据契约（Source → Evidence ↔ Claim）
 
-对应 Issue #100。Folio 此前并行演化了多套证据抽象：Copilot 的结构化金融事实
+对应 Issue #100。MarketLens 此前并行演化了多套证据抽象：Copilot 的结构化金融事实
 （`FinancialEvidenceEnvelope`）、Deep Research 报告的论点引用（`EvidenceRef`）、
 网页/新闻（`NewsItem`）。核心风险不是功能缺失，而是**语义碎片化**——同一事实或
 来源因来自不同子系统而获得不同的身份与元数据。本契约把它们统一到一条

@@ -1,4 +1,4 @@
-import type { AlertTriggerEvent } from '@finagent/core';
+import type { AlertTriggerEvent } from '@marketlens/core';
 import type { JsonFileStore } from '../storage/json-file-store.ts';
 
 const EVENTS_FILE = 'alerts-events.json';

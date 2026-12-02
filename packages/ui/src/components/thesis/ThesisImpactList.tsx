@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ThesisImpact, ThesisImpactKind } from '@finagent/core';
+import type { ThesisImpact, ThesisImpactKind } from '@marketlens/core';
 
 const KIND_BADGE: Record<ThesisImpactKind, { color: string }> = {
   unchanged: { color: '#9ca3af' },
@@ -21,7 +21,7 @@ export const ThesisImpactList: React.FC<{ impacts: ThesisImpact[] }> = ({ impact
   }
 
   return (
-    <div className="folio-thesis-impact-list overflow-hidden rounded-[10px] border border-[#dfe5ed] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.035)]">
+    <div className="marketlens-thesis-impact-list overflow-hidden rounded-[10px] border border-[#dfe5ed] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.035)]">
       {impacts.map((impact) => {
         const badge = KIND_BADGE[impact.kind];
         return (

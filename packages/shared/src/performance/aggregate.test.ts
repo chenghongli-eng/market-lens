@@ -4,7 +4,7 @@ import {
   type PerformanceHorizon,
   type ResearchOpinion,
   type ResearchOutcome,
-} from '@finagent/core'
+} from '@marketlens/core'
 import {
   aggregateSkillPerformance,
   aggregateStrategyPerformance,

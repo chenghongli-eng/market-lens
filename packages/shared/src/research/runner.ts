@@ -10,14 +10,14 @@ import {
   type ResearchSynthesis,
   type ResearchSynthesizer,
   type StrategyId,
-} from '@finagent/core';
-import { i18nCurrentLocale } from '@finagent/i18n';
+} from '@marketlens/core';
+import { i18nCurrentLocale } from '@marketlens/i18n';
 import { randomUUID } from 'node:crypto';
 import { addUsage, checkBudget } from '../kernel/run-budget.ts';
 import { createCodeError } from '../agent/errors.ts';
 import type { ResearchCheckpoint } from './checkpoint.ts';
-import type { SupportedLocale } from '@finagent/core';
-import type { CapabilityRegistry } from '@finagent/core';
+import type { SupportedLocale } from '@marketlens/core';
+import type { CapabilityRegistry } from '@marketlens/core';
 import { CapabilityExecutor, type RunOutcome } from '../capabilities/index.ts';
 import {
   buildCapabilityInput,

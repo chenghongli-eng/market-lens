@@ -1,4 +1,4 @@
-# Folio Evaluation — Agent Engineering Evaluation & LangSmith Observability (V7)
+# MarketLens Evaluation — Agent Engineering Evaluation & LangSmith Observability (V7)
 
 V7 adds the first complete **agent engineering evaluation system** on top of the
 existing Research → Outcome → Calibration loop. It answers: what failed, why,
@@ -18,13 +18,13 @@ Engineering metrics and investment outcomes can later be studied together
 ## 1. Architecture
 
 ```
-                          Folio Agent Kernel
+                          MarketLens Agent Kernel
                                 │
                                 ▼
                            Pi Runtime
              ┌──────────────────┴──────────────────┐
              ▼                                     ▼
-      Folio AgentEvent                     LangSmith Trace
+      MarketLens AgentEvent                     LangSmith Trace
              │                                     │
              │                                     ▼
              │                                 Dataset
@@ -53,7 +53,7 @@ Layers (spec §3):
 - Pi Runtime spawns with repeated `--extension` flags (verified against Pi CLI
   source: `--extension, -e <path>` **can be used multiple times**).
 - Extensions are modeled as `PiExtensionConfig[]`:
-  `finagent` (bundled) and `langsmith` (bundled, MIT license).
+  `marketlens` (bundled) and `langsmith` (bundled, MIT license).
 - The LangSmith extension (`@langchain/langsmith-pi-extension`, npm, MIT) reads
   config from env vars (highest precedence) or `~/.pi/langsmith.json` /
   `<cwd>/.pi/langsmith.json`:
@@ -67,14 +67,14 @@ Layers (spec §3):
   | `LANGSMITH_PI_METADATA` | JSON merged into root trace metadata |
   | `LANGSMITH_PI_RUNS_ENDPOINTS` | replica destinations |
 
-- Folio injects these into the Pi spawn env (main process only; API key comes
+- MarketLens injects these into the Pi spawn env (main process only; API key comes
   from `safeStorage`, never from renderer/env files). Tracing is **OFF by
   default**; enabling it restarts the Pi process (same as credential changes).
 - Each trace root gets `metadata.thread_id` = Pi session id. Because the Pi
-  process is persistent, **per-run** metadata (folioRunId, symbol, strategy)
+  process is persistent, **per-run** metadata (marketlensRunId, symbol, strategy)
   cannot ride env vars — `TraceCorrelationService` reconstructs the mapping by
   querying LangSmith for traces in the run's window scoped to the thread id,
-  and persists `folioRunId ↔ traceId` in the evaluation store (spec §52–55).
+  and persists `marketlensRunId ↔ traceId` in the evaluation store (spec §52–55).
 
 ## 3. Evaluation domain (packages/core/src/evaluation.ts)
 
@@ -102,8 +102,8 @@ failure degrades to a status/log entry (spec §87).
   results reduced to schema summaries (never raw holdings/positions/cash/
   account ids/broker metadata).
 - `full`: complete trace; credentials/tokens/secrets are still redacted.
-- `EvaluationRedactor` enforces redaction locally AND the Finagent Pi extension
-  redacts portfolio tool outputs when `FINAGENT_PRIVACY_LEVEL` < `full`, so raw
+- `EvaluationRedactor` enforces redaction locally AND the MarketLens Pi extension
+  redacts portfolio tool outputs when `MARKETLENS_PRIVACY_LEVEL` < `full`, so raw
   portfolio data never enters the Pi conversation (and thus never a trace).
 - API key: `safeStorage` via `CredentialStore` (provider `langsmith`); renderer
   can set/delete/query state, never read the raw key. It never appears in
@@ -126,11 +126,11 @@ history stays comparable — spec §81).
 
 ## 7. Datasets & benchmark (spec §22–26)
 
-- `folio-agent-benchmark-v1`: 50–100 hand-authored high-quality cases
+- `marketlens-agent-benchmark-v1`: 50–100 hand-authored high-quality cases
   (quality > quantity), categories: market, research, tool selection,
   tool arguments, grounded research, strategy/skill, provider failure,
   portfolio, compare, long-tail, adversarial.
-- Versioned: `folio-agent-v1` ≠ `folio-agent-v1.1`; changing a case requires a
+- Versioned: `marketlens-agent-v1` ≠ `marketlens-agent-v1.1`; changing a case requires a
   version bump so historical experiments stay comparable.
 - Difficulty tags: golden, difficult, long_tail, tool_failure, regression,
   adversarial. Fixed real bugs become regression cases (highest gate weight).
@@ -141,7 +141,7 @@ history stays comparable — spec §81).
 `bun run eval:smoke` (10–20 high-value regression/golden cases, PR gate) and
 `bun run eval:full` (entire benchmark). Modes: `fixture` (deterministic,
 CI-safe) and `live` (real providers). Every experiment records metadata:
-gitSha, folio/runtime/Pi versions, model, provider, thinking level, strategy,
+gitSha, marketlens/runtime/Pi versions, model, provider, thinking level, strategy,
 skill versions, capability registry version, provider config, timestamps.
 Cost control: maxCases, sampling, concurrency, timeout (spec §79).
 
@@ -201,13 +201,13 @@ pi install npm:@langchain/langsmith-pi-extension
 # Configure via electron Settings → Evaluation, or env for the CLI:
 export LANGSMITH_PI_API_KEY=lsv2_…   # stored in safeStorage when set via UI
 export TRACE_TO_LANGSMITH=true
-export LANGSMITH_PI_PROJECT=folio-agent
+export LANGSMITH_PI_PROJECT=marketlens-agent
 ```
 
 ## 16. Langfuse setup (Agent / Deep Research traces)
 
-Langfuse is a **second, Folio-owned** observability backend. It does not replace
-LangSmith's Pi extension. Folio exports the full run tree (input, retrieval/tool
+Langfuse is a **second, MarketLens-owned** observability backend. It does not replace
+LangSmith's Pi extension. MarketLens exports the full run tree (input, retrieval/tool
 spans, synthesis, final report) and writes evaluation scores onto the same trace.
 
 Enable from **Settings → Evaluation**, or via env for the CLI:

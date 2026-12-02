@@ -22,7 +22,7 @@ import type {
   Run,
   ToolCall,
   ToolCallRecord,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { LocalEvaluationBackend, type EvaluationBackend } from './backend.ts';
 import { TraceCorrelationService } from './correlation.ts';
 import { ExperimentService, type ExperimentKernel } from './experiment-service.ts';
@@ -1112,7 +1112,7 @@ describe('ExperimentService gate evaluation (spec §109)', () => {
 });
 
 describe('JudgeClient wiring', () => {
-  it('builds a client from FINAGENT_JUDGE_* env (createJudgeClient contract)', async () => {
+  it('builds a client from MARKETLENS_JUDGE_* env (createJudgeClient contract)', async () => {
     const client = createJudgeClient({
       provider: 'anthropic',
       model: 'claude-judge',
@@ -1134,7 +1134,7 @@ describe('JudgeClient wiring', () => {
       model: 'deepseek-v4.1-flash',
       apiKey: 'sk-test',
       baseUrl: 'https://relay.invalid/v1',
-      headers: { 'x-opencode-session': 'folio-eval-judge' },
+      headers: { 'x-opencode-session': 'marketlens-eval-judge' },
       fetchImpl: (async (_url: string, init: RequestInit) => {
         captured = (init.headers ?? {}) as Record<string, string>;
         return new Response(JSON.stringify({ choices: [{ message: { content: '{"score": 0.5, "reason": "ok"}' } }] }), {
@@ -1145,7 +1145,7 @@ describe('JudgeClient wiring', () => {
     });
 
     await client.complete('sys', 'user');
-    expect(captured['x-opencode-session']).toBe('folio-eval-judge');
+    expect(captured['x-opencode-session']).toBe('marketlens-eval-judge');
     expect(captured.authorization).toBe('Bearer sk-test');
   });
 });

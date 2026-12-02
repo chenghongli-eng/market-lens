@@ -2,10 +2,10 @@ import { afterAll, beforeAll, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider, createStore } from 'jotai';
-import type { Quote, StaticInfo } from '@finagent/core';
+import type { Quote, StaticInfo } from '@marketlens/core';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { TestI18n } from '../../test/testI18n';
-import { FinagentClientProvider, fallbackClient } from '../../client';
+import { MarketLensClientProvider, fallbackClient } from '../../client';
 import { activeSymbolAtom } from '../../atoms/workspaceAtoms';
 
 let restore: () => void;
@@ -59,9 +59,9 @@ async function renderHeader(
     root.render(
       <TestI18n>
         <Provider store={store}>
-          <FinagentClientProvider client={{ ...fallbackClient, market }}>
+          <MarketLensClientProvider client={{ ...fallbackClient, market }}>
             <SecurityHeader />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         </Provider>
       </TestI18n>
     );

@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import type { AutomationRule, AutomationRun } from '@finagent/core'
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client'
+import type { AutomationRule, AutomationRun } from '@marketlens/core'
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client'
 import { installHappyDom } from '../../test/setupHappyDom'
 import { withI18n } from '../../test/i18n'
 import { AutomationRulesView } from './AutomationRulesView'
@@ -45,14 +45,14 @@ function clientWithRules(options: {
   save?: (rule: AutomationRule) => void
   run?: AutomationRun
 } = {}): {
-  client: FinagentClient
+  client: MarketLensClient
   saveCalls: SaveRecord[]
   runRuleCalls: string[]
 } {
   const saveCalls: SaveRecord[] = []
   const runRuleCalls: string[] = []
   const currentRun = options.run ?? RUN
-  const client: FinagentClient = {
+  const client: MarketLensClient = {
     ...fallbackClient,
     automation: {
       listRules: async () => ({ ok: true, data: [RULE] }),
@@ -69,7 +69,7 @@ function clientWithRules(options: {
       listRuns: async () => ({ ok: true, data: [currentRun] }),
       buildBrief: async () => ({ ok: false, error: { code: 'NONE', message: 'missing' } }),
     },
-  } as unknown as FinagentClient
+  } as unknown as MarketLensClient
   return { client, saveCalls, runRuleCalls }
 }
 
@@ -83,7 +83,7 @@ async function flushAsync(rounds = 5): Promise<void> {
   }
 }
 
-function render(client: FinagentClient): { container: HTMLDivElement; root: Root } {
+function render(client: MarketLensClient): { container: HTMLDivElement; root: Root } {
   const container = document.createElement('div')
   document.body.appendChild(container)
   const root = createRoot(container)
@@ -98,9 +98,9 @@ describe('AutomationRulesView', () => {
     await act(async () => {
       root.render(
         withI18n(
-          <FinagentClientProvider client={client}>
+          <MarketLensClientProvider client={client}>
             <AutomationRulesView />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         )
       )
     })
@@ -138,9 +138,9 @@ describe('AutomationRulesView', () => {
     await act(async () => {
       root.render(
         withI18n(
-          <FinagentClientProvider client={client}>
+          <MarketLensClientProvider client={client}>
             <AutomationRulesView />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         )
       )
     })
@@ -168,9 +168,9 @@ describe('AutomationRulesView', () => {
     await act(async () => {
       root.render(
         withI18n(
-          <FinagentClientProvider client={client}>
+          <MarketLensClientProvider client={client}>
             <AutomationRulesView />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         )
       )
     })
@@ -200,9 +200,9 @@ describe('AutomationRulesView', () => {
     await act(async () => {
       root.render(
         withI18n(
-          <FinagentClientProvider client={client}>
+          <MarketLensClientProvider client={client}>
             <AutomationRulesView />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         )
       )
     })
@@ -223,9 +223,9 @@ describe('AutomationRulesView', () => {
     await act(async () => {
       root.render(
         withI18n(
-          <FinagentClientProvider client={client}>
+          <MarketLensClientProvider client={client}>
             <AutomationRulesView />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         )
       )
     })
@@ -255,9 +255,9 @@ describe('AutomationRulesView', () => {
     await act(async () => {
       root.render(
         withI18n(
-          <FinagentClientProvider client={client}>
+          <MarketLensClientProvider client={client}>
             <AutomationRulesView />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         )
       )
     })
@@ -286,9 +286,9 @@ describe('AutomationRulesView', () => {
     await act(async () => {
       root.render(
         withI18n(
-          <FinagentClientProvider client={fallbackClient}>
+          <MarketLensClientProvider client={fallbackClient}>
             <AutomationRulesView />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         )
       )
     })

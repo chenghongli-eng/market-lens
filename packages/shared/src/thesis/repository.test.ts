@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { InvestmentThesis, ThesisImpact } from '@finagent/core';
+import type { InvestmentThesis, ThesisImpact } from '@marketlens/core';
 import { ThesisImpactRepository, ThesisRepository } from './repository.ts';
 
 const VALID_ID = '3f1c0b7e-5f4a-4a1e-9c2d-8b6f0d2e7a11';
@@ -20,7 +20,7 @@ interface Harness {
 }
 
 async function withRepositories(work: (harness: Harness) => Promise<void>): Promise<void> {
-  const base = await mkdtemp(join(tmpdir(), 'folio-thesis-id-'));
+  const base = await mkdtemp(join(tmpdir(), 'marketlens-thesis-id-'));
   const storageDir = join(base, 'thesis');
   try {
     await work({

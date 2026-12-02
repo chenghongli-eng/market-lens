@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { AutomationRule } from '@finagent/core'
+import type { AutomationRule } from '@marketlens/core'
 import { formatAutomationNotification } from './notifications.ts'
 
 const RULE: AutomationRule = {

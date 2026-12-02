@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import type { SkillReadiness } from '@finagent/core';
-import { useFinagentClient, type SkillListItem, type SkillResourceItem } from '../../client';
+import type { SkillReadiness } from '@marketlens/core';
+import { useMarketLensClient, type SkillListItem, type SkillResourceItem } from '../../client';
 import { SkillReadinessBadge } from './SkillReadinessBadge';
 import { SkillToggle } from './SkillToggle';
 import type { SkillToggleError } from './useSkillToggle';
@@ -41,7 +41,7 @@ export const SkillDetailDrawer: React.FC<SkillDetailDrawerProps> = ({
   onToggle,
 }) => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const closeRef = useRef<HTMLButtonElement>(null);
 
   const [resources, setResources] = useState<SkillResourceItem[]>([]);

@@ -270,7 +270,7 @@ export interface ProviderRoutingConfig {
 }
 
 /**
- * Router contract (implemented in `@finagent/shared/providers`). Capability →
+ * Router contract (implemented in `@marketlens/shared/providers`). Capability →
  * provider chain; results carry the actual provider's provenance. The router
  * also implements `CapabilityFetchers` so manifests/research/UI remain
  * untouched by routing.
@@ -297,4 +297,4 @@ export interface FinancialProviderRouter {
 }
 
 /** The global router instance id — never re-create per request. */
-export const PROVIDER_ROUTER_SYMBOL = Symbol.for('folio.financialProviderRouter');
+export const PROVIDER_ROUTER_SYMBOL = Symbol.for('marketlens.financialProviderRouter');

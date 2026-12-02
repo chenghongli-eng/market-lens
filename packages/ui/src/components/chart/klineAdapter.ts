@@ -1,9 +1,9 @@
-import type { Kline } from '@finagent/core';
+import type { Kline } from '@marketlens/core';
 
 /**
  * Domain bar model shared by the chart layer.
  *
- * Timestamps stay in SECONDS here (matching `@finagent/core`'s `Kline`).
+ * Timestamps stay in SECONDS here (matching `@marketlens/core`'s `Kline`).
  * klinecharts v10 expects milliseconds, so the conversion happens at the
  * boundary inside the chart wrapper, keeping this module free of any
  * rendering-library knowledge.

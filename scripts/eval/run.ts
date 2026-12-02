@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Folio eval CLI (spec §70-71, §79).
+// MarketLens eval CLI (spec §70-71, §79).
 //
 //   bun run eval:smoke  [flags]   # regression+golden subset (~15 cases), CI gate
 //   bun run eval:full   [flags]   # entire benchmark dataset
@@ -9,7 +9,7 @@
 //   fixture — deterministic local runtime (LocalRuntimeAdapter + canned market
 //             data). No LLM credentials, no network, CI-safe (spec §106).
 //   live    — real providers via the Pi runtime (credentials from env:
-//             ANTHROPIC_API_KEY / FINAGENT_PROVIDER_OVERRIDES). Live runs
+//             ANTHROPIC_API_KEY / MARKETLENS_PROVIDER_OVERRIDES). Live runs
 //             execute a preflight first (Pi health, model availability,
 //             credentials, data source, judge) and refuse to report a
 //             headline score when nothing was measurable (issue #113).
@@ -98,7 +98,7 @@ const USAGE = `Usage:
   bun run eval:full  [flags]   # entire benchmark dataset
 
 Flags:
-  --dataset <id>          Embedded dataset id (default: folio-agent-v1)
+  --dataset <id>          Embedded dataset id (default: marketlens-agent-v1)
   --mode fixture|live     Runtime mode (default: fixture)
   --model <id>            Agent model under test (e.g. anthropic/claude-sonnet-4-5;
                           a provider prefix is split off and applied via setModel)
@@ -107,7 +107,7 @@ Flags:
   --strategy <id>         Strategy/skill id to load into the runtime
   --judge-provider <id>   Judge provider (anthropic | openai-compatible)
   --judge-model <id>      Judge model (separate from the agent under test)
-  --judge-api-key <key>   Judge API key (or FINAGENT_JUDGE_API_KEY)
+  --judge-api-key <key>   Judge API key (or MARKETLENS_JUDGE_API_KEY)
   --judge-base-url <url>  Judge endpoint override
   --max-cases <n>         Run only the first n cases (deterministic)
   --case <id>             Run only the named case id (repeatable; takes
@@ -118,7 +118,7 @@ Flags:
   --baseline <id>         Gate the run against a stored baseline
   --save-baseline <name>  Store the run's aggregates as a new baseline
   --out <path>            Write the full JSON artifact to <path>
-  --store <path>          Eval store dir (default ~/.finagent/eval)
+  --store <path>          Eval store dir (default ~/.marketlens/eval)
   --preflight-only        Live mode: run the readiness checks and exit
                           (0 ready, 2 not ready) without any case
   --help                  Show this help
@@ -126,18 +126,18 @@ Flags:
 Exit codes: 0 valid · 1 quality regression / usage error · 2 invalid or
 inconclusive execution (preflight/infra) · 3 cancelled.
 
-Env: FINAGENT_JUDGE_PROVIDER/FINAGENT_JUDGE_MODEL/FINAGENT_JUDGE_API_KEY,
-FINAGENT_JUDGE_BASE_URL + FINAGENT_JUDGE_HEADERS (JSON headers for relays),
+Env: MARKETLENS_JUDGE_PROVIDER/MARKETLENS_JUDGE_MODEL/MARKETLENS_JUDGE_API_KEY,
+MARKETLENS_JUDGE_BASE_URL + MARKETLENS_JUDGE_HEADERS (JSON headers for relays),
 TRACE_TO_LANGSMITH + LANGSMITH_PI_API_KEY (live LangSmith tracing),
 LANGFUSE_TRACING + LANGFUSE_PUBLIC_KEY + LANGFUSE_SECRET_KEY (+ optional LANGFUSE_HOST),
-ANTHROPIC_API_KEY or FINAGENT_PROVIDER_OVERRIDES (live agent), FINAGENT_PI_VERSION.`;
+ANTHROPIC_API_KEY or MARKETLENS_PROVIDER_OVERRIDES (live agent), MARKETLENS_PI_VERSION.`;
 
 export function parseFlags(argv: string[]): CliOptions {
   const options: CliOptions = {
     smoke: false,
-    dataset: 'folio-agent-v1',
+    dataset: 'marketlens-agent-v1',
     mode: 'fixture',
-    storeDir: join(homedir(), '.finagent', 'eval'),
+    storeDir: join(homedir(), '.marketlens', 'eval'),
     preflightOnly: false,
     help: false,
   };
@@ -792,7 +792,7 @@ async function main(): Promise<number> {
     `Dataset ${dataset.id}@${dataset.version} (${dataset.cases.length} cases) → running ${cases.length} case(s) in ${options.mode} mode…`
   );
 
-  // Judge: FINAGENT_JUDGE_* env or explicit flags. `resolveJudgeConfigStatus`
+  // Judge: MARKETLENS_JUDGE_* env or explicit flags. `resolveJudgeConfigStatus`
   // distinguishes "not requested" from "requested but incomplete" so the live
   // preflight can fail loudly instead of silently downgrading to
   // deterministic-only (issue #113).
@@ -842,7 +842,7 @@ async function main(): Promise<number> {
         : resolveBackend(
             {
               tracingEnabled,
-              langsmithProject: process.env.LANGSMITH_PI_PROJECT ?? 'folio-agent',
+              langsmithProject: process.env.LANGSMITH_PI_PROJECT ?? 'marketlens-agent',
               langsmithEndpoint: process.env.LANGSMITH_PI_ENDPOINT,
             },
             process.env.LANGSMITH_PI_API_KEY ?? process.env.LANGSMITH_API_KEY,
@@ -852,7 +852,7 @@ async function main(): Promise<number> {
   }
 
   // Kernel: fixture uses the deterministic local runtime; live uses Pi.
-  const runtimeDir = await mkdtemp(join(tmpdir(), 'folio-eval-'));
+  const runtimeDir = await mkdtemp(join(tmpdir(), 'marketlens-eval-'));
   let kernel: AgentKernel | undefined;
   try {
     if (options.mode === 'fixture') {
@@ -1074,7 +1074,7 @@ async function loadCommittedBaseline(id: string): Promise<EvaluationBaseline | u
     return {
       id,
       name: id,
-      datasetId: typeof parsed.datasetId === 'string' ? parsed.datasetId : 'folio-agent-v1',
+      datasetId: typeof parsed.datasetId === 'string' ? parsed.datasetId : 'marketlens-agent-v1',
       datasetVersion: typeof parsed.datasetVersion === 'string' ? parsed.datasetVersion : '1.0.0',
       experimentId: id,
       gitSha: typeof parsed.gitSha === 'string' ? parsed.gitSha : '',

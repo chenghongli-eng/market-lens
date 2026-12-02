@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Kline } from '@finagent/core';
+import type { Kline } from '@marketlens/core';
 
 interface KLineChartProps {
   data: Kline[];

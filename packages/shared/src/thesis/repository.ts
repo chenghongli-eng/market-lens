@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
-import type { InvestmentThesis, ThesisImpact } from '@finagent/core';
+import type { InvestmentThesis, ThesisImpact } from '@marketlens/core';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { withWriteLock } from '../storage/write-lock.ts';
 import { createCodeError } from '../agent/errors.ts';

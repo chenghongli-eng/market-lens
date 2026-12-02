@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 import { Check, Search } from 'lucide-react';
-import type { ResearchRunSummary, ResearchReport, StrategyId } from '@finagent/core';
+import type { ResearchRunSummary, ResearchReport, StrategyId } from '@marketlens/core';
 import { activeSymbolAtom, navSectionAtom } from '../../atoms';
 import { pendingResearchStrategyAtom, researchOriginAtom } from '../../atoms/discoverAtoms';
 import {
@@ -25,7 +25,7 @@ import { NextAction } from '../primitives/NextAction';
 import { semanticCapabilityLabelKey } from '../../lib/agentPresentation';
 import { readPersisted, writePersisted } from '../../lib/persistedPrefs';
 import { ContentReveal } from '../motion/ContentReveal';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 
 const POLL_MS = 900;
 const SYMBOL_REGEX = /^[A-Z0-9]{1,6}\.(US|HK|SG|SH|SZ|HAS)$/;
@@ -38,7 +38,7 @@ function lastStrategyKey(symbol: string): string {
 /** Deep Research entry: run history for the focused symbol + start/cancel + report. */
 export const ResearchPanel: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const symbol = useAtomValue(activeSymbolAtom);
   const setActiveSymbol = useSetAtom(activeSymbolAtom);
   const setNavSection = useSetAtom(navSectionAtom);
@@ -212,10 +212,10 @@ export const ResearchPanel: React.FC = () => {
   };
 
   return (
-    <div className="folio-pilot-shell flex h-full flex-col" data-testid="research-panel">
-      <div className="folio-research-topbar">
-        <span className="folio-research-topbar-title">{t('research.workspace.title')}</span>
-        <label className="folio-research-command-search">
+    <div className="marketlens-pilot-shell flex h-full flex-col" data-testid="research-panel">
+      <div className="marketlens-research-topbar">
+        <span className="marketlens-research-topbar-title">{t('research.workspace.title')}</span>
+        <label className="marketlens-research-command-search">
           <Search className="h-3.5 w-3.5 shrink-0" />
           <input
             value={symbolInput}
@@ -229,14 +229,14 @@ export const ResearchPanel: React.FC = () => {
             placeholder={t('research.workspace.searchPlaceholder')}
             aria-label={t('research.workspace.searchPlaceholder')}
           />
-          <span className="folio-research-command-hint">⌘ K</span>
+          <span className="marketlens-research-command-hint">⌘ K</span>
         </label>
-        <span className="folio-research-topbar-market">USD <span aria-hidden="true">⌄</span></span>
+        <span className="marketlens-research-topbar-market">USD <span aria-hidden="true">⌄</span></span>
       </div>
-      <div className="folio-pilot-research-header">
+      <div className="marketlens-pilot-research-header">
         <div>
-          <h2 className="folio-pilot-research-title">{t('research.deepResearch')}</h2>
-          <p className="folio-pilot-subtitle">
+          <h2 className="marketlens-pilot-research-title">{t('research.deepResearch')}</h2>
+          <p className="marketlens-pilot-subtitle">
             {symbol
               ? t('research.subtitleFor', { symbol })
               : t('research.subtitleEmpty')}
@@ -289,7 +289,7 @@ export const ResearchPanel: React.FC = () => {
         </div>
       )}
 
-      <div className="folio-pilot-research-content">
+      <div className="marketlens-pilot-research-content">
         {recoverableRuns.map((run) => (
           <div key={run.id} data-testid="research-recovery" className="mb-3 rounded-xl border border-border bg-surface p-4">
             <p className="text-sm font-semibold">{t('research.recovery.title', { symbol: run.symbol })}</p>
@@ -319,14 +319,14 @@ export const ResearchPanel: React.FC = () => {
         )}
 
         {symbol && !activeRun && (!report || report.symbol !== symbol) && (
-          <div className="folio-research-strategy-section">
-            <div className="folio-research-section-kicker">{t('research.researchStrategy')}</div>
+          <div className="marketlens-research-strategy-section">
+            <div className="marketlens-research-section-kicker">{t('research.researchStrategy')}</div>
             <StrategyPicker value={strategyId} onChange={handleStrategyChange} recommendedId={recommendedStrategy} />
           </div>
         )}
 
         {symbol && !activeRun && report && report.symbol === symbol && (
-          <details className="folio-pilot-strategy-context">
+          <details className="marketlens-pilot-strategy-context">
             <summary>{t('research.researchStrategy')}</summary>
             <div className="pt-3">
               <StrategyPicker value={strategyId} onChange={handleStrategyChange} recommendedId={recommendedStrategy} />
@@ -344,7 +344,7 @@ export const ResearchPanel: React.FC = () => {
               report={report}
               nextAction={
                 thesisSaved ? (
-                  <div data-testid="thesis-saved-banner" className="folio-pilot-next-action text-[12.5px] font-medium text-positive">
+                  <div data-testid="thesis-saved-banner" className="marketlens-pilot-next-action text-[12.5px] font-medium text-positive">
                     {t('research.next.thesisSaved')}
                   </div>
                 ) : (
@@ -426,7 +426,7 @@ const RunProgressCard: React.FC<{ run: ResearchRunSummary }> = ({ run }) => {
     return t(semanticCapabilityLabelKey(id));
   };
   return (
-    <div className="folio-pilot-progress mb-3">
+    <div className="marketlens-pilot-progress mb-3">
       <div className="flex items-center justify-between">
         <span className="text-[12.5px] font-semibold text-foreground">
           {run.status === 'fetching' ? t('research.fetching') : t('research.synthesizing')}
@@ -436,7 +436,7 @@ const RunProgressCard: React.FC<{ run: ResearchRunSummary }> = ({ run }) => {
           {failed > 0 ? ` ${t('research.failedCount', { failed })}` : ''}
         </span>
       </div>
-      <div className="folio-pilot-progress-bar mt-2">
+      <div className="marketlens-pilot-progress-bar mt-2">
         <div
           className="h-full rounded-full bg-accent transition-all"
           style={{ width: `${planned === 0 ? 100 : Math.round((done / planned) * 100)}%` }}
@@ -515,13 +515,13 @@ const SemanticStageList: React.FC<{ run: ResearchRunSummary }> = ({ run }) => {
   };
 
   return (
-    <div className="folio-pilot-stage-list" aria-label={t('research.stages.label')}>
+    <div className="marketlens-pilot-stage-list" aria-label={t('research.stages.label')}>
       {RESEARCH_STAGES.map((stage) => {
         const state = stateFor(stage.key);
         const marker = state === 'done' ? '✓' : state === 'failed' ? '!' : state === 'active' ? '•' : '·';
         return (
-          <div key={stage.key} className={'folio-pilot-stage folio-pilot-stage--' + state}>
-            <span className="folio-pilot-stage-marker" aria-hidden="true">{marker}</span>
+          <div key={stage.key} className={'marketlens-pilot-stage marketlens-pilot-stage--' + state}>
+            <span className="marketlens-pilot-stage-marker" aria-hidden="true">{marker}</span>
             <span>{t('research.stages.' + stage.key)}</span>
           </div>
         );

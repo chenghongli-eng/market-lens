@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { FinancialProviderStatus } from '@finagent/core';
-import { useFinagentClient } from '../../client';
+import type { FinancialProviderStatus } from '@marketlens/core';
+import { useMarketLensClient } from '../../client';
 import {
   connectProvider,
   connectionStatusLabel,
@@ -43,7 +43,7 @@ export const ConnectionCard: React.FC<{
   onChanged: () => void;
 }> = ({ entry, onChanged }) => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [busy, setBusy] = useState<BusyAction | null>(null);
   const [error, setError] = useState<string | null>(null);
 

@@ -4,7 +4,7 @@ import type {
   CapabilityRunRecord,
   CapabilityRunStatus,
   FinanceCapability,
-} from '@finagent/core';
+} from '@marketlens/core';
 
 /**
  * Provider error codes that mean "can't serve right now" (missing CLI, missing
@@ -12,7 +12,7 @@ import type {
  * failure. These map a run to `unavailable`.
  *
  * Two vocabularies reach this executor and both have to be listed:
- *  - the vendor codes thrown by `@finagent/longbridge-tools` when a caller uses
+ *  - the vendor codes thrown by `@marketlens/longbridge-tools` when a caller uses
  *    its fetchers directly;
  *  - the normalized `ProviderError.code` that `toProviderError` substitutes for
  *    them (`providers/longbridge/adapter.ts`), which is what actually arrives on

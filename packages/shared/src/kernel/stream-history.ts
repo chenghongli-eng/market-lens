@@ -10,7 +10,7 @@
 // 恢复只装入内存、绝不回写日志，否则每次启动都会把刚读出的历史再写一遍
 // （[1,2] → [1,2,1,2] → …），第二次重启起 replay 连续性检查即失败。
 
-import type { StreamEvent } from '@finagent/core';
+import type { StreamEvent } from '@marketlens/core';
 import type { StreamEventLog } from './stream-event-log.ts';
 
 /** 保留的最大 run 数（最久未活跃的 run 被淘汰）。 */

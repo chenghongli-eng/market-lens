@@ -2,10 +2,10 @@ import { afterAll, beforeAll, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider, createStore } from 'jotai';
-import type { Quote, StaticInfo } from '@finagent/core';
+import type { Quote, StaticInfo } from '@marketlens/core';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { TestI18n } from '../../test/testI18n';
-import { FinagentClientProvider, fallbackClient } from '../../client';
+import { MarketLensClientProvider, fallbackClient } from '../../client';
 import { watchlistAtom } from '../../atoms';
 
 let restore: () => void;
@@ -46,9 +46,9 @@ it('prices each row in that symbol currency', async () => {
       root.render(
         <TestI18n>
           <Provider store={store}>
-            <FinagentClientProvider client={{ ...fallbackClient, market }}>
+            <MarketLensClientProvider client={{ ...fallbackClient, market }}>
               <Watchlist />
-            </FinagentClientProvider>
+            </MarketLensClientProvider>
           </Provider>
         </TestI18n>
       );
@@ -77,7 +77,7 @@ it.each([false, true])('renders failed rows as unavailable without sample prices
   const root = createRoot(container);
   try {
     await act(async () => {
-      root.render(<TestI18n><Provider store={store}><FinagentClientProvider client={{ ...fallbackClient, market }}><Watchlist /></FinagentClientProvider></Provider></TestI18n>);
+      root.render(<TestI18n><Provider store={store}><MarketLensClientProvider client={{ ...fallbackClient, market }}><Watchlist /></MarketLensClientProvider></Provider></TestI18n>);
       await new Promise(resolve => setTimeout(resolve, 25));
     });
     const tesla = container.querySelector('[data-testid="watchlist-row-TSLA.US"]');

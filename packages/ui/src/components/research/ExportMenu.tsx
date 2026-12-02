@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ResearchReport } from '@finagent/core';
+import type { ResearchReport } from '@marketlens/core';
 import { loadExportMarkdown, loadShareCard } from '../../atoms/exportAtoms';
 
 /**

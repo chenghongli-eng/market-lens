@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import type { DataTableBlock } from '@finagent/core'
+import type { DataTableBlock } from '@marketlens/core'
 import { I18nextProvider } from 'react-i18next'
 import { makeTestI18n } from '../../../test/i18nTest'
 import { installHappyDom } from '../../../test/setupHappyDom'

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BookOpen } from 'lucide-react';
-import type { Message } from '@finagent/core';
+import type { Message } from '@marketlens/core';
 import { AnswerContent } from './AnswerContent';
 import { SourceInspector } from './SourceInspector';
 import { ToolActivity } from '../agent/ToolActivity';

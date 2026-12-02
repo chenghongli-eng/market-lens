@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import type {
   CapabilityRegistry, ResearchExecutionIdentity, ResearchReport, ResearchRunSummary,
   ResearchSynthesizer, StrategyId, SupportedLocale,
-} from '@finagent/core';
-import { i18nCurrentLocale } from '@finagent/i18n';
+} from '@marketlens/core';
+import { i18nCurrentLocale } from '@marketlens/i18n';
 import { redact } from '../diagnostics/redact.ts';
 import { createCodeError } from '../agent/errors.ts';
 import { createUsage, resolveBudget, type ResolveBudgetInput } from '../kernel/run-budget.ts';

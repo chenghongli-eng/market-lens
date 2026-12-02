@@ -1,5 +1,5 @@
 import { atom } from 'jotai'
-import type { FinagentClient } from '../client'
+import type { MarketLensClient } from '../client'
 import { loadPulseSnapshot, type MarketPulseSnapshot, type PulseSnapshotInput } from '../client/pulse'
 import { portfolioCacheAtom } from './portfolioAtoms'
 import { quoteCacheAtomFamily, watchlistAtom } from './quoteAtoms'
@@ -10,7 +10,7 @@ import { demoPulseSnapshot } from '../demo/demoData'
  *
  * The snapshot is computed in the main process (capability registry ×
  * screening service) and exposed over IPC. The channel
- * (`FinagentClient.pulse.snapshot()`) is wired by the Lead at integration; the
+ * (`MarketLensClient.pulse.snapshot()`) is wired by the Lead at integration; the
  * loader degrades to `null` until then, so the card renders its empty states.
  *
  * The personal-impact context (watchlist quotes + portfolio snapshot) is data
@@ -34,7 +34,7 @@ export const pulseCacheAtom = atom<PulseCache>({
 })
 
 /** Trigger a fresh snapshot; results land in `pulseCacheAtom`. */
-export const loadPulseAtom = atom(null, async (get, set, client: FinagentClient) => {
+export const loadPulseAtom = atom(null, async (get, set, client: MarketLensClient) => {
   set(pulseCacheAtom, (cache) => ({ ...cache, loading: true, error: null }))
   try {
     const portfolio = get(portfolioCacheAtom)

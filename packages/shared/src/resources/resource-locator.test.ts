@@ -9,7 +9,7 @@ import {
   isPackaged,
 } from './resource-locator.ts';
 
-const PACKAGED = 'FINAGENT_PACKAGED';
+const PACKAGED = 'MARKETLENS_PACKAGED';
 const saved = process.env[PACKAGED];
 const savedResourcesPath = Object.getOwnPropertyDescriptor(process, 'resourcesPath');
 
@@ -37,7 +37,7 @@ describe('ResourceLocator (packaged mode)', () => {
       expect(getRuntimeRoot()).toBe(root);
       expect(getSkillsDir()).toBe(resolve(root, 'skills'));
       expect(getPiCwd()).toBe(root);
-      expect(getPiExtensionEntry()).toBe(resolve(root, 'extensions', 'finagent', 'index.js'));
+      expect(getPiExtensionEntry()).toBe(resolve(root, 'extensions', 'marketlens', 'index.js'));
       expect(getLangSmithExtensionEntry()).toBe(resolve(root, 'extensions', 'langsmith', 'index.js'));
     });
   }
@@ -48,7 +48,7 @@ describe('ResourceLocator (packaged mode)', () => {
     });
     delete process.env[PACKAGED];
     expect(isPackaged()).toBe(false);
-    expect(getPiExtensionEntry()).toBe(resolve(getRuntimeRoot(), '.pi', 'extensions', 'finagent', 'index.ts'));
+    expect(getPiExtensionEntry()).toBe(resolve(getRuntimeRoot(), '.pi', 'extensions', 'marketlens', 'index.ts'));
   });
 
   it('rejects unrelated directory names that merely end with Resources', () => {
@@ -71,7 +71,7 @@ describe('ResourceLocator (dev mode)', () => {
 
   it('resolves the dev Pi extension entry to the source .ts file', () => {
     delete process.env[PACKAGED];
-    expect(getPiExtensionEntry()).toBe(resolve(getRuntimeRoot(), '.pi', 'extensions', 'finagent', 'index.ts'));
+    expect(getPiExtensionEntry()).toBe(resolve(getRuntimeRoot(), '.pi', 'extensions', 'marketlens', 'index.ts'));
   });
 
   it('does not report packaged without a real resourcesPath (non-Electron env)', () => {

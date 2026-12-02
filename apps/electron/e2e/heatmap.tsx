@@ -2,9 +2,9 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider, createStore, useAtomValue, useSetAtom } from 'jotai';
 import { I18nextProvider } from 'react-i18next';
-import { createSyncI18n } from '@finagent/i18n';
-import { DEFAULT_INSTRUMENT_CATALOG, type HeatmapSnapshot, type HeatmapSourceSnapshot } from '@finagent/core';
-import { fallbackClient, FinagentClientProvider } from '../../../packages/ui/src/client';
+import { createSyncI18n } from '@marketlens/i18n';
+import { DEFAULT_INSTRUMENT_CATALOG, type HeatmapSnapshot, type HeatmapSourceSnapshot } from '@marketlens/core';
+import { fallbackClient, MarketLensClientProvider } from '../../../packages/ui/src/client';
 import { activeSymbolAtom, navSectionAtom, selectedPositionAtom } from '../../../packages/ui/src/atoms';
 import { researchOriginAtom } from '../../../packages/ui/src/atoms/discoverAtoms';
 import { HeatmapPanel } from '../../../packages/ui/src/components/heatmap/HeatmapPanel';
@@ -62,7 +62,7 @@ function Verification() {
   const setOrigin = useSetAtom(researchOriginAtom);
   return <main className="min-h-screen bg-background p-4 text-foreground sm:p-6">
     <header className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-      <strong className="text-[17px]">Folio</strong>
+      <strong className="text-[17px]">MarketLens</strong>
       <span className="text-[11px] text-foreground/58">Fixture data · real catalog instruments · no live provider or model</span>
     </header>
     {nav === 'research' ? <>
@@ -78,7 +78,7 @@ function Verification() {
 createRoot(document.getElementById('root')!).render(
   <Provider store={store}>
     <I18nextProvider i18n={createSyncI18n({ locale: 'en-US' })}>
-      <FinagentClientProvider client={client}><Verification /></FinagentClientProvider>
+      <MarketLensClientProvider client={client}><Verification /></MarketLensClientProvider>
     </I18nextProvider>
   </Provider>,
 );

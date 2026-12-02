@@ -2,7 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
-import type { ResearchReport, ResearchRunStatus, StrategyId } from '@finagent/core';
+import type { ResearchReport, ResearchRunStatus, StrategyId } from '@marketlens/core';
 import { createCapabilityRegistry } from '../capabilities/index.ts';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { RESEARCH_STRATEGIES } from '../strategies/presets.ts';
@@ -15,7 +15,7 @@ import { RESEARCH_CAPABILITY_PLAN } from './planner.ts';
 let dir = '';
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-research-svc-'));
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-research-svc-'));
 });
 
 afterEach(async () => {

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
-import type { CalcIndex, StaticInfo } from '@finagent/core';
+import type { CalcIndex, StaticInfo } from '@marketlens/core';
 import { activeSymbolAtom } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 
 const DASH = '\u2014';
 
@@ -26,7 +26,7 @@ const Row: React.FC<RowProps> = ({ label, value }) => (
 
 export const FinancialsView: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const symbol = useAtomValue(activeSymbolAtom);
 
   const [calcIndex, setCalcIndex] = useState<CalcIndex | null>(null);

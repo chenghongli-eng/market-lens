@@ -1,6 +1,6 @@
 import React from 'react';
 import { I18nextProvider } from 'react-i18next';
-import { createSyncI18n, type SupportedLocale } from '@finagent/i18n';
+import { createSyncI18n, type SupportedLocale } from '@marketlens/i18n';
 
 /**
  * Test helper: wrap a node in an i18next provider backed by the real

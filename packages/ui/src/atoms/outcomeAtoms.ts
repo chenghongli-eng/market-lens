@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
-import type { ResearchOpinion, ResearchOutcome } from '@finagent/core';
+import type { ResearchOpinion, ResearchOutcome } from '@marketlens/core';
 import { unwrapIpcResult } from '../client/unwrap';
 
 /**

@@ -2,7 +2,7 @@
 // Import paste flow, automation rules/brief, outcome evaluation — all against
 // the hidden Electron app with real IPC + real Longbridge data where available.
 //
-//   FINAGENT_AGENT_PROVIDER=local node e2e/v5.mjs
+//   MARKETLENS_AGENT_PROVIDER=local node e2e/v5.mjs
 
 import { execSync, spawn } from 'node:child_process';
 import { existsSync, rmSync, mkdirSync } from 'node:fs';
@@ -82,11 +82,11 @@ async function main() {
       stdio: 'ignore',
       env: {
         ...process.env,
-        FINAGENT_AGENT_PROVIDER: 'local',
-        FINAGENT_FORCE_PROD_LOAD: '1',
-        FINAGENT_E2E: '1',
-        FINAGENT_E2E_HIDDEN: '1',
-        FINAGENT_USER_DATA_DIR: userDataDir,
+        MARKETLENS_AGENT_PROVIDER: 'local',
+        MARKETLENS_FORCE_PROD_LOAD: '1',
+        MARKETLENS_E2E: '1',
+        MARKETLENS_E2E_HIDDEN: '1',
+        MARKETLENS_USER_DATA_DIR: userDataDir,
       },
     }
   );
@@ -179,7 +179,7 @@ async function main() {
   } catch (error) {
     fail('harness setup', error);
   } finally {
-    if (process.env.FINAGENT_E2E_KEEP_OPEN === '1') {
+    if (process.env.MARKETLENS_E2E_KEEP_OPEN === '1') {
       console.log(`KEEP_OPEN CDP port ${CDP_PORT}`);
     } else {
       electronProcess.kill();

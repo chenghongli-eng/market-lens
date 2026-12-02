@@ -6,9 +6,9 @@ import type {
   StopReason,
   ToolCall,
   WorkspaceContext,
-} from '@finagent/core';
-import { isRuntimeInfraCode } from '@finagent/core';
-import type { FinagentClient } from '../client';
+} from '@marketlens/core';
+import { isRuntimeInfraCode } from '@marketlens/core';
+import type { MarketLensClient } from '../client';
 import { activeSessionIdAtom, messagesAtomFamily, sessionsAtom } from './sessionAtoms';
 
 /** Live view of the currently executing run, streamed from kernel events. */
@@ -310,7 +310,7 @@ export const applyAgentEventAtom = atom(
 
 export const cancelRunAtom = atom(
   null,
-  async (_get, set, client: FinagentClient) => {
+  async (_get, set, client: MarketLensClient) => {
     const run = _get(runViewAtom);
     const sessionId = _get(activeSessionIdAtom);
     if (!run || !sessionId) return;

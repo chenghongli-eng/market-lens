@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { ResearchDiff, ResearchReport } from '@finagent/core';
+import type { ResearchDiff, ResearchReport } from '@marketlens/core';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { TestI18n } from '../../test/testI18n';
 import { WhatChangedSection } from './WhatChangedSection';

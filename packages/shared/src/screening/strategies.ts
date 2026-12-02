@@ -13,7 +13,7 @@ import type {
   Quote,
   ScreeningCandidate,
   ScreeningStrategy,
-} from '@finagent/core'
+} from '@marketlens/core'
 import { toFiniteNumber } from '../guards.ts'
 
 /**

@@ -1,5 +1,5 @@
-// Map Folio evaluation scores + research-run facts onto Langfuse score names.
-import type { EvaluationScore, ResearchReport, ToolCallRecord } from '@finagent/core';
+// Map MarketLens evaluation scores + research-run facts onto Langfuse score names.
+import type { EvaluationScore, ResearchReport, ToolCallRecord } from '@marketlens/core';
 import type { LangfuseScoreInput } from './protocol.ts';
 
 export const LANGFUSE_SCORE_GROUNDEDNESS = 'groundedness';

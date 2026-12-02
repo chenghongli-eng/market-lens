@@ -5,7 +5,7 @@ import {
   type HeatmapTile,
   type InstrumentResolution,
   type Holding,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { CapabilityExecutor } from '../capabilities/executor.ts';
 import { createMarketQuoteCapability } from '../capabilities/manifests/market-quote.ts';
 import type { MarketDataService } from '../agent/market-data-service.ts';

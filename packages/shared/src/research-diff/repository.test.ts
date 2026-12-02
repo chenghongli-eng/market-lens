@@ -2,7 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
-import type { ResearchDiff } from '@finagent/core'
+import type { ResearchDiff } from '@marketlens/core'
 import { JsonFileStore } from '../storage/json-file-store.ts'
 import { buildDiff, diffIdFor } from './diff-service.ts'
 import { makeReport } from '../outcome/test-helpers.ts'
@@ -12,7 +12,7 @@ let dir = ''
 let store: JsonFileStore
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-diff-'))
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-diff-'))
   store = new JsonFileStore(dir)
 })
 

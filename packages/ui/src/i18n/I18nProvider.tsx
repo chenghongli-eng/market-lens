@@ -19,9 +19,9 @@ import {
   isSupportedLocale,
   type LocalePreference,
   type SupportedLocale,
-} from '@finagent/i18n';
-import type { AppPreferencesSnapshot } from '@finagent/core';
-import { useFinagentClient } from '../client';
+} from '@marketlens/i18n';
+import type { AppPreferencesSnapshot } from '@marketlens/core';
+import { useMarketLensClient } from '../client';
 
 /** Build the renderer-level i18next instance (plugin wired before init). */
 function createRendererI18n(): I18nInstance {
@@ -53,7 +53,7 @@ export interface I18nContextValue {
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const instanceRef = useRef<I18nInstance | null>(null);
   const [snapshot, setSnapshot] = useState<AppPreferencesSnapshot | null>(null);
 

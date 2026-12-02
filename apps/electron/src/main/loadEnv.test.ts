@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { afterEach, describe, expect, it } from 'bun:test';
-import { loadFinagentEnv } from './loadEnv.ts';
+import { loadMarketLensEnv } from './loadEnv.ts';
 
 const touchedKeys = new Set<string>();
 
@@ -13,38 +13,38 @@ afterEach(() => {
   touchedKeys.clear();
 });
 
-describe('loadFinagentEnv', () => {
+describe('loadMarketLensEnv', () => {
   it('loads .env.local values without overriding shell-provided env', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'finagent-env-'));
-    touchedKeys.add('FINAGENT_TEST_ENV_KEY');
-    touchedKeys.add('FINAGENT_TEST_SHELL_KEY');
+    const dir = mkdtempSync(join(tmpdir(), 'marketlens-env-'));
+    touchedKeys.add('MARKETLENS_TEST_ENV_KEY');
+    touchedKeys.add('MARKETLENS_TEST_SHELL_KEY');
 
-    process.env.FINAGENT_TEST_SHELL_KEY = 'shell';
+    process.env.MARKETLENS_TEST_SHELL_KEY = 'shell';
     writeFileSync(join(dir, '.env'), [
-      'FINAGENT_TEST_ENV_KEY=base',
-      'FINAGENT_TEST_SHELL_KEY=file',
+      'MARKETLENS_TEST_ENV_KEY=base',
+      'MARKETLENS_TEST_SHELL_KEY=file',
     ].join('\n'));
-    writeFileSync(join(dir, '.env.local'), 'FINAGENT_TEST_ENV_KEY="local"\n');
+    writeFileSync(join(dir, '.env.local'), 'MARKETLENS_TEST_ENV_KEY="local"\n');
 
     try {
-      loadFinagentEnv({ roots: [dir] });
-      expect(process.env.FINAGENT_TEST_ENV_KEY).toBe('local');
-      expect(process.env.FINAGENT_TEST_SHELL_KEY).toBe('shell');
+      loadMarketLensEnv({ roots: [dir] });
+      expect(process.env.MARKETLENS_TEST_ENV_KEY).toBe('local');
+      expect(process.env.MARKETLENS_TEST_SHELL_KEY).toBe('shell');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
   });
 
   it('does not walk into parent directories implicitly', () => {
-    const parent = mkdtempSync(join(tmpdir(), 'finagent-env-parent-'));
+    const parent = mkdtempSync(join(tmpdir(), 'marketlens-env-parent-'));
     const child = join(parent, 'child');
-    touchedKeys.add('FINAGENT_TEST_PARENT_KEY');
+    touchedKeys.add('MARKETLENS_TEST_PARENT_KEY');
 
-    writeFileSync(join(parent, '.env'), 'FINAGENT_TEST_PARENT_KEY=parent\n');
+    writeFileSync(join(parent, '.env'), 'MARKETLENS_TEST_PARENT_KEY=parent\n');
 
     try {
-      loadFinagentEnv({ cwd: child });
-      expect(process.env.FINAGENT_TEST_PARENT_KEY).toBeUndefined();
+      loadMarketLensEnv({ cwd: child });
+      expect(process.env.MARKETLENS_TEST_PARENT_KEY).toBeUndefined();
     } finally {
       rmSync(parent, { recursive: true, force: true });
     }

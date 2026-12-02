@@ -1,4 +1,4 @@
-import type { ResearchSynthesis, ResearchSynthesisInput, ResearchSynthesizer } from '@finagent/core';
+import type { ResearchSynthesis, ResearchSynthesisInput, ResearchSynthesizer } from '@marketlens/core';
 import { createCodeError } from '../agent/errors.ts';
 import { LocalResearchSynthesizer } from './synthesizer-local.ts';
 import { scrubInjectedPhrases } from './sanitize.ts';

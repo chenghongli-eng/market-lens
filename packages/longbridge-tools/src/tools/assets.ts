@@ -1,6 +1,6 @@
 import { executeLongBridge } from '../executor.ts';
 import { parseAssetsResponse } from '../parser.ts';
-import type { AccountAssets } from '@finagent/core';
+import type { AccountAssets } from '@marketlens/core';
 
 /** Account asset overview (one entry per reporting currency). */
 export async function getAssets(currency?: string): Promise<AccountAssets[]> {

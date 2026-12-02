@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { ResearchReport } from '@finagent/core';
+import type { ResearchReport } from '@marketlens/core';
 import { parseImpactJson } from './agent-eval.ts';
 import { parseThesisDraftJson, reportToThesis } from './converter.ts';
 

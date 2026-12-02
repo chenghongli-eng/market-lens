@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import type { AlertRule, AlertRuleType } from '@finagent/core';
-import { ALERT_RULE_TYPES } from '@finagent/core';
+import type { AlertRule, AlertRuleType } from '@marketlens/core';
+import { ALERT_RULE_TYPES } from '@marketlens/core';
 import type { JsonFileStore } from '../storage/json-file-store.ts';
 
 /**

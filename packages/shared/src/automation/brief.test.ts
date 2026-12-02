@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { AlertTriggerEvent, AutomationRun, ResearchDiff } from '@finagent/core'
+import type { AlertTriggerEvent, AutomationRun, ResearchDiff } from '@marketlens/core'
 import {
   buildBrief,
   type BriefInputs,

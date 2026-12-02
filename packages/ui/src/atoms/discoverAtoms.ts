@@ -1,11 +1,11 @@
 import { atom } from 'jotai'
-import type { ScreeningCandidate, ScreeningRun, ScreeningStrategy, StrategyId } from '@finagent/core'
+import type { ScreeningCandidate, ScreeningRun, ScreeningStrategy, StrategyId } from '@marketlens/core'
 
 /**
  * Discover view state + task metadata.
  *
  * The 17 task definitions mirror `packages/shared/src/screening/strategies.ts`
- * (title/description/family). The UI cannot import `@finagent/shared` — that
+ * (title/description/family). The UI cannot import `@marketlens/shared` — that
  * package drags node/executor code into the renderer — so the metadata is
  * duplicated here by convention (same pattern as the diagnostics bundle
  * mirror). Keep the two in sync when tasks change.

@@ -1,4 +1,4 @@
-import type { CapabilityRegistry } from '@finagent/core';
+import type { CapabilityRegistry } from '@marketlens/core';
 
 /**
  * Diagnostics domain (spec §35–36).

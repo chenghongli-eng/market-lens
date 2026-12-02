@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test';
 import { join } from 'node:path';
-import type { AgentEvent, AutomationRule, AutomationRun } from '@finagent/core';
+import type { AgentEvent, AutomationRule, AutomationRun } from '@marketlens/core';
 
 let lastKernelOptions: Record<string, unknown> | null = null;
 let lastMarketData: FakeMarketDataService | null = null;
@@ -62,8 +62,8 @@ class FakeMarketDataService {
   }
 
   async getQuoteResult(symbol: string, _signal?: AbortSignal): Promise<{
-    data: import('@finagent/core').Quote;
-    provenance: import('@finagent/core').ProviderProvenance;
+    data: import('@marketlens/core').Quote;
+    provenance: import('@marketlens/core').ProviderProvenance;
   }> {
     return {
       data: { symbol, lastPrice: 101, change: 1, changePercent: 1, timestamp: Date.now() / 1000, prevClose: 100, high: 101, low: 100, open: 100, volume: 10 },
@@ -141,7 +141,7 @@ class FakeAgentKernel {
 
 mock.module('electron', () => ({
   app: {
-    getPath: () => '/tmp/finagent-test',
+    getPath: () => '/tmp/marketlens-test',
   },
   safeStorage: {
     isEncryptionAvailable: () => true,
@@ -160,7 +160,7 @@ const noopStore = class {
   remove = async () => undefined;
 };
 
-mock.module('@finagent/shared', () => ({
+mock.module('@marketlens/shared', () => ({
   HeatmapService,
   parseHeatmapSource,
   AgentKernel: FakeAgentKernel,
@@ -340,7 +340,7 @@ mock.module('@finagent/shared', () => ({
   EvaluationStore: class {
     getSettingsSync = () => ({
       tracingEnabled: false,
-      langsmithProject: 'folio-agent',
+      langsmithProject: 'marketlens-agent',
       langsmithEndpoint: '',
       langfuseTracingEnabled: false,
       langfuseHost: '',
@@ -385,7 +385,7 @@ mock.module('@finagent/shared', () => ({
     JSON.stringify({ publicKey, secretKey }),
   scoresFromResearchReport: () => [],
   scoresFromAgentRun: () => [],
-  currentFolioVersion: () => 'test',
+  currentMarketLensVersion: () => 'test',
   EvaluationRedactor: class {
     redactAnswer = (answer: string | undefined) => answer;
     redactToolCall = (toolCall: unknown) => toolCall;
@@ -395,7 +395,7 @@ mock.module('@finagent/shared', () => ({
   embeddedDatasets: [],
 }));
 
-mock.module('@finagent/skill-hub', () => ({
+mock.module('@marketlens/skill-hub', () => ({
   SkillHub: class {
     loadSkills = async () => undefined;
     listSkills = () => [];
@@ -409,9 +409,9 @@ mock.module('@finagent/skill-hub', () => ({
 
 const { AgentKernelHost } = await import('./kernelHost.ts');
 
-// The constructor sets FINAGENT_PI_EXTENSION as a process-wide side effect;
+// The constructor sets MARKETLENS_PI_EXTENSION as a process-wide side effect;
 // restore it so sibling test files (shared process) see the default args.
-const originalPiExtension = process.env.FINAGENT_PI_EXTENSION;
+const originalPiExtension = process.env.MARKETLENS_PI_EXTENSION;
 
 beforeEach(() => {
   lastKernelOptions = null;
@@ -432,9 +432,9 @@ beforeEach(() => {
 
 afterEach(() => {
   if (originalPiExtension === undefined) {
-    delete process.env.FINAGENT_PI_EXTENSION;
+    delete process.env.MARKETLENS_PI_EXTENSION;
   } else {
-    process.env.FINAGENT_PI_EXTENSION = originalPiExtension;
+    process.env.MARKETLENS_PI_EXTENSION = originalPiExtension;
   }
 });
 
@@ -443,8 +443,8 @@ describe('AgentKernelHost', () => {
     const host = new AgentKernelHost();
 
     expect(lastKernelOptions).toMatchObject({
-      storageDir: join('/tmp/finagent-test', 'store'),
-      piSessionDir: join('/tmp/finagent-test', 'pi-sessions'),
+      storageDir: join('/tmp/marketlens-test', 'store'),
+      piSessionDir: join('/tmp/marketlens-test', 'pi-sessions'),
     });
     host.dispose();
   });

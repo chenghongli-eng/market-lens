@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, LoaderCircle, X } from 'lucide-react';
-import type { ApiError, ToolCall } from '@finagent/core';
+import type { ApiError, ToolCall } from '@marketlens/core';
 import { semanticToolLabelKey } from '../../lib/agentPresentation';
 
 type ToolActivityCall = Pick<ToolCall, 'id' | 'toolName' | 'args' | 'startedAt' | 'completedAt' | 'status'> & {

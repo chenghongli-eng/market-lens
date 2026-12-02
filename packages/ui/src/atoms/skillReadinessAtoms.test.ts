@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { SkillReadiness } from '@finagent/core';
+import type { SkillReadiness } from '@marketlens/core';
 import { getSkillReadiness, readinessVisual } from './skillReadinessAtoms';
 
 describe('readinessVisual', () => {

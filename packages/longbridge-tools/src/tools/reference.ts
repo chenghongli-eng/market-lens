@@ -1,7 +1,7 @@
 import { executeLongBridge } from '../executor.ts';
 import { validateSymbolOrThrow } from '../validator.ts';
 import { parseCalcIndexResponse, parseMarketStatusResponse, parseNewsResponse, parseStaticInfoResponse } from '../parser.ts';
-import type { CalcIndex, MarketStatus, NewsItem, StaticInfo } from '@finagent/core';
+import type { CalcIndex, MarketStatus, NewsItem, StaticInfo } from '@marketlens/core';
 
 export interface GetStaticInfoOptions {
   symbol: string;

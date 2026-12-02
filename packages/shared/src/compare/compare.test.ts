@@ -1,7 +1,7 @@
 import { Type } from '@sinclair/typebox';
 import { describe, expect, it } from 'bun:test';
-import type { Comparison, FinanceCapability } from '@finagent/core';
-import { parseCalcIndexResponse, parseDividendResponse, parseFinancialReportResponse } from '@finagent/longbridge-tools';
+import type { Comparison, FinanceCapability } from '@marketlens/core';
+import { parseCalcIndexResponse, parseDividendResponse, parseFinancialReportResponse } from '@marketlens/longbridge-tools';
 import { loadFixtureText } from '../../../longbridge-tools/src/testing/load-fixture.ts';
 import { defineCapability } from '../capabilities/define.ts';
 import { defaultCapabilityFetchers } from '../capabilities/fetchers.ts';

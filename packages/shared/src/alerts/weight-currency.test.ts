@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { AlertRule, Holding, PortfolioSnapshot } from '@finagent/core';
+import type { AlertRule, Holding, PortfolioSnapshot } from '@marketlens/core';
 import { evaluateRule } from './evaluators.ts';
 import { makeRegistry } from './testing.ts';
 import { AlertEngine } from './engine.ts';
@@ -37,7 +37,7 @@ describe('position weight currency boundary', () => {
     expect((await evaluate(snapshot({ marketValueBase: 400 })))?.payload?.weight).toBeCloseTo(0.4);
   });
   it('does not persist or notify a false alert, then recovers when conversion is available', async () => {
-    const store = new JsonFileStore(mkdtempSync(join(tmpdir(), 'folio-weight-currency-')));
+    const store = new JsonFileStore(mkdtempSync(join(tmpdir(), 'marketlens-weight-currency-')));
     const repository = new AlertRuleRepository(store);
     const events = new AlertEventLog(store);
     await repository.save(rule);

@@ -13,7 +13,7 @@ import type {
   ToolCallRecord,
   WorkspaceContext,
   SupportedLocale,
-} from '@finagent/core';
+} from '@marketlens/core';
 import type { RunRepository } from '../storage/index.ts';
 import type { SessionManager } from './session-manager.ts';
 import { createCodeError, isRuntimeInfraCode, toApiError } from '../agent/errors.ts';

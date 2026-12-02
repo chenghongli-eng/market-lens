@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Check, Ellipsis, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import type { SupportedLocale } from '@finagent/i18n'
-import type { ScreeningCandidate } from '@finagent/core'
+import type { SupportedLocale } from '@marketlens/i18n'
+import type { ScreeningCandidate } from '@marketlens/core'
 import { Button } from '../primitives/Button'
 import {
   formatScreeningMetric,
@@ -74,18 +74,18 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, onActio
   return (
     <div
       data-testid={`candidate-${candidate.symbol}`}
-      className="folio-pilot-row"
+      className="marketlens-pilot-row"
     >
       {/* Security */}
-      <div className="folio-pilot-identity">
-        <div className="folio-pilot-symbol-line">
-          <span className="folio-pilot-symbol">{candidate.symbol}</span>
-          <span className="folio-pilot-name">{candidate.name}</span>
+      <div className="marketlens-pilot-identity">
+        <div className="marketlens-pilot-symbol-line">
+          <span className="marketlens-pilot-symbol">{candidate.symbol}</span>
+          <span className="marketlens-pilot-name">{candidate.name}</span>
         </div>
-        {candidate.reasons[0] && <div className="folio-pilot-reason">{candidate.reasons[0]}</div>}
-        <div className="folio-pilot-secondary">
+        {candidate.reasons[0] && <div className="marketlens-pilot-reason">{candidate.reasons[0]}</div>}
+        <div className="marketlens-pilot-secondary">
           {candidate.reasons.slice(1, 3).map((reason) => (
-            <span key={reason} className="folio-pilot-chip">
+            <span key={reason} className="marketlens-pilot-chip">
               {reason}
             </span>
           ))}
@@ -121,7 +121,7 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, onActio
       </div>
 
       {/* Action */}
-      <div className="folio-pilot-action">
+      <div className="marketlens-pilot-action">
         <Button
           variant="default"
           size="sm"

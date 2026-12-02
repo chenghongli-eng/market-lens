@@ -8,7 +8,7 @@ import type {
   NotificationEvent,
   Quote,
   ResearchDiff,
-} from '@finagent/core'
+} from '@marketlens/core'
 import { defineCapability } from '../capabilities/define.ts'
 import { createCapabilityRegistry } from '../capabilities/registry.ts'
 import type { ResearchDiffRepository } from '../research-diff/repository.ts'

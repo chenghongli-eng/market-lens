@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Type } from '@sinclair/typebox';
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
-import type { FinanceCapability, ResearchReport } from '@finagent/core';
+import type { FinanceCapability, ResearchReport } from '@marketlens/core';
 import { defineCapability } from '../capabilities/define.ts';
 import { createCapabilityRegistry } from '../capabilities/registry.ts';
 import { createLocalThesisEvaluator } from './evaluator-local.ts';
@@ -15,7 +15,7 @@ let currentNow = 1000;
 const now = () => currentNow;
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-thesis-'));
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-thesis-'));
   currentNow = 1000;
 });
 

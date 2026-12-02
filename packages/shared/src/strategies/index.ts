@@ -10,4 +10,4 @@ export {
   isStrategyId,
 } from './presets.ts';
 export { strategyCapabilityIds } from './planner.ts';
-export type { ResearchStrategy, StrategyId } from '@finagent/core';
+export type { ResearchStrategy, StrategyId } from '@marketlens/core';

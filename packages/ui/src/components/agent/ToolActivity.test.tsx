@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { ToolCall } from '@finagent/core';
+import type { ToolCall } from '@marketlens/core';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { I18nextProvider, makeTestI18n } from '../../test/i18nTest';
 import { ToolActivity } from './ToolActivity';

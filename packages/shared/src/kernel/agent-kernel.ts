@@ -1,6 +1,6 @@
 import { join } from 'node:path';
-import type { AgentRuntime, ApiResult, ToolDefinition } from '@finagent/core';
-import type { SkillHub } from '@finagent/skill-hub';
+import type { AgentRuntime, ApiResult, ToolDefinition } from '@marketlens/core';
+import type { SkillHub } from '@marketlens/skill-hub';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { MessageRepository } from '../storage/message-repository.ts';
 import { RunRepository } from '../storage/run-repository.ts';
@@ -19,7 +19,7 @@ import type { RunawayPolicy } from './runaway-detector.ts';
 export type AgentProvider = 'local' | 'pi-runtime';
 
 export interface AgentKernelOptions {
-  /** Directory for Folio session/message/run persistence. */
+  /** Directory for MarketLens session/message/run persistence. */
   storageDir: string;
   /** Directory for per-session runtime conversation files (Pi JSONL). */
   piSessionDir: string;

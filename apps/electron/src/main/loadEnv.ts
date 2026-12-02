@@ -1,12 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-interface LoadFinagentEnvOptions {
+interface LoadMarketLensEnvOptions {
   cwd?: string;
   roots?: string[];
 }
 
-export function loadFinagentEnv(options: LoadFinagentEnvOptions = {}) {
+export function loadMarketLensEnv(options: LoadMarketLensEnvOptions = {}) {
   const shellEnv = new Set(Object.keys(process.env));
   const files = getEnvFiles(options);
 
@@ -20,9 +20,9 @@ export function loadFinagentEnv(options: LoadFinagentEnvOptions = {}) {
   }
 }
 
-function getEnvFiles(options: LoadFinagentEnvOptions) {
+function getEnvFiles(options: LoadMarketLensEnvOptions) {
   const cwd = options.cwd ?? process.cwd();
-  const explicitFile = process.env.FINAGENT_ENV_FILE;
+  const explicitFile = process.env.MARKETLENS_ENV_FILE;
   if (explicitFile) return [resolve(cwd, explicitFile)];
 
   const roots = unique((options.roots ?? [cwd]).map((path) => resolve(path)));

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import type { PortfolioFailure, PortfolioFailureKind, PortfolioSnapshot } from '@finagent/core';
-import { createSyncI18n } from '@finagent/i18n';
+import type { PortfolioFailure, PortfolioFailureKind, PortfolioSnapshot } from '@marketlens/core';
+import { createSyncI18n } from '@marketlens/i18n';
 import {
   portfolioFailureDetail,
   portfolioFailureDiagnostic,
@@ -170,7 +170,7 @@ describe('formatSignedMoney / formatPercent', () => {
 
 describe('money formatting follows the UI locale (issue #86)', () => {
   it('renders USD through the active i18n locale, never the OS locale', async () => {
-    const { i18nSetCurrentLocale } = await import('@finagent/i18n');
+    const { i18nSetCurrentLocale } = await import('@marketlens/i18n');
     try {
       i18nSetCurrentLocale('en-US');
       expect(formatMoney(12345.67, 'USD')).toBe('$12,345.67');

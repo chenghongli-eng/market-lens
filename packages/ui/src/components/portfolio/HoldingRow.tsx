@@ -1,12 +1,12 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search } from 'lucide-react';
-import type { Holding } from '@finagent/core';
+import type { Holding } from '@marketlens/core';
 import {
   formatCurrency,
   formatSignedCurrency,
   formatPercent,
-} from '@finagent/i18n';
+} from '@marketlens/i18n';
 import { formatQuantity } from '../../lib/money';
 
 interface HoldingRowProps {

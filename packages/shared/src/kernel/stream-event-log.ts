@@ -16,7 +16,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { dirname, join } from 'node:path';
-import type { StreamEvent } from '@finagent/core';
+import type { StreamEvent } from '@marketlens/core';
 
 /** 日志保留的最大 run 数（load 时收缩，防止磁盘无界增长）。 */
 export const DEFAULT_MAX_LOG_RUNS = 64;

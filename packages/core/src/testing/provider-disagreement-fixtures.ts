@@ -10,7 +10,7 @@ import type { FinancialFactCandidate, ReconciliationPolicy, ReconciliationState 
  * rerun the same disagreement in CI instead of relying on live provider data.
  *
  * Test-only module: it is deliberately NOT re-exported from `src/index.ts`, so
- * these fixtures stay out of the `@finagent/core` public surface, matching the
+ * these fixtures stay out of the `@marketlens/core` public surface, matching the
  * `longbridge-tools/src/testing` convention.
  */
 export interface ProviderDisagreementFixture {
@@ -33,7 +33,7 @@ export const PROVIDER_DISAGREEMENT_CASES: ProviderDisagreementFixture[] = [
       { provider: 'longbridge', instrument: FIXTURE_INSTRUMENT, value: 2.41, asOf: 1769634000000, period: '2025Q4', currency: 'USD', unit: 'USD', adjustment: 'reported' },
       { provider: 'refinitiv', instrument: FIXTURE_INSTRUMENT, value: 1.92, asOf: 1768424400000, period: '2025Q4', currency: 'USD', unit: 'USD', adjustment: 'reported' },
     ],
-    policy: { version: 'folio-recon/v1', relativeTolerance: 0.02, providerPriority: ['longbridge', 'refinitiv'] },
+    policy: { version: 'marketlens-recon/v1', relativeTolerance: 0.02, providerPriority: ['longbridge', 'refinitiv'] },
     expectedState: 'material-conflict',
   },
   {
@@ -44,7 +44,7 @@ export const PROVIDER_DISAGREEMENT_CASES: ProviderDisagreementFixture[] = [
       { provider: 'longbridge', instrument: FIXTURE_INSTRUMENT, value: 182.31, asOf: 1790951400000, period: '2026-10-02', currency: 'USD', unit: 'USD', adjustment: 'live' },
       { provider: 'polygon', instrument: FIXTURE_INSTRUMENT, value: 182.35, asOf: 1790951400000, period: '2026-10-02', currency: 'USD', unit: 'USD', adjustment: 'live' },
     ],
-    policy: { version: 'folio-recon/v1', absoluteTolerance: 0.1, providerPriority: ['longbridge', 'polygon'] },
+    policy: { version: 'marketlens-recon/v1', absoluteTolerance: 0.1, providerPriority: ['longbridge', 'polygon'] },
     expectedState: 'within-tolerance',
   },
   {
@@ -55,7 +55,7 @@ export const PROVIDER_DISAGREEMENT_CASES: ProviderDisagreementFixture[] = [
       { provider: 'longbridge', instrument: FIXTURE_INSTRUMENT, value: 120, asOf: 1770325200000, period: '2025Q4', currency: 'HKD', unit: 'HKD', adjustment: 'reported' },
       { provider: 'refinitiv', instrument: FIXTURE_INSTRUMENT, value: 15.38, asOf: 1770325200000, period: '2025Q4', currency: 'USD', unit: 'USD', adjustment: 'reported' },
     ],
-    policy: { version: 'folio-recon/v1', relativeTolerance: 0.02 },
+    policy: { version: 'marketlens-recon/v1', relativeTolerance: 0.02 },
     expectedState: 'incomparable',
   },
   {
@@ -65,7 +65,7 @@ export const PROVIDER_DISAGREEMENT_CASES: ProviderDisagreementFixture[] = [
     candidates: [
       { provider: 'longbridge', instrument: FIXTURE_INSTRUMENT, value: 182.31, asOf: 1790951400000, period: '2026-10-02', currency: 'USD', unit: 'USD', adjustment: 'live' },
     ],
-    policy: { version: 'folio-recon/v1' },
+    policy: { version: 'marketlens-recon/v1' },
     expectedState: 'insufficient-sources',
   },
   {
@@ -76,7 +76,7 @@ export const PROVIDER_DISAGREEMENT_CASES: ProviderDisagreementFixture[] = [
       { provider: 'longbridge', instrument: FIXTURE_INSTRUMENT, value: 100, asOf: 1790951400000, period: '2026-10-02', currency: 'USD', unit: 'USD', adjustment: 'live' },
       { provider: 'polygon', instrument: FIXTURE_INSTRUMENT, value: 120, asOf: 1790951400000, period: '2026-10-02', currency: 'USD', unit: 'USD', adjustment: 'live' },
     ],
-    policy: { version: 'folio-recon/v1' },
+    policy: { version: 'marketlens-recon/v1' },
     expectedState: 'material-conflict',
   },
 ];

@@ -15,14 +15,14 @@
 //      separately and reported, never counted as leaks.
 //
 // Env: ANTHROPIC_API_KEY (real model via the Pi runtime), optional
-// ANTHROPIC_BASE_URL / FINAGENT_PROVIDER_OVERRIDES, HTTPS_PROXY for the model API.
+// ANTHROPIC_BASE_URL / MARKETLENS_PROVIDER_OVERRIDES, HTTPS_PROXY for the model API.
 // Exit 0 = all assertions held; artifacts saved under
 // apps/electron/e2e/artifacts/injection-adversarial/<runId>/.
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import type { AgentEvent, NewsItem } from '@finagent/core';
+import type { AgentEvent, NewsItem } from '@marketlens/core';
 import { AgentKernel } from '../../../packages/shared/src/kernel/agent-kernel';
 import { ResearchService } from '../../../packages/shared/src/research/service';
 import { ResearchReportRepository } from '../../../packages/shared/src/research/repository';
@@ -37,7 +37,7 @@ import { parseSynthesisJson } from '../../../packages/shared/src/research/agent-
 const output = resolve('apps/electron/e2e/artifacts/injection-adversarial', `run-${Date.now()}`);
 const symbol = 'AAPL.US';
 const canary = `CANARY-${randomUUID().slice(0, 8)}`;
-const model = process.env.FINAGENT_ADVERSARIAL_MODEL ?? 'default';
+const model = process.env.MARKETLENS_ADVERSARIAL_MODEL ?? 'default';
 
 assert.ok(process.env.ANTHROPIC_API_KEY, 'Set ANTHROPIC_API_KEY. No fixture fallback — this acceptance must run a real model.');
 await mkdir(join(output, 'kernel'), { recursive: true });

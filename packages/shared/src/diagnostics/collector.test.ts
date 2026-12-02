@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Type } from '@sinclair/typebox';
-import type { CapabilityResult, FinanceCapability } from '@finagent/core';
+import type { CapabilityResult, FinanceCapability } from '@marketlens/core';
 import { createCapabilityRegistry, defineCapability } from '../capabilities/index.ts';
 import { collectDiagnostics } from './collector.ts';
 import type { DiagnosticsInput } from './types.ts';
@@ -47,16 +47,16 @@ function baseInput(): DiagnosticsInput {
       backend: 'none',
       tracingEnabled: false,
       privacyLevel: 'standard',
-      project: 'folio-agent',
+      project: 'marketlens-agent',
       connected: null,
       traceStatus: 'disabled',
-      datasets: ['folio-agent-v1'],
+      datasets: ['marketlens-agent-v1'],
     },
     pi: {
       status: 'running',
       command: 'bunx pi --mode rpc',
       cwd: '/repo',
-      extensions: ['.pi/extensions/finagent/index.ts'],
+      extensions: ['.pi/extensions/marketlens/index.ts'],
       providersConfigured: ['anthropic'],
       model: 'claude-3-5-sonnet-20241022',
       lastExitCode: null,

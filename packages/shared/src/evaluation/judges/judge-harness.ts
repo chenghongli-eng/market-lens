@@ -8,7 +8,7 @@
 // with a `judge_error:` reason. The harness never throws, so a judge hiccup is
 // a data point (null score) instead of a crashed experiment.
 import type { EvaluationContext } from '../evaluator.ts';
-import type { EvaluationMetricId, EvaluationScore } from '@finagent/core';
+import type { EvaluationMetricId, EvaluationScore } from '@marketlens/core';
 import type { JudgeClient } from '../judge-client.ts';
 import { isRecord } from '../../guards.ts';
 

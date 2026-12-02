@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
-// Folio trace smoke (V7 §103-104).
+// MarketLens trace smoke (V7 §103-104).
 //
 //   bun run scripts/eval/trace-smoke.mjs
 //
-// Spawns the Pi runtime with the Finagent + LangSmith extensions and sends a
+// Spawns the Pi runtime with the MarketLens + LangSmith extensions and sends a
 // minimal prompt. Verifies the runtime starts, the prompt completes, and no
 // extension-load errors appear on stderr. When a LangSmith API key is
 // configured it additionally queries the runs API for the resulting trace and
@@ -20,10 +20,10 @@ import {
 
 const langsmithApiKey = process.env.LANGSMITH_PI_API_KEY ?? process.env.LANGSMITH_API_KEY;
 
-/** LLM credentials exist when ANTHROPIC_API_KEY or any FINAGENT_LLM_ENV_KEYS entry is set. */
+/** LLM credentials exist when ANTHROPIC_API_KEY or any MARKETLENS_LLM_ENV_KEYS entry is set. */
 function hasLlmCredential() {
   if (process.env.ANTHROPIC_API_KEY) return true;
-  const keys = (process.env.FINAGENT_LLM_ENV_KEYS ?? '')
+  const keys = (process.env.MARKETLENS_LLM_ENV_KEYS ?? '')
     .split(',')
     .map((key) => key.trim())
     .filter(Boolean);
@@ -66,8 +66,8 @@ async function main() {
     env: {
       TRACE_TO_LANGSMITH: langsmithApiKey ? 'true' : 'false',
       ...(langsmithApiKey ? { LANGSMITH_PI_API_KEY: langsmithApiKey } : {}),
-      LANGSMITH_PI_PROJECT: process.env.LANGSMITH_PI_PROJECT ?? 'folio-agent',
-      LANGSMITH_PI_METADATA: '{"app":"folio","purpose":"trace-smoke"}',
+      LANGSMITH_PI_PROJECT: process.env.LANGSMITH_PI_PROJECT ?? 'marketlens-agent',
+      LANGSMITH_PI_METADATA: '{"app":"marketlens","purpose":"trace-smoke"}',
     },
     onLog: (log) => {
       if (log.level === 'error') errorLogs.push(log);

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { ApiResult, ManualPortfolio, PortfolioImportDraft, PortfolioImportRow } from '@finagent/core';
+import type { ApiResult, ManualPortfolio, PortfolioImportDraft, PortfolioImportRow } from '@marketlens/core';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { withI18n } from '../../test/i18n';
 import { ImportDialog } from './ImportDialog';

@@ -6,11 +6,11 @@ import { join } from 'node:path';
 const require = createRequire(import.meta.url);
 
 function configuredPort() {
-  const value = process.env.FINAGENT_E2E_CDP_PORT;
+  const value = process.env.MARKETLENS_E2E_CDP_PORT;
   if (value == null || value === '') return null;
   const port = Number(value);
   if (!Number.isInteger(port) || port < 1 || port > 65_535) {
-    throw new Error(`FINAGENT_E2E_CDP_PORT must be an integer between 1 and 65535; received ${value}`);
+    throw new Error(`MARKETLENS_E2E_CDP_PORT must be an integer between 1 and 65535; received ${value}`);
   }
   return port;
 }
@@ -79,11 +79,11 @@ export function spawnElectron({ appRoot, repoRoot, port, userDataDir, logPath })
     stdio: ['ignore', 'pipe', 'pipe'],
     env: {
       ...process.env,
-      FINAGENT_AGENT_PROVIDER: 'local',
-      FINAGENT_FORCE_PROD_LOAD: '1',
-      FINAGENT_E2E: '1',
-      FINAGENT_E2E_HIDDEN: '1',
-      FINAGENT_USER_DATA_DIR: userDataDir,
+      MARKETLENS_AGENT_PROVIDER: 'local',
+      MARKETLENS_FORCE_PROD_LOAD: '1',
+      MARKETLENS_E2E: '1',
+      MARKETLENS_E2E_HIDDEN: '1',
+      MARKETLENS_USER_DATA_DIR: userDataDir,
     },
   });
   proc.stdout.on('data', (chunk) => log.write(chunk));

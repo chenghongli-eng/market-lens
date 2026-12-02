@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import type { PortfolioFailureKind } from '@finagent/core';
+import type { PortfolioFailureKind } from '@marketlens/core';
 import {
   portfolioCacheAtom,
   fetchPortfolioAtom,
@@ -16,14 +16,14 @@ import {
 import { manualPortfoliosAtom, refreshManualPortfoliosAtom } from '../../atoms/portfolioImportAtoms';
 import { portfolioRiskCacheAtom, analyzePortfolioRiskAtom } from '../../atoms/portfolioRiskAtoms';
 import { researchOriginAtom } from '../../atoms/discoverAtoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import { PortfolioCard } from '../portfolio/PortfolioCard';
 import { HoldingRow } from '../portfolio/HoldingRow';
 import { AssetPieChart } from '../portfolio/AssetPieChart';
 import { PortfolioRiskPanel } from '../portfolio/PortfolioRiskPanel';
 import { ImportDialog } from '../portfolio/ImportDialog';
 import { Button } from '../primitives/Button';
-import { i18nCurrentLocale } from '@finagent/i18n';
+import { i18nCurrentLocale } from '@marketlens/i18n';
 import { portfolioFailureDetail } from '../../lib/portfolioFailure';
 import { HeatmapPanel } from '../heatmap/HeatmapPanel';
 import { portfolioHeatmapSource } from '../heatmap/heatmapSource';
@@ -53,7 +53,7 @@ function formatFreshness(t: (k: string, o?: Record<string, unknown>) => string, 
 
 export const PortfolioSection: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const cache = useAtomValue(portfolioCacheAtom);
   const view = useAtomValue(portfolioViewAtom);
   const fetchPortfolio = useSetAtom(fetchPortfolioAtom);
@@ -210,7 +210,7 @@ export const PortfolioSection: React.FC = () => {
   const isPartial = cache.failure?.kind === 'partial';
 
   return (
-    <div className="folio-portfolio-view space-y-4 overflow-y-auto bg-[#f7f8fa] p-4" data-testid="portfolio-view">
+    <div className="marketlens-portfolio-view space-y-4 overflow-y-auto bg-[#f7f8fa] p-4" data-testid="portfolio-view">
       {controls}
 
       {isPartial && (

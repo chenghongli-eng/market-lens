@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useFinagentClient, type AboutInfo } from '../../client';
+import { useMarketLensClient, type AboutInfo } from '../../client';
 
 // Dev fallbacks mirror apps/electron/package.json. They render until the
 // `app:about` IPC is wired through the preload/client (Lead integration), at
 // which point `client.about.get()` supplies the authoritative values —
-// including the real build SHA via FINAGENT_BUILD_SHA.
+// including the real build SHA via MARKETLENS_BUILD_SHA.
 const FALLBACK_INFO: AboutInfo = {
   version: '0.4.0-beta.1',
   channel: 'beta',
@@ -15,7 +15,7 @@ const FALLBACK_INFO: AboutInfo = {
 /** About/version panel: version, channel, and build (git SHA) for this install. */
 export const AboutView: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [info, setInfo] = useState<AboutInfo>(FALLBACK_INFO);
 
   useEffect(() => {

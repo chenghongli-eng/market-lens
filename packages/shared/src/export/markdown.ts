@@ -1,4 +1,4 @@
-import type { ResearchReport, ResearchStance, ResearchVerdict } from '@finagent/core'
+import type { ResearchReport, ResearchStance, ResearchVerdict } from '@marketlens/core'
 import { isStrategyId, RESEARCH_STRATEGIES } from '../strategies/index.ts'
 
 /**

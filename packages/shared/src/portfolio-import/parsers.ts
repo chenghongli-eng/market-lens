@@ -8,7 +8,7 @@
  *   0.6 — symbol unambiguous, quantity or cost missing or awaiting confirmation (review required)
  *   0.3 — symbol ambiguous (missing market suffix / unknown market)
  */
-import type { ImportSource, PortfolioImportRow } from '@finagent/core'
+import type { ImportSource, PortfolioImportRow } from '@marketlens/core'
 
 /** Canonical symbol: 1–8 alphanumerics plus a known market suffix. */
 export const SYMBOL_RE = /^[A-Z0-9]{1,8}\.(US|HK|SG|SH|SZ|HAS)$/

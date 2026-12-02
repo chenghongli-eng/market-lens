@@ -3,10 +3,10 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider, createStore } from 'jotai';
 import { I18nextProvider } from 'react-i18next';
-import type { PortfolioSnapshot } from '@finagent/core';
-import { createSyncI18n } from '@finagent/i18n';
+import type { PortfolioSnapshot } from '@marketlens/core';
+import { createSyncI18n } from '@marketlens/i18n';
 import { installHappyDom } from '../../test/setupHappyDom';
-import { FinagentClientProvider, fallbackClient, type FinagentClient } from '../../client';
+import { MarketLensClientProvider, fallbackClient, type MarketLensClient } from '../../client';
 import type { PortfolioImportElectronApi } from '../../client/portfolioImport';
 
 let restore: () => void;
@@ -33,7 +33,7 @@ const PARTIAL: PortfolioSnapshot = {
 
 async function renderPortfolio(
   locale: 'en-US' | 'zh-CN',
-  getPortfolio: FinagentClient['market']['getPortfolio'] = async () => ({ ok: true, data: PARTIAL }),
+  getPortfolio: MarketLensClient['market']['getPortfolio'] = async () => ({ ok: true, data: PARTIAL }),
   inspect?: (container: HTMLDivElement) => Promise<void>,
 ): Promise<string> {
   const i18n = createSyncI18n({ locale });
@@ -51,9 +51,9 @@ async function renderPortfolio(
     root.render(
       <I18nextProvider i18n={i18n}>
         <Provider store={createStore()}>
-          <FinagentClientProvider client={client}>
+          <MarketLensClientProvider client={client}>
             <PortfolioSection />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         </Provider>
       </I18nextProvider>
     );

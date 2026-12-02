@@ -55,7 +55,7 @@ import type {
   WorkspaceContext,
   AppPreferencesSnapshot,
   LocalePreference,
-} from '@finagent/core';
+} from '@marketlens/core';
 import type { ConnectionsChannel, HealthChannel } from './client/connections';
 import type { DiagnosticsBundle } from './client/diagnostics';
 import type { MarketPulseSnapshot } from './client/pulse';
@@ -168,15 +168,15 @@ export interface EvaluationChannel {
   listBaselines: () => Promise<ApiResult<EvaluationBaseline[]>>;
   submitFeedback: (input: { caseId: string; verdict: 'good' | 'bad'; note?: string }) => Promise<ApiResult<void>>;
   listFeedback: () => Promise<ApiResult<EvaluationFeedbackItem[]>>;
-  /** V9.1: persisted trace-link lookup for a folio run id (reuses the store). */
+  /** V9.1: persisted trace-link lookup for a marketlens run id (reuses the store). */
   getTraceLink: (
     input: { runId: string }
   ) => Promise<
-    ApiResult<{ runId: string; traceRef?: import('@finagent/core').TraceReference; recordedAt?: number } | undefined>
+    ApiResult<{ runId: string; traceRef?: import('@marketlens/core').TraceReference; recordedAt?: number } | undefined>
   >;
 }
 
-export interface FinagentClient {
+export interface MarketLensClient {
   window?: WindowControlsClient;
   kernel: {
     hydrate: () => Promise<ApiResult<KernelHydrate>>;
@@ -314,7 +314,7 @@ const missingClient = (operation: string) => async () =>
     error: { code: 'CLIENT_UNAVAILABLE', message: `${operation} is unavailable in this environment.` },
   } as ApiResult<never>);
 
-export const fallbackClient: FinagentClient = {
+export const fallbackClient: MarketLensClient = {
   kernel: {
     hydrate: missingClient('kernel.hydrate'),
     createSession: missingClient('kernel.createSession'),
@@ -463,24 +463,24 @@ export const fallbackClient: FinagentClient = {
   },
 };
 
-const FinagentClientContext = createContext<FinagentClient>(fallbackClient);
+const MarketLensClientContext = createContext<MarketLensClient>(fallbackClient);
 
-export function FinagentClientProvider({
+export function MarketLensClientProvider({
   client,
   children,
 }: {
-  client: FinagentClient;
+  client: MarketLensClient;
   children: React.ReactNode;
 }) {
   return (
-    <FinagentClientContext.Provider value={client}>
+    <MarketLensClientContext.Provider value={client}>
       {children}
-    </FinagentClientContext.Provider>
+    </MarketLensClientContext.Provider>
   );
 }
 
-export function useFinagentClient(): FinagentClient {
-  return useContext(FinagentClientContext);
+export function useMarketLensClient(): MarketLensClient {
+  return useContext(MarketLensClientContext);
 }
 
-export type { Skill } from '@finagent/core';
+export type { Skill } from '@marketlens/core';

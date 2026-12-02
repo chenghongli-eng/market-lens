@@ -2,10 +2,10 @@ import { afterAll, beforeAll, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createStore, Provider } from 'jotai';
-import { createSyncI18n } from '@finagent/i18n';
+import { createSyncI18n } from '@marketlens/i18n';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { withI18n } from '../../test/i18n';
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client';
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client';
 import { alertStateAtom } from '../../atoms';
 import { AlertList } from './AlertList';
 
@@ -36,15 +36,15 @@ it('renders the status filter "all" option from the shared locale key', async ()
   const container = document.createElement('div');
   document.body.appendChild(container);
   const root = createRoot(container);
-  const client: FinagentClient = { ...fallbackClient };
+  const client: MarketLensClient = { ...fallbackClient };
 
   await act(async () => {
     root.render(
       withI18n(
         <Provider store={store}>
-          <FinagentClientProvider client={client}>
+          <MarketLensClientProvider client={client}>
             <AlertList />
-          </FinagentClientProvider>
+          </MarketLensClientProvider>
         </Provider>,
         'zh-CN'
       )

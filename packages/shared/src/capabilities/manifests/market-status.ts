@@ -1,6 +1,6 @@
 import { Type } from '@sinclair/typebox';
-import type { MarketStatus } from '@finagent/core';
-import type { FinanceCapability } from '@finagent/core';
+import type { MarketStatus } from '@marketlens/core';
+import type { FinanceCapability } from '@marketlens/core';
 import { defineCapability } from '../define.ts';
 import type { CapabilityFetchers } from '../fetchers.ts';
 import { defaultCapabilityFetchers } from '../fetchers.ts';

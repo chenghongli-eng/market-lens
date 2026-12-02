@@ -6,7 +6,7 @@ import type {
   ResearchChange,
   ResearchDiff,
   ResearchReport,
-} from '@finagent/core';
+} from '@marketlens/core';
 
 const DIRECTION_META: Record<DiffDirection, { arrow: string; tone: string }> = {
   improved: { arrow: '▲', tone: 'text-positive' },

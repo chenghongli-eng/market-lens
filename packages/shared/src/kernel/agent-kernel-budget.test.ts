@@ -10,14 +10,14 @@ import type {
   ApiResult,
   RuntimeSession,
   ToolDefinition,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { AgentKernel } from './agent-kernel.ts';
 
 let dir = '';
 let clock = 1000;
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-kernel-budget-'));
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-kernel-budget-'));
   clock = 1000;
 });
 

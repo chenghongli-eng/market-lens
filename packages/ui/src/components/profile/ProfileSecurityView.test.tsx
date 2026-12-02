@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client'
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client'
 import type { ConnectionEntry, HealthCheckReport } from '../../client/connections'
 import { installHappyDom } from '../../test/setupHappyDom'
 import { I18nextProvider, makeTestI18n } from '../../test/i18nTest'
@@ -46,16 +46,16 @@ async function flushAsync(rounds = 4): Promise<void> {
   }
 }
 
-async function render(client: FinagentClient) {
+async function render(client: MarketLensClient) {
   const container = document.createElement('div')
   document.body.appendChild(container)
   const root = createRoot(container)
   await act(async () => {
     root.render(
       <I18nextProvider i18n={makeTestI18n('en-US')}>
-        <FinagentClientProvider client={client}>
+        <MarketLensClientProvider client={client}>
           <ProfileSecurityView />
-        </FinagentClientProvider>
+        </MarketLensClientProvider>
       </I18nextProvider>,
     )
   })
@@ -64,7 +64,7 @@ async function render(client: FinagentClient) {
 
 describe('ProfileSecurityView', () => {
   it('renders connection and health state from existing client channels', async () => {
-    const client: FinagentClient = {
+    const client: MarketLensClient = {
       ...fallbackClient,
       connections: { ...fallbackClient.connections!, list: async () => ({ ok: true, data: [CONNECTION] }) },
       health: { check: async () => ({ ok: true, data: HEALTH }) },
@@ -74,7 +74,7 @@ describe('ProfileSecurityView', () => {
     await flushAsync()
 
     expect(container.querySelector('[data-testid="profile-view"]')).not.toBeNull()
-    expect(container.textContent).toContain('Local Folio workspace')
+    expect(container.textContent).toContain('Local MarketLens workspace')
     expect(container.textContent).toContain('Longbridge')
     expect(container.textContent).toContain('Demo account')
     expect(container.textContent).toContain('1.2.3')

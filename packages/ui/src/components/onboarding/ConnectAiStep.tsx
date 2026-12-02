@@ -1,14 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAtom, useSetAtom } from 'jotai';
-import type { LlmTestResult, ProviderStatus } from '@finagent/core';
+import type { LlmTestResult, ProviderStatus } from '@marketlens/core';
 import {
   llmCredentialsAtom,
   llmProvidersAtom,
   llmStateAtom,
   refreshLlmProvidersAtom,
 } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import { ModelSelector } from '../agent/ModelSelector';
 import { Button } from '../primitives/Button';
 import { Input } from '../primitives/Input';
@@ -23,7 +23,7 @@ const Spinner: React.FC = () => (
 /** Connect AI (spec §29): provider + credential + model. Reuses the LLM atoms. */
 export const ConnectAiStep: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [state] = useAtom(llmStateAtom);
   const [providers] = useAtom(llmProvidersAtom);
   const [credentials] = useAtom(llmCredentialsAtom);

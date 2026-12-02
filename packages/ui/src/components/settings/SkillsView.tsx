@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
-import { useFinagentClient, type SkillListItem } from '../../client';
+import { useMarketLensClient, type SkillListItem } from '../../client';
 import { loadSkillReadiness, skillReadinessAtom } from '../../atoms/skillReadinessAtoms';
 import { filterSkills, SKILL_STATUS_FILTERS, type SkillStatusFilter } from './skillFilters';
 import { useSkillToggle } from './useSkillToggle';
@@ -18,7 +18,7 @@ const SKILL_FILTER_LABEL_KEY: Record<SkillStatusFilter, string> = {
 /** Skills home: search + status chips + rows, with a detail drawer. */
 export const SkillsView: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [skills, setSkills] = useState<SkillListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

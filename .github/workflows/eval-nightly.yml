@@ -34,9 +34,9 @@ jobs:
         run: bun install --frozen-lockfile
 
       # Live eval with the Anthropic judge. Secrets are passed through env
-      # only — never echoed, never written to logs. FINAGENT_JUDGE_API_KEY is
+      # only — never echoed, never written to logs. MARKETLENS_JUDGE_API_KEY is
       # set from the same secret so either credential convention the CLI
-      # checks is satisfied. FINAGENT_ENV_FILE_CONTENT is optional; an absent
+      # checks is satisfied. MARKETLENS_ENV_FILE_CONTENT is optional; an absent
       # secret resolves to an empty string.
       #
       # A failure is never swallowed: the step carries the CLI's real exit
@@ -52,17 +52,17 @@ jobs:
         run: |
           set -o pipefail
           bun run eval:full -- --mode live \
-            --model "${FINAGENT_EVAL_MODEL:-anthropic/claude-sonnet-4-5}" \
+            --model "${MARKETLENS_EVAL_MODEL:-anthropic/claude-sonnet-4-5}" \
             --judge-provider anthropic \
-            --judge-model "${FINAGENT_JUDGE_MODEL:-claude-sonnet-4-5}" \
+            --judge-model "${MARKETLENS_JUDGE_MODEL:-claude-sonnet-4-5}" \
             --out artifacts/eval-full.json 2>&1 | tee artifacts/eval-full.log
         env:
           LANGSMITH_PI_API_KEY: ${{ secrets.LANGSMITH_PI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          FINAGENT_JUDGE_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          FINAGENT_ENV_FILE_CONTENT: ${{ secrets.FINAGENT_ENV_FILE_CONTENT }}
-          FINAGENT_EVAL_MODEL: ${{ vars.FINAGENT_EVAL_MODEL }}
-          FINAGENT_JUDGE_MODEL: ${{ vars.FINAGENT_JUDGE_MODEL }}
+          MARKETLENS_JUDGE_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MARKETLENS_ENV_FILE_CONTENT: ${{ secrets.MARKETLENS_ENV_FILE_CONTENT }}
+          MARKETLENS_EVAL_MODEL: ${{ vars.MARKETLENS_EVAL_MODEL }}
+          MARKETLENS_JUDGE_MODEL: ${{ vars.MARKETLENS_JUDGE_MODEL }}
 
       # Report artifact: printed summary table (grep from the CLI output) plus
       # the JSON artifact. No issue automation — keep this a report only. The

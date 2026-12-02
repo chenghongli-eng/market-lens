@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { STRATEGY_IDS, TARGET_CAPABILITY_IDS } from '@finagent/core';
-// NOTE: do not import @finagent/skill-hub here — the electron kernelHost test
+import { STRATEGY_IDS, TARGET_CAPABILITY_IDS } from '@marketlens/core';
+// NOTE: do not import @marketlens/skill-hub here — the electron kernelHost test
 // globally mocks that module (mock.module), which would empty the map under
 // the full-suite bun test. The preset skill ids are pinned below against the
 // real skillCapabilityMap keys (verified at authoring time).

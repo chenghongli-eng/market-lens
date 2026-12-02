@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAtom, useSetAtom } from 'jotai';
-import { MIN_EVALUATED_SAMPLES, type PerformanceHorizon } from '@finagent/core';
+import { MIN_EVALUATED_SAMPLES, type PerformanceHorizon } from '@marketlens/core';
 import {
   performanceAtom,
   performanceHorizonAtom,

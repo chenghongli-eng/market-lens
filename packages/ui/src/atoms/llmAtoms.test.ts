@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { LlmModel } from '@finagent/core';
+import type { LlmModel } from '@marketlens/core';
 import { groupModelsByProvider } from './llmAtoms';
 
 const models: LlmModel[] = [

@@ -2,8 +2,8 @@ import type {
   EvaluationBaseline,
   EvaluationExperiment,
   EvaluationMetricId,
-} from '@finagent/core';
-import { EVALUATION_METRICS } from '@finagent/core';
+} from '@marketlens/core';
+import { EVALUATION_METRICS } from '@marketlens/core';
 
 /**
  * Pure display helpers for the Evaluation Center (spec §64–68, §111). Kept

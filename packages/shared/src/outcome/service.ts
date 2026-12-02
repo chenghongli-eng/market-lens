@@ -1,4 +1,4 @@
-import type { Kline, ResearchOpinion, ResearchOutcome, ResearchReport } from '@finagent/core'
+import type { Kline, ResearchOpinion, ResearchOutcome, ResearchReport } from '@marketlens/core'
 import { OutcomeEngine } from './engine.ts'
 import { createOpinion } from './opinions.ts'
 import type { OutcomeRepository } from './repository.ts'

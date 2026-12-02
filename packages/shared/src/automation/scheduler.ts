@@ -1,4 +1,4 @@
-import type { AutomationRule, AutomationType } from '@finagent/core'
+import type { AutomationRule, AutomationType } from '@marketlens/core'
 
 /**
  * Pure scheduling for the five fixed automations (spec §21–25).

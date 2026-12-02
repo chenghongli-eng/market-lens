@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { PortfolioImportRow } from '@finagent/core'
+import type { PortfolioImportRow } from '@marketlens/core'
 import {
   commonCurrency,
   createDraft,

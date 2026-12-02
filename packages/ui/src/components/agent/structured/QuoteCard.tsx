@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Quote } from '@finagent/core';
+import type { Quote } from '@marketlens/core';
 import { MetricGrid } from './MetricGrid';
 import { currencyForSymbol, formatMoney } from '../../../lib/money';
 

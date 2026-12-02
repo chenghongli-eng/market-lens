@@ -1,9 +1,9 @@
 /**
- * @finagent/i18n — Folio V8 internationalization kernel (spec §7).
+ * @marketlens/i18n — MarketLens V8 internationalization kernel (spec §7).
  *
  * Renderer + Electron Main + tests share this one package so translations and
  * locale rules never drift. Feature agents import formatters and the locale
- * domain directly; React glue (`useTranslation`) lives in @finagent/ui.
+ * domain directly; React glue (`useTranslation`) lives in @marketlens/ui.
  */
 export type {
   SupportedLocale,

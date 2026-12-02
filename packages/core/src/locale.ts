@@ -1,7 +1,7 @@
 /**
  * Locale domain types (V8 spec §6). Single source of truth in the shared/core
  * layer so every package (i18n, ui, electron, evaluation) speaks the same
- * language vocabulary. Resolution *logic* lives in @finagent/i18n.
+ * language vocabulary. Resolution *logic* lives in @marketlens/i18n.
  *
  * DISPLAY language must never alter business identity: tickers, capability
  * ids, skill ids, provider ids, metric ids, failure modes stay stable ASCII

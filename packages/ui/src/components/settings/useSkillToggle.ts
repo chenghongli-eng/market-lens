@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import type { FinagentClient, SkillListItem } from '../../client';
+import type { MarketLensClient, SkillListItem } from '../../client';
 import { flipSkillEnabled } from './skillToggleState';
 
 /** An inline toggle failure, scoped to the skill that triggered it. */
@@ -26,7 +26,7 @@ const FALLBACK_TOGGLE_ERROR = 'Failed to update skill.';
  * click cannot race the first against the persisted state file.
  */
 export function useSkillToggle(
-  client: FinagentClient,
+  client: MarketLensClient,
   setSkills: React.Dispatch<React.SetStateAction<SkillListItem[]>>
 ): SkillToggleController {
   const [togglingId, setTogglingId] = useState<string | null>(null);

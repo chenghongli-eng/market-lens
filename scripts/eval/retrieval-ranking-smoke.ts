@@ -18,7 +18,7 @@ async function main(): Promise<void> {
   endpoint.searchParams.set('hitsPerPage', '50');
 
   const response = await fetch(endpoint, {
-    headers: { 'user-agent': 'Folio retrieval-ranking smoke test' },
+    headers: { 'user-agent': 'MarketLens retrieval-ranking smoke test' },
   });
   if (!response.ok) {
     throw new Error(

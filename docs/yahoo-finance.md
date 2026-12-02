@@ -1,6 +1,6 @@
 # Yahoo Finance market data
 
-Folio can load **US quotes, daily/weekly candles, and a short company profile** from Yahoo Finance without an API key and without Longbridge or Massive.
+MarketLens can load **US quotes, daily/weekly candles, and a short company profile** from Yahoo Finance without an API key and without Longbridge or Massive.
 
 ## What this is
 
@@ -10,7 +10,7 @@ Folio can load **US quotes, daily/weekly candles, and a short company profile** 
 - **US listings only.** Hong Kong, China A-share, and Singapore symbols stay on Longbridge. Index symbols such as `SPX` are mapped to Yahoo's index tickers (`^GSPC`).
 - **Daily and weekly candles only.** Intraday periods stay on a provider that actually serves them.
 
-The endpoint can change, block clients, or rate-limit without notice. Folio caches successful responses for about a minute and sends a normal browser User-Agent because the host rejects empty agents.
+The endpoint can change, block clients, or rate-limit without notice. MarketLens caches successful responses for about a minute and sends a normal browser User-Agent because the host rejects empty agents.
 
 ## How to enable it
 
@@ -27,6 +27,6 @@ Quote, chart, watchlist, and compare freshness lines show the provider that actu
 
 The quote adapter requests one month of daily bars and anchors the quote session to `regularMarketTime` in `exchangeTimezoneName`. It uses the preceding session's **Close**, never a range baseline (`chartPreviousClose`), dividend-adjusted `Adj Close`, the host's current date, or the current day's partial close. Duplicate daily rows are grouped by exchange date; null slots keep their original alignment.
 
-When the preceding weekday bar, its close, the quote timestamp, or the exchange timezone cannot be verified, the quote is unavailable. Folio currently has no authoritative US holiday calendar: a holiday gap is conservatively unavailable rather than silently using an older close. Any split returned at or after the preceding session makes the quote unavailable, including a split dated after the quote: historical bars and the latest regular price may update to a new basis asynchronously. Historical split-adjusted closes are never divided by the split ratio again. These safeguards favor an explicit gap over a fabricated daily change or 0%.
+When the preceding weekday bar, its close, the quote timestamp, or the exchange timezone cannot be verified, the quote is unavailable. MarketLens currently has no authoritative US holiday calendar: a holiday gap is conservatively unavailable rather than silently using an older close. Any split returned at or after the preceding session makes the quote unavailable, including a split dated after the quote: historical bars and the latest regular price may update to a new basis asynchronously. Historical split-adjusted closes are never divided by the split ratio again. These safeguards favor an explicit gap over a fabricated daily change or 0%.
 
 Provider failures in the watchlist render **Quote unavailable**, with no implicit sample-price substitution. Successful rows retain their own provider and market timestamp in the aggregate freshness line.

@@ -1,4 +1,4 @@
-import type { StrategyId } from '@finagent/core';
+import type { StrategyId } from '@marketlens/core';
 import { COMPREHENSIVE_CAPABILITY_IDS, RESEARCH_STRATEGIES } from './presets.ts';
 
 /**

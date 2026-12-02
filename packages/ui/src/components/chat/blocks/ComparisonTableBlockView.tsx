@@ -1,5 +1,5 @@
 import React from 'react';
-import type { ComparisonTableBlock } from '@finagent/core';
+import type { ComparisonTableBlock } from '@marketlens/core';
 import { formatBlockValue } from './blockFormat';
 import { AnswerBlockFrame } from './AnswerBlockFrame';
 

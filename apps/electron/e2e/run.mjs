@@ -1,7 +1,7 @@
-// Folio E2E golden-path smoke — plain Node runner (playwright-core's CDP
+// MarketLens E2E golden-path smoke — plain Node runner (playwright-core's CDP
 // WebSocket handshake is unreliable under Bun; Node drives it reliably).
 //
-//   FINAGENT_AGENT_PROVIDER=local bun run test:e2e
+//   MARKETLENS_AGENT_PROVIDER=local bun run test:e2e
 //
 // Steps (each prints PASS/FAIL; exits 1 on any failure):
 //   A. three-pane workbench renders + session bootstrap
@@ -31,10 +31,10 @@ const electronBinary = join(
 const CDP_PORT = 9333;
 const CDP_URL = `http://127.0.0.1:${CDP_PORT}`;
 
-// FINAGENT_E2E_KEEP_OPEN=1 — debugging only, NEVER in automated runs: leave
+// MARKETLENS_E2E_KEEP_OPEN=1 — debugging only, NEVER in automated runs: leave
 // the app running when the harness finishes and print where it is, instead of
 // killing it. Automated runs/CI rely on the harness cleaning up its port.
-const KEEP_OPEN = process.env.FINAGENT_E2E_KEEP_OPEN === '1';
+const KEEP_OPEN = process.env.MARKETLENS_E2E_KEEP_OPEN === '1';
 function shutdown(appProcess) {
   if (KEEP_OPEN) {
     console.log(
@@ -109,11 +109,11 @@ async function main() {
       stdio: 'ignore',
       env: {
         ...process.env,
-        FINAGENT_AGENT_PROVIDER: 'local',
-        FINAGENT_FORCE_PROD_LOAD: '1',
-        FINAGENT_E2E: '1',
-        FINAGENT_E2E_HIDDEN: '1',
-        FINAGENT_USER_DATA_DIR: join(appRoot, 'e2e/.user-data'),
+        MARKETLENS_AGENT_PROVIDER: 'local',
+        MARKETLENS_FORCE_PROD_LOAD: '1',
+        MARKETLENS_E2E: '1',
+        MARKETLENS_E2E_HIDDEN: '1',
+        MARKETLENS_USER_DATA_DIR: join(appRoot, 'e2e/.user-data'),
       },
     }
   );

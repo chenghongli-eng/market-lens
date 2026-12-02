@@ -28,7 +28,7 @@ const EXECA_ENTRY = join(
 mock.module(EXECA_ENTRY, () => ({ execa: execaMock }));
 
 // Dynamic import: the execa mock must be registered before the adapter module
-// (and its transitive `@finagent/longbridge-tools` execa import) is loaded.
+// (and its transitive `@marketlens/longbridge-tools` execa import) is loaded.
 const {
   LongbridgeFinancialDataProvider,
   LongbridgeBrokerAccountProvider,
@@ -126,7 +126,7 @@ describe('LongbridgeFinancialDataProvider', () => {
       lastArgs = args;
       return { stdout: CANNED.quote };
     };
-    const { DEFAULT_INSTRUMENT_CATALOG } = await import('@finagent/core');
+    const { DEFAULT_INSTRUMENT_CATALOG } = await import('@marketlens/core');
     const apple = DEFAULT_INSTRUMENT_CATALOG.find((item) => item.instrumentId === 'XNAS:AAPL')!;
     const result = await provider.execute('market.quote', { instrument: apple });
     expect(result.ok).toBe(true);

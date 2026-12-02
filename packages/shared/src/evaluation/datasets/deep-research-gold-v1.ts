@@ -1,4 +1,4 @@
-import type { EvaluationGoldDataset, EvaluationEvidenceRequirement, EvaluationRubric } from '@finagent/core';
+import type { EvaluationGoldDataset, EvaluationEvidenceRequirement, EvaluationRubric } from '@marketlens/core';
 
 const evidence: EvaluationEvidenceRequirement = { mustCite: true, minSources: 1 };
 const crossSourceEvidence: EvaluationEvidenceRequirement = {

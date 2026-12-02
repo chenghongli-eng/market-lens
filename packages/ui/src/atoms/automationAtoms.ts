@@ -1,6 +1,6 @@
 import { atom } from 'jotai'
-import type { AutomationRule, AutomationRun, AutomationType } from '@finagent/core'
-import type { FinagentClient } from '../client'
+import type { AutomationRule, AutomationRun, AutomationType } from '@marketlens/core'
+import type { MarketLensClient } from '../client'
 import {
   loadAutomationRules,
   loadAutomationRuns,
@@ -37,7 +37,7 @@ export const automationStateAtom = atom<AutomationState>({
 })
 
 /** Load rules + recent runs into the shared state atom. */
-export const loadAutomationRulesAtom = atom(null, async (_get, set, client: FinagentClient) => {
+export const loadAutomationRulesAtom = atom(null, async (_get, set, client: MarketLensClient) => {
   set(automationStateAtom, (state) => ({ ...state, rulesLoading: true, error: null }))
   try {
     const [rules, runs] = await Promise.all([
@@ -61,7 +61,7 @@ export const loadAutomationRulesAtom = atom(null, async (_get, set, client: Fina
 })
 
 /** Rebuild the Daily Brief on demand (refresh button). */
-export const loadBriefAtom = atom(null, async (_get, set, client: FinagentClient) => {
+export const loadBriefAtom = atom(null, async (_get, set, client: MarketLensClient) => {
   set(automationStateAtom, (state) => ({ ...state, briefLoading: true, error: null }))
   try {
     const brief = await loadDailyBrief(client)
@@ -78,7 +78,7 @@ export const loadBriefAtom = atom(null, async (_get, set, client: FinagentClient
 /** Optimistic enable/disable toggle, persisted through the channel. */
 export const toggleAutomationRuleAtom = atom(
   null,
-  async (get, set, input: { client: FinagentClient; rule: AutomationRule }) => {
+  async (get, set, input: { client: MarketLensClient; rule: AutomationRule }) => {
     const updated = { ...input.rule, enabled: !input.rule.enabled }
     set(automationStateAtom, (state) => ({
       ...state,
@@ -90,7 +90,7 @@ export const toggleAutomationRuleAtom = atom(
 
 export const removeAutomationRuleAtom = atom(
   null,
-  async (get, set, input: { client: FinagentClient; ruleId: string }) => {
+  async (get, set, input: { client: MarketLensClient; ruleId: string }) => {
     set(automationStateAtom, (state) => ({
       ...state,
       rules: state.rules.filter((rule) => rule.id !== input.ruleId),
@@ -102,7 +102,7 @@ export const removeAutomationRuleAtom = atom(
 /** Run a rule now; the recorded run is prepended to the runs list. */
 export const runRuleAtom = atom(
   null,
-  async (get, set, input: { client: FinagentClient; ruleId: string }) => {
+  async (get, set, input: { client: MarketLensClient; ruleId: string }) => {
     const run = await runAutomationRule(input.client, input.ruleId)
     if (run !== null) {
       set(automationStateAtom, (state) => ({

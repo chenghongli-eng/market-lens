@@ -13,7 +13,7 @@ import type {
   EvaluationScore,
   EvaluationSettings,
   ToolCallRecord,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { DEFAULT_EVALUATION_SETTINGS } from '../settings.ts';
 import type { EvaluationContext } from '../evaluator.ts';
 import { createDeterministicEvaluators, registerDeterministicEvaluators } from './deterministic.ts';

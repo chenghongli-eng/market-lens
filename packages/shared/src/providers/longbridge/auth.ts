@@ -1,4 +1,4 @@
-import type { ProviderHealth } from '@finagent/core';
+import type { ProviderHealth } from '@marketlens/core';
 import { isRecord } from '../../guards.ts';
 import { parseAuthStatus, stringField, type LongbridgeExec } from './health.ts';
 

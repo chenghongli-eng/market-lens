@@ -1,7 +1,7 @@
 /**
  * Unified evidence contract — Source → Evidence ↔ Claim → Answer/Report.
  *
- * Folio evolved several parallel evidence shapes: FinancialEvidenceEnvelope
+ * MarketLens evolved several parallel evidence shapes: FinancialEvidenceEnvelope
  * for Copilot tool facts, EvidenceRef for research-report claims, NewsItem
  * for web/news. This module defines ONE versioned contract they all project
  * into without deleting their domain-specific fields. It is a contract
@@ -10,7 +10,7 @@
  * docs/evidence-contract.md for the identity and lifecycle semantics.
  */
 
-export const EVIDENCE_CONTRACT_SCHEMA_VERSION = 'folio-evidence-contract/v1' as const;
+export const EVIDENCE_CONTRACT_SCHEMA_VERSION = 'marketlens-evidence-contract/v1' as const;
 
 /** Where a source came from. */
 export type EvidenceSourceKind =
@@ -43,7 +43,7 @@ export interface EvidenceSource {
    * identity is publisher + dataset + query instead.
    */
   canonicalUrl?: string;
-  /** Epoch ms at which this source was retrieved by Folio. */
+  /** Epoch ms at which this source was retrieved by MarketLens. */
   retrievedAt: number;
   /** Epoch ms the source itself was published, when known. */
   publishedAt?: number;

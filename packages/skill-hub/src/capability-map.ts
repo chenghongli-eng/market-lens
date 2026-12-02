@@ -1,4 +1,4 @@
-import type { SkillCapabilityRequirements } from '@finagent/core';
+import type { SkillCapabilityRequirements } from '@marketlens/core';
 
 /**
  * Per-skill capability requirements.
@@ -202,4 +202,4 @@ export const skillCapabilityMap: Record<string, SkillCapabilityRequirements> = {
 };
 
 /** Capability ids a skill requires but that are not registered (never faked). */
-export type { CapabilityId, SkillCapabilityRequirements } from '@finagent/core';
+export type { CapabilityId, SkillCapabilityRequirements } from '@marketlens/core';

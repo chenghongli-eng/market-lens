@@ -1,5 +1,5 @@
 // Real Electron fault injection. Never substitutes local synthesis or fake retrieval.
-// Configure an isolated FINAGENT_RECOVERY_USER_DATA profile, then run this file with Node.
+// Configure an isolated MARKETLENS_RECOVERY_USER_DATA profile, then run this file with Node.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { openSync, closeSync } from 'node:fs';
@@ -12,10 +12,10 @@ import { reserveCdpPort, resolveElectronBinary, waitForCdp } from './electron-ha
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(appRoot, '../..');
-const userData = process.env.FINAGENT_RECOVERY_USER_DATA;
-if (!userData) throw new Error('Configure a separate live profile and set FINAGENT_RECOVERY_USER_DATA. No fixtures are accepted.');
-const symbol = process.env.FINAGENT_RECOVERY_SYMBOL ?? 'NVDA.US';
-const output = resolve(process.env.FINAGENT_RECOVERY_OUTPUT ?? join(appRoot, 'e2e/artifacts/research-recovery'));
+const userData = process.env.MARKETLENS_RECOVERY_USER_DATA;
+if (!userData) throw new Error('Configure a separate live profile and set MARKETLENS_RECOVERY_USER_DATA. No fixtures are accepted.');
+const symbol = process.env.MARKETLENS_RECOVERY_SYMBOL ?? 'NVDA.US';
+const output = resolve(process.env.MARKETLENS_RECOVERY_OUTPUT ?? join(appRoot, 'e2e/artifacts/research-recovery'));
 await mkdir(output, { recursive: true });
 let processHandle;
 let browser;
@@ -30,8 +30,8 @@ async function launch() {
       '--remote-debugging-port=' + port, '--disable-gpu',
     ], {
       cwd: repoRoot, windowsHide: true, stdio: ['ignore', log, log],
-      env: { ...process.env, FINAGENT_AGENT_PROVIDER: 'pi-runtime', FINAGENT_FORCE_PROD_LOAD: '1',
-        FINAGENT_USER_DATA_DIR: userData, FINAGENT_E2E_HIDDEN: '1' },
+      env: { ...process.env, MARKETLENS_AGENT_PROVIDER: 'pi-runtime', MARKETLENS_FORCE_PROD_LOAD: '1',
+        MARKETLENS_USER_DATA_DIR: userData, MARKETLENS_E2E_HIDDEN: '1' },
     });
   } finally { closeSync(log); }
   await waitForCdp({ url: 'http://127.0.0.1:' + port, timeoutMs: 30000, proc: processHandle, logPath });
@@ -98,9 +98,9 @@ try {
   assert.equal(interrupted.status, 'interrupted');
   assert.equal(interrupted.recoverable, true);
   await page.evaluate(() => {
-    localStorage.setItem('folio.onboarding.completed.v1', '1');
-    localStorage.setItem('folio.onboarding.disclaimersAccepted.v1', '1');
-    localStorage.setItem('folio.prefs.navSection', JSON.stringify('research'));
+    localStorage.setItem('marketlens.onboarding.completed.v1', '1');
+    localStorage.setItem('marketlens.onboarding.disclaimersAccepted.v1', '1');
+    localStorage.setItem('marketlens.prefs.navSection', JSON.stringify('research'));
   });
   await page.reload();
   await page.getByTestId('research-recovery').first().waitFor();

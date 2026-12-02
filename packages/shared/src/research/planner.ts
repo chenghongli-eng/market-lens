@@ -1,4 +1,4 @@
-import type { CapabilityRegistry, StrategyId } from '@finagent/core';
+import type { CapabilityRegistry, StrategyId } from '@marketlens/core';
 import { strategyCapabilityIds } from '../strategies/planner.ts';
 
 /**

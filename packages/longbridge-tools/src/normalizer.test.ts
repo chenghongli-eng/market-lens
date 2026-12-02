@@ -9,7 +9,7 @@ import {
 import { parsePortfolioResponse } from './parser.ts';
 import { LongBridgeError } from './errors.ts';
 import { fixturePath, loadFixture, loadFixtureText } from './testing/load-fixture.ts';
-import type { Holding, PortfolioSnapshot } from '@finagent/core';
+import type { Holding, PortfolioSnapshot } from '@marketlens/core';
 
 // ── UI-visible invariants (spec §15, §17) ─────────────────────────────────
 

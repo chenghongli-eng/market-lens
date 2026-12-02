@@ -17,7 +17,7 @@ import {
   type ProviderProvenance,
   type Quote,
   type StaticInfo,
-} from '@finagent/core';
+} from '@marketlens/core';
 import type {
   CalendarEvent,
   CapitalFlow,
@@ -28,12 +28,12 @@ import type {
   InstitutionRating,
   MarketTemperature,
   TradeTick,
-} from '@finagent/core/market-data';
+} from '@marketlens/core/market-data';
 import type {
   GetCalendarEventsOptions,
   GetCashFlowOptions,
   GetKlineOptions,
-} from '@finagent/longbridge-tools';
+} from '@marketlens/longbridge-tools';
 import { attachResolvedInstrument, type InstrumentQueryResolver } from './instrument.ts';
 import type { CapabilityFetchResult } from '../capabilities/fetchers.ts';
 
@@ -60,7 +60,7 @@ export class ProviderFetchError extends Error {
 /**
  * Fetcher surface produced by `createRouterFetchers`. Structurally the
  * post-migration `CapabilityFetchers` contract (portfolio methods carry the
- * neutral `@finagent/core` account shapes). Raw methods erase routing for
+ * neutral `@marketlens/core` account shapes). Raw methods erase routing for
  * data-only consumers; matching `*Result` companions retain provenance for
  * traceable capabilities.
  */

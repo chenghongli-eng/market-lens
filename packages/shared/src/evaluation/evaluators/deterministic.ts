@@ -17,7 +17,7 @@ import {
   type EvaluationMetricId,
   type EvaluationScore,
   type ToolCallRecord,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { fullCapabilities } from '../../capabilities/index.ts';
 import type { EvaluationContext, EvaluatorDefinition, EvaluatorRegistry } from '../evaluator.ts';
 

@@ -3,7 +3,7 @@ import type {
   CapabilityRegistry,
   SkillCapabilityRequirements,
   SkillReadiness,
-} from '@finagent/core';
+} from '@marketlens/core';
 
 /**
  * Pure readiness computation: how completely a skill's declared capability

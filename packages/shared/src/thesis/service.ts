@@ -6,7 +6,7 @@ import type {
   ThesisImpact,
   ThesisImpactEvaluator,
   ThesisImpactInput,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { CapabilityExecutor, type RunAllSpec, type RunOutcome } from '../capabilities/executor.ts';
 import { createCodeError } from '../agent/errors.ts';
 import type { ThesisImpactRepository, ThesisRepository } from './repository.ts';

@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, expect, it } from 'bun:test'
 import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import type { AutomationRule } from '@finagent/core'
-import { createSyncI18n } from '@finagent/i18n'
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client'
+import type { AutomationRule } from '@marketlens/core'
+import { createSyncI18n } from '@marketlens/i18n'
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client'
 import { installHappyDom } from '../../test/setupHappyDom'
 import { withI18n } from '../../test/i18n'
 import { AutomationRulesView } from './AutomationRulesView'
@@ -26,7 +26,7 @@ const RULE: AutomationRule = {
   createdAt: 1_700_000_000_000,
 }
 
-function clientWithRules(): FinagentClient {
+function clientWithRules(): MarketLensClient {
   return {
     ...fallbackClient,
     automation: {
@@ -37,7 +37,7 @@ function clientWithRules(): FinagentClient {
       listRuns: async () => ({ ok: true, data: [] }),
       buildBrief: async () => ({ ok: false, error: { code: 'NONE', message: 'missing' } }),
     },
-  } as unknown as FinagentClient
+  } as unknown as MarketLensClient
 }
 
 async function flushAsync(rounds = 5): Promise<void> {
@@ -69,9 +69,9 @@ it('renders the status filter "all" option from the shared locale key', async ()
   await act(async () => {
     root.render(
       withI18n(
-        <FinagentClientProvider client={clientWithRules()}>
+        <MarketLensClientProvider client={clientWithRules()}>
           <AutomationRulesView />
-        </FinagentClientProvider>,
+        </MarketLensClientProvider>,
         'zh-CN'
       )
     )

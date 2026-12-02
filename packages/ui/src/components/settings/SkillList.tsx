@@ -1,5 +1,5 @@
 import React from 'react';
-import type { SkillReadiness } from '@finagent/core';
+import type { SkillReadiness } from '@marketlens/core';
 import type { SkillListItem } from '../../client';
 import { getSkillReadiness } from '../../atoms/skillReadinessAtoms';
 import { SkillRow } from './SkillRow';

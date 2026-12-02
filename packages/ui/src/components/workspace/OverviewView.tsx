@@ -8,7 +8,7 @@ import type {
   StaticInfo,
   Holding,
   PortfolioSnapshot,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { activeSymbolAtom } from '../../atoms';
 import {
   currencyForSymbol,
@@ -17,7 +17,7 @@ import {
   formatQuantity,
   formatSignedMoney,
 } from '../../lib/money';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 
 const DASH = '\u2014';
 
@@ -64,7 +64,7 @@ const Metric: React.FC<MetricProps> = ({ label, value, color, mono = true }) => 
 
 export const OverviewView: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const symbol = useAtomValue(activeSymbolAtom);
 
   const [quote, setQuote] = useState<Quote | null>(null);

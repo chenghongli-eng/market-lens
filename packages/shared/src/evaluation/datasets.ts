@@ -3,7 +3,7 @@
 // The embedded benchmark ships with the app; user datasets load from the
 // evaluation datasets directory. Datasets are versioned; changing a case
 // means a new version, never silent mutation (§25).
-import type { EvaluationDataset } from '@finagent/core';
+import type { EvaluationDataset } from '@marketlens/core';
 import type { JsonFileStore } from '../storage/json-file-store.ts';
 
 export interface DatasetCatalog {

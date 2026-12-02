@@ -1,5 +1,5 @@
-import type { SupportedLocale } from '@finagent/i18n'
-import { formatCompactNumber, formatNumber, formatPercent } from '@finagent/i18n'
+import type { SupportedLocale } from '@marketlens/i18n'
+import { formatCompactNumber, formatNumber, formatPercent } from '@marketlens/i18n'
 
 /**
  * Screening metric presentation layer (spec §11–16).

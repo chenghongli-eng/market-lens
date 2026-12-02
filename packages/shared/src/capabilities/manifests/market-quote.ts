@@ -3,11 +3,11 @@ import {
   DEFAULT_INSTRUMENT_CATALOG,
   InstrumentResolver,
   readInstrumentId,
-} from '@finagent/core';
+} from '@marketlens/core';
 import type {
   FinanceCapability,
   Quote,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { defineCapability } from '../define.ts';
 import { normalizeSymbol } from '../validate.ts';
 import type { CapabilityFetchers } from '../fetchers.ts';

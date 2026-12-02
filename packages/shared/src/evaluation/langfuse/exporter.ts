@@ -1,21 +1,21 @@
-// Convert Folio Agent / Deep Research snapshots into a Langfuse ingestion batch.
+// Convert MarketLens Agent / Deep Research snapshots into a Langfuse ingestion batch.
 //
-// One Folio run → one Langfuse trace with child spans for retrieval/tools and
+// One MarketLens run → one Langfuse trace with child spans for retrieval/tools and
 // a generation for synthesis. This is the unified tracing boundary: callers
 // never import Langfuse-specific event types.
-import type { PrivacyLevel, ResearchReport, ToolCallRecord } from '@finagent/core';
+import type { PrivacyLevel, ResearchReport, ToolCallRecord } from '@marketlens/core';
 import { EvaluationRedactor } from '../redactor.ts';
 import {
   LANGFUSE_TRACE_NAME_AGENT,
   LANGFUSE_TRACE_NAME_RESEARCH,
   langfuseMetadataRecord,
   langfuseTags,
-  type FolioLangfuseMetadata,
+  type MarketLensLangfuseMetadata,
 } from './metadata.ts';
 import { isoFromEpoch, newEventId, type LangfuseIngestionEvent } from './protocol.ts';
 
 export interface AgentRunTraceSnapshot {
-  folioRunId: string;
+  marketlensRunId: string;
   sessionId?: string;
   threadId?: string;
   startedAt: number;
@@ -27,7 +27,7 @@ export interface AgentRunTraceSnapshot {
   model?: string;
   provider?: string;
   usage?: { input?: number; output?: number; total?: number };
-  metadata: FolioLangfuseMetadata;
+  metadata: MarketLensLangfuseMetadata;
 }
 
 export interface ResearchCapabilitySpan {
@@ -41,7 +41,7 @@ export interface ResearchCapabilitySpan {
 }
 
 export interface ResearchRunTraceSnapshot {
-  folioRunId: string;
+  marketlensRunId: string;
   startedAt: number;
   completedAt: number;
   symbol: string;
@@ -52,7 +52,7 @@ export interface ResearchRunTraceSnapshot {
   error?: string;
   model?: string;
   provider?: string;
-  metadata: FolioLangfuseMetadata;
+  metadata: MarketLensLangfuseMetadata;
 }
 
 export interface BuiltTraceBatch {
@@ -65,7 +65,7 @@ export function buildAgentTraceBatch(
   privacyLevel: PrivacyLevel = 'standard'
 ): BuiltTraceBatch {
   const redactor = new EvaluationRedactor(privacyLevel);
-  const traceId = snapshot.folioRunId.startsWith('lf-') ? snapshot.folioRunId : snapshot.folioRunId;
+  const traceId = snapshot.marketlensRunId.startsWith('lf-') ? snapshot.marketlensRunId : snapshot.marketlensRunId;
   const events: LangfuseIngestionEvent[] = [];
   const started = isoFromEpoch(snapshot.startedAt);
   const ended = isoFromEpoch(snapshot.completedAt);
@@ -155,7 +155,7 @@ export function buildResearchTraceBatch(
   privacyLevel: PrivacyLevel = 'standard'
 ): BuiltTraceBatch {
   const redactor = new EvaluationRedactor(privacyLevel);
-  const traceId = snapshot.folioRunId;
+  const traceId = snapshot.marketlensRunId;
   const events: LangfuseIngestionEvent[] = [];
   const started = isoFromEpoch(snapshot.startedAt);
   const ended = isoFromEpoch(snapshot.completedAt);
@@ -229,7 +229,7 @@ export function buildResearchTraceBatch(
       name: 'research.synthesis',
       startTime: isoFromEpoch(synthStart),
       endTime: ended,
-      model: snapshot.model ?? 'folio-synthesizer',
+      model: snapshot.model ?? 'marketlens-synthesizer',
       input: payload(privacyLevel, {
         symbol: snapshot.symbol,
         capabilities: snapshot.capabilities.map((item) => item.capabilityId),

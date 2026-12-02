@@ -1,4 +1,4 @@
-import type { HeatmapSourceSnapshot } from '@finagent/core';
+import type { HeatmapSourceSnapshot } from '@marketlens/core';
 import type { PortfolioView } from '../../atoms/portfolioAtoms';
 
 function revisionOf(value: unknown): string {

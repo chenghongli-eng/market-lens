@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
-import type { Comparison } from '@finagent/core';
+import type { Comparison } from '@marketlens/core';
 import {
   DEFAULT_COMPARE_VIEW_SETTINGS,
   type CompareViewSettings,

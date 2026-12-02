@@ -75,17 +75,17 @@ function drain(iterable: AsyncIterable<unknown>): Promise<unknown[]> {
 }
 
 describe('PiRuntimeAdapter retry-once isolation (V8.1 §37)', () => {
-  it('retries once with the Finagent core extension when an optional extension fails to load', async () => {
+  it('retries once with the MarketLens core extension when an optional extension fails to load', async () => {
     const rpc = new FakeRpcClient();
     const adapter = new PiRuntimeAdapter({ rpcClient: rpc as never });
-    adapter.setExtensions(['.pi/extensions/finagent/index.ts', '.pi/extensions/langsmith/index.ts']);
+    adapter.setExtensions(['.pi/extensions/marketlens/index.ts', '.pi/extensions/langsmith/index.ts']);
 
     const events = await drain(adapter.run({ sessionId: 'a', runId: 'r1', content: 'hi' }));
 
     // Compatible terminal, retried core-only.
     expect(rpc.extensionCalls).toEqual([
-      ['.pi/extensions/finagent/index.ts', '.pi/extensions/langsmith/index.ts'],
-      ['.pi/extensions/finagent/index.ts'],
+      ['.pi/extensions/marketlens/index.ts', '.pi/extensions/langsmith/index.ts'],
+      ['.pi/extensions/marketlens/index.ts'],
     ]);
     expect(adapter.isObservabilityDegraded()).toBe(true);
     // No spurious run_failed was emitted for the suppressed first attempt.
@@ -95,12 +95,12 @@ describe('PiRuntimeAdapter retry-once isolation (V8.1 §37)', () => {
   it('does not degrade when only the core extension is configured', async () => {
     const rpc = new FakeRpcClient();
     const adapter = new PiRuntimeAdapter({ rpcClient: rpc as never });
-    adapter.setExtensions(['.pi/extensions/finagent/index.ts']);
+    adapter.setExtensions(['.pi/extensions/marketlens/index.ts']);
 
     await drain(adapter.run({ sessionId: 'a', runId: 'r2', content: 'hi' }));
 
     // Core-only: nothing to degrade to, so no retry — single extension commit.
-    expect(rpc.extensionCalls).toEqual([['.pi/extensions/finagent/index.ts']]);
+    expect(rpc.extensionCalls).toEqual([['.pi/extensions/marketlens/index.ts']]);
     expect(adapter.isObservabilityDegraded()).toBe(false);
   });
 
@@ -108,13 +108,13 @@ describe('PiRuntimeAdapter retry-once isolation (V8.1 §37)', () => {
     const rpc = new FakeRpcClient();
     rpc.stderr = 'Some other stderr with no extension markers.';
     const adapter = new PiRuntimeAdapter({ rpcClient: rpc as never });
-    adapter.setExtensions(['.pi/extensions/finagent/index.ts', '.pi/extensions/langsmith/index.ts']);
+    adapter.setExtensions(['.pi/extensions/marketlens/index.ts', '.pi/extensions/langsmith/index.ts']);
 
     const events = await drain(adapter.run({ sessionId: 'a', runId: 'r3', content: 'hi' }));
 
     // No matching signature → no retry, terminal run_failed is emitted.
     expect(rpc.extensionCalls).toEqual([
-      ['.pi/extensions/finagent/index.ts', '.pi/extensions/langsmith/index.ts'],
+      ['.pi/extensions/marketlens/index.ts', '.pi/extensions/langsmith/index.ts'],
     ]);
     expect(adapter.isObservabilityDegraded()).toBe(false);
     expect(events.some((e) => (e as { type?: string }).type === 'run_failed')).toBe(true);

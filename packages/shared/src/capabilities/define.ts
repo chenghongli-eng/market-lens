@@ -9,7 +9,7 @@ import {
   type CapabilityRiskLevel,
   type FinanceCapability,
   type ProviderProvenance,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { validateInput } from './validate.ts';
 
 /** Everything a manifest declares to become a `FinanceCapability`. */

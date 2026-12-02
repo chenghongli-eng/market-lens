@@ -54,10 +54,10 @@ const server = await createServer({
       'react/jsx-dev-runtime': join(electronModules, 'react/jsx-dev-runtime.js'),
       'react-dom': join(electronModules, 'react-dom'),
       'react-dom/client': join(electronModules, 'react-dom/client.js'),
-      '@finagent/ui': join(repo, 'packages/ui/src'),
-      '@finagent/core': join(repo, 'packages/core/src'),
-      '@finagent/shared': join(repo, 'packages/shared/src'),
-      '@finagent/i18n': join(repo, 'packages/i18n/src'),
+      '@marketlens/ui': join(repo, 'packages/ui/src'),
+      '@marketlens/core': join(repo, 'packages/core/src'),
+      '@marketlens/shared': join(repo, 'packages/shared/src'),
+      '@marketlens/i18n': join(repo, 'packages/i18n/src'),
     },
     dedupe: ['react', 'react-dom'],
   },
@@ -69,7 +69,7 @@ const server = await createServer({
   },
   optimizeDeps: {
     include: ['react', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'react-dom', 'react-dom/client'],
-    exclude: ['@finagent/*'],
+    exclude: ['@marketlens/*'],
   },
 });
 await server.listen();

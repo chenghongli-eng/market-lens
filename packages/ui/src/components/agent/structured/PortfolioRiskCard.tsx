@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Holding, PortfolioSnapshot } from '@finagent/core';
+import type { Holding, PortfolioSnapshot } from '@marketlens/core';
 import { MetricGrid } from './MetricGrid';
 import { formatMoney } from '../../../lib/money';
 

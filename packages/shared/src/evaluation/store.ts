@@ -8,13 +8,13 @@ import type {
   EvaluationRun,
   EvaluationSettings,
   TraceReference,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { readFileSync } from 'node:fs';
 import type { JsonFileStore } from '../storage/json-file-store.ts';
 import { DEFAULT_EVALUATION_SETTINGS, sanitizeSettings } from './settings.ts';
 
 export interface TraceLinkRecord {
-  /** Folio run id. */
+  /** MarketLens run id. */
   runId: string;
   traceRef: TraceReference;
   recordedAt: number;

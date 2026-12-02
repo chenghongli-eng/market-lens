@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'bun:test';
-import { createCapabilityTools as buildCapabilityTools, fullCapabilities } from '@finagent/shared/capabilities';
+import { createCapabilityTools as buildCapabilityTools, fullCapabilities } from '@marketlens/shared/capabilities';
 import { createCapabilityTools, readPrivacyLevelEnv, wrapToolsWithPrivacy, type Tool } from './index.ts';
 
 const PORTFOLIO_TEXT = 'Portfolio overview\n\nDATA: {"holdings":[{"symbol":"AAPL","qty":10}],"cash":123456.78}';
@@ -29,28 +29,28 @@ function stubQuoteTool(): Tool {
   };
 }
 
-const SAVED_ENV = process.env.FINAGENT_PRIVACY_LEVEL;
+const SAVED_ENV = process.env.MARKETLENS_PRIVACY_LEVEL;
 
 afterEach(() => {
-  if (SAVED_ENV === undefined) delete process.env.FINAGENT_PRIVACY_LEVEL;
-  else process.env.FINAGENT_PRIVACY_LEVEL = SAVED_ENV;
+  if (SAVED_ENV === undefined) delete process.env.MARKETLENS_PRIVACY_LEVEL;
+  else process.env.MARKETLENS_PRIVACY_LEVEL = SAVED_ENV;
 });
 
 describe('readPrivacyLevelEnv', () => {
-  it('reads minimal/standard/full from FINAGENT_PRIVACY_LEVEL', () => {
-    expect(readPrivacyLevelEnv({ FINAGENT_PRIVACY_LEVEL: 'minimal' })).toBe('minimal');
-    expect(readPrivacyLevelEnv({ FINAGENT_PRIVACY_LEVEL: 'standard' })).toBe('standard');
-    expect(readPrivacyLevelEnv({ FINAGENT_PRIVACY_LEVEL: 'full' })).toBe('full');
+  it('reads minimal/standard/full from MARKETLENS_PRIVACY_LEVEL', () => {
+    expect(readPrivacyLevelEnv({ MARKETLENS_PRIVACY_LEVEL: 'minimal' })).toBe('minimal');
+    expect(readPrivacyLevelEnv({ MARKETLENS_PRIVACY_LEVEL: 'standard' })).toBe('standard');
+    expect(readPrivacyLevelEnv({ MARKETLENS_PRIVACY_LEVEL: 'full' })).toBe('full');
   });
 
   it('trims and lowercases the value', () => {
-    expect(readPrivacyLevelEnv({ FINAGENT_PRIVACY_LEVEL: '  FULL  ' })).toBe('full');
+    expect(readPrivacyLevelEnv({ MARKETLENS_PRIVACY_LEVEL: '  FULL  ' })).toBe('full');
   });
 
   it('returns undefined when unset, empty, or unknown', () => {
     expect(readPrivacyLevelEnv({})).toBeUndefined();
-    expect(readPrivacyLevelEnv({ FINAGENT_PRIVACY_LEVEL: '' })).toBeUndefined();
-    expect(readPrivacyLevelEnv({ FINAGENT_PRIVACY_LEVEL: 'maximum' })).toBeUndefined();
+    expect(readPrivacyLevelEnv({ MARKETLENS_PRIVACY_LEVEL: '' })).toBeUndefined();
+    expect(readPrivacyLevelEnv({ MARKETLENS_PRIVACY_LEVEL: 'maximum' })).toBeUndefined();
   });
 });
 
@@ -59,7 +59,7 @@ describe('wrapToolsWithPrivacy', () => {
     const tools = wrapToolsWithPrivacy([stubPortfolioTool(), stubQuoteTool()], 'standard');
     const portfolioOut = await tools[0].execute('c1', {}, new AbortController().signal);
     expect(portfolioOut.content[0].text).toContain('Portfolio overview');
-    expect(portfolioOut.content[0].text).toContain('[Finagent privacy level standard: portfolio details redacted]');
+    expect(portfolioOut.content[0].text).toContain('[MarketLens privacy level standard: portfolio details redacted]');
     expect(portfolioOut.content[0].text).not.toContain('AAPL');
     expect(portfolioOut.content[0].text).not.toContain('123456');
     expect(portfolioOut.content[0].text).not.toContain('DATA:');
@@ -68,7 +68,7 @@ describe('wrapToolsWithPrivacy', () => {
   it('redacts portfolio DATA at minimal the same way', async () => {
     const tools = wrapToolsWithPrivacy([stubPortfolioTool()], 'minimal');
     const out = await tools[0].execute('c1', {}, new AbortController().signal);
-    expect(out.content[0].text).toContain('[Finagent privacy level minimal: portfolio details redacted]');
+    expect(out.content[0].text).toContain('[MarketLens privacy level minimal: portfolio details redacted]');
     expect(out.content[0].text).not.toContain('AAPL');
     expect(out.content[0].text).not.toContain('DATA:');
   });
@@ -119,29 +119,29 @@ function portfolioExecute(env: NodeJS.ProcessEnv): Tool['execute'] {
 }
 
 describe('createCapabilityTools env wiring', () => {
-  // createCapabilityTools(env) reads FINAGENT_PRIVACY_LEVEL from the given
+  // createCapabilityTools(env) reads MARKETLENS_PRIVACY_LEVEL from the given
   // env per call, so each variant is testable without re-importing the
   // module (cache-busted dynamic imports corrupt bun's module registry in
   // parallel test workers — see V7 integration notes).
 
-  it('wraps portfolio tools when FINAGENT_PRIVACY_LEVEL=standard or minimal', () => {
-    expect(portfolioExecute({ FINAGENT_PRIVACY_LEVEL: 'standard' }).toString()).toContain(
+  it('wraps portfolio tools when MARKETLENS_PRIVACY_LEVEL=standard or minimal', () => {
+    expect(portfolioExecute({ MARKETLENS_PRIVACY_LEVEL: 'standard' }).toString()).toContain(
       'portfolio details redacted'
     );
-    expect(portfolioExecute({ FINAGENT_PRIVACY_LEVEL: 'minimal' }).toString()).toContain(
+    expect(portfolioExecute({ MARKETLENS_PRIVACY_LEVEL: 'minimal' }).toString()).toContain(
       'portfolio details redacted'
     );
   });
 
-  it('does not wrap when FINAGENT_PRIVACY_LEVEL is unset', () => {
+  it('does not wrap when MARKETLENS_PRIVACY_LEVEL is unset', () => {
     expect(portfolioExecute({}).toString()).not.toContain('portfolio details redacted');
   });
 
   it('does not wrap when the level is unknown or full', () => {
-    expect(portfolioExecute({ FINAGENT_PRIVACY_LEVEL: 'bogus' }).toString()).not.toContain(
+    expect(portfolioExecute({ MARKETLENS_PRIVACY_LEVEL: 'bogus' }).toString()).not.toContain(
       'portfolio details redacted'
     );
-    expect(portfolioExecute({ FINAGENT_PRIVACY_LEVEL: 'full' }).toString()).not.toContain(
+    expect(portfolioExecute({ MARKETLENS_PRIVACY_LEVEL: 'full' }).toString()).not.toContain(
       'portfolio details redacted'
     );
   });

@@ -1,4 +1,4 @@
-import type { ResearchReport } from '@finagent/core'
+import type { ResearchReport } from '@marketlens/core'
 
 /**
  * Deterministic ResearchReport fixture for export tests. Fixed timestamp so

@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { AppPreferencesSnapshot } from '@finagent/core';
-import { fallbackClient, FinagentClientProvider, type EvaluationChannel, type FinagentClient } from '../../client';
+import type { AppPreferencesSnapshot } from '@marketlens/core';
+import { fallbackClient, MarketLensClientProvider, type EvaluationChannel, type MarketLensClient } from '../../client';
 import { I18nProvider } from '../../i18n/I18nProvider';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { EvaluationCenter } from './EvaluationCenter';
@@ -25,9 +25,9 @@ async function render(element: React.ReactElement) {
   const root = createRoot(container);
   await act(async () => {
     root.render(
-      <FinagentClientProvider client={fallbackClient}>
+      <MarketLensClientProvider client={fallbackClient}>
         <I18nProvider>{element}</I18nProvider>
-      </FinagentClientProvider>
+      </MarketLensClientProvider>
     );
   });
   return { container, root };
@@ -71,7 +71,7 @@ describe('EvaluationSettingsTab', () => {
   });
 
   it('renders the Langfuse connection card when evaluation settings load', async () => {
-    const client: FinagentClient = {
+    const client: MarketLensClient = {
       ...fallbackClient,
       evaluation: {
         ...fallbackClient.evaluation,
@@ -80,7 +80,7 @@ describe('EvaluationSettingsTab', () => {
           data: {
             settings: {
               tracingEnabled: false,
-              langsmithProject: 'folio-agent',
+              langsmithProject: 'marketlens-agent',
               langsmithEndpoint: '',
               langfuseTracingEnabled: true,
               langfuseHost: 'https://cloud.langfuse.com',
@@ -101,13 +101,13 @@ describe('EvaluationSettingsTab', () => {
     const root = createRoot(container);
     await act(async () => {
       root.render(
-        <FinagentClientProvider client={client}>
+        <MarketLensClientProvider client={client}>
           <I18nProvider>
             <TooltipProvider>
               <EvaluationSettingsTab />
             </TooltipProvider>
           </I18nProvider>
-        </FinagentClientProvider>
+        </MarketLensClientProvider>
       );
     });
     await act(async () => {});
@@ -118,7 +118,7 @@ describe('EvaluationSettingsTab', () => {
   });
 
   it('renders the Langfuse empty state when keys are not configured', async () => {
-    const client: FinagentClient = {
+    const client: MarketLensClient = {
       ...fallbackClient,
       evaluation: {
         ...fallbackClient.evaluation,
@@ -127,7 +127,7 @@ describe('EvaluationSettingsTab', () => {
           data: {
             settings: {
               tracingEnabled: false,
-              langsmithProject: 'folio-agent',
+              langsmithProject: 'marketlens-agent',
               langsmithEndpoint: '',
               langfuseTracingEnabled: false,
               langfuseHost: '',
@@ -148,13 +148,13 @@ describe('EvaluationSettingsTab', () => {
     const root = createRoot(container);
     await act(async () => {
       root.render(
-        <FinagentClientProvider client={client}>
+        <MarketLensClientProvider client={client}>
           <I18nProvider>
             <TooltipProvider>
               <EvaluationSettingsTab />
             </TooltipProvider>
           </I18nProvider>
-        </FinagentClientProvider>
+        </MarketLensClientProvider>
       );
     });
     await act(async () => {});
@@ -166,7 +166,7 @@ describe('EvaluationSettingsTab', () => {
 
 /**
  * Settings → Evaluation showed `result.error.message` verbatim, i.e. the
- * English text carried in the IPC envelope, even though `@finagent/i18n`
+ * English text carried in the IPC envelope, even though `@marketlens/i18n`
  * already registers localised copy for the same *stable* `ApiError.code`
  * (error-messages.ts `ERROR_CODE_TO_KEY` → the `errors.*` namespace). A zh-CN
  * user therefore got English on every failure of this page.
@@ -174,7 +174,7 @@ describe('EvaluationSettingsTab', () => {
  * The resolution order these cases pin: registered code → localised copy;
  * unregistered code → the raw sanitized message is kept (never dropped).
  */
-function zhClientFailingSettings(code: string, message: string): FinagentClient {
+function zhClientFailingSettings(code: string, message: string): MarketLensClient {
   const snapshot = {
     preference: 'zh-CN',
     systemLocale: 'zh-CN',
@@ -199,13 +199,13 @@ async function renderFailingSettings(code: string, message: string) {
   const root = createRoot(container);
   await act(async () => {
     root.render(
-      <FinagentClientProvider client={zhClientFailingSettings(code, message)}>
+      <MarketLensClientProvider client={zhClientFailingSettings(code, message)}>
         <I18nProvider>
           <TooltipProvider>
             <EvaluationSettingsTab />
           </TooltipProvider>
         </I18nProvider>
-      </FinagentClientProvider>
+      </MarketLensClientProvider>
     );
   });
   for (let i = 0; i < 3; i += 1) {

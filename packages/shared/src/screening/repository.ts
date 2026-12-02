@@ -1,4 +1,4 @@
-import type { ScreeningRun } from '@finagent/core'
+import type { ScreeningRun } from '@marketlens/core'
 import type { JsonFileStore } from '../storage/json-file-store.ts'
 
 /**

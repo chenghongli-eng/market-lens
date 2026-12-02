@@ -3,7 +3,7 @@ import type {
   ThesisImpactEvaluator,
   ThesisImpactInput,
   ThesisImpactKind,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { isRecord, toFiniteNumber } from '../guards.ts';
 
 /**

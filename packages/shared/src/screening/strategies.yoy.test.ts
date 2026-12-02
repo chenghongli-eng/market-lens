@@ -2,7 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, spyOn } from 'bun:test';
-import type { FinancialReport } from '@finagent/core';
+import type { FinancialReport } from '@marketlens/core';
 import { defaultCapabilityFetchers } from '../capabilities/fetchers.ts';
 import { createCompanyFinancialsCapability } from '../capabilities/manifests/phase-two.ts';
 import { createCapabilityRegistry } from '../capabilities/registry.ts';
@@ -68,7 +68,7 @@ describe('screening revenue growth requires reported YoY', () => {
   });
 
   it('does not persist a false YoY candidate through the actual Massive mapper and capability', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'folio-screening-yoy-'));
+    const root = await mkdtemp(join(tmpdir(), 'marketlens-screening-yoy-'));
     const calls: string[] = [];
     // Real Massive quarterly response shape; HTTP alone is replaced. The
     // production mapper, financials capability, executor and repository run.

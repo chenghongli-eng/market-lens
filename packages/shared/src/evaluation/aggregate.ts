@@ -27,8 +27,8 @@ import type {
   FailureModeCount,
   MetricAggregate,
   RegressionResult,
-} from '@finagent/core';
-import { EVALUATION_METRICS, isRuntimeInfraCode } from '@finagent/core';
+} from '@marketlens/core';
+import { EVALUATION_METRICS, isRuntimeInfraCode } from '@marketlens/core';
 
 type FailureModeDisposition = 'fail' | 'partial' | 'not-applicable';
 

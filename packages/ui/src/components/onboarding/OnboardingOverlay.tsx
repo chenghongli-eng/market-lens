@@ -1,14 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useAtom, useSetAtom } from 'jotai';
 import { llmStateAtom, onboardingCompletedAtom } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import { loadConnections } from '../../client/connections';
 import { shouldShowOnboarding } from './wizardState';
 import { OnboardingWizard } from './OnboardingWizard';
 
 /**
  * First-run detection + full-screen overlay (spec §27). Mount this once at the
- * app root (inside the FinagentClientProvider); the Lead wires the exact mount
+ * app root (inside the MarketLensClientProvider); the Lead wires the exact mount
  * point in AppShell/App. It self-hides once onboarding is completed/skipped.
  *
  * Completion persists in the main process (userData/onboarding.json) so a
@@ -17,7 +17,7 @@ import { OnboardingWizard } from './OnboardingWizard';
  * and dev fallback; the main-process value is authoritative when present.
  */
 export const OnboardingOverlay: React.FC = () => {
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [completed, setCompleted] = useAtom(onboardingCompletedAtom);
   const [llmState] = useAtom(llmStateAtom);
   const [providerConnected, setProviderConnected] = useState(false);

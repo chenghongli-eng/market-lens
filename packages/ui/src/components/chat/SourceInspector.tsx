@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { FinancialEvidenceEnvelope, Message } from '@finagent/core';
+import type { FinancialEvidenceEnvelope, Message } from '@marketlens/core';
 import { AlertTriangle, Check, ChevronDown } from 'lucide-react';
 import { Dialog } from '../primitives/Dialog';
 import { DataFreshness } from '../primitives/DataFreshness';

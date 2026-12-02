@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import type { Kline, PortfolioSnapshot, Quote } from '@finagent/core';
-import { LocalFinanceAgentBackend } from './local-finance-agent-backend.ts';
+import type { Kline, PortfolioSnapshot, Quote } from '@marketlens/core';
+import { LocalFinanceAgentBackend } from './local-market-lens-backend.ts';
 import { MarketDataService } from './market-data-service.ts';
 import { routeFinanceIntent } from './intent-router.ts';
 

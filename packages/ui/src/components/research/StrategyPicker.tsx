@@ -1,12 +1,12 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import * as RadioGroup from '@radix-ui/react-radio-group';
-import type { StrategyId } from '@finagent/core';
+import type { StrategyId } from '@marketlens/core';
 
 /**
  * Renderer-facing mirror of the V5 research strategy presets
  * (packages/shared/src/strategies/presets.ts). Kept local, like the other
- * renderer mirrors, so the UI never imports @finagent/shared (node/executor
+ * renderer mirrors, so the UI never imports @marketlens/shared (node/executor
  * code). Ids are validated main-side — the research:start handler rejects
  * unknown strategy ids, and the service throws RESEARCH_STRATEGY_INVALID.
  *
@@ -79,8 +79,8 @@ export interface StrategyPickerProps {
 export const StrategyPicker: React.FC<StrategyPickerProps> = ({ value, onChange, recommendedId }) => {
   const { t } = useTranslation();
   return (
-    <div className="mb-3 folio-pilot-strategy-picker" data-testid="strategy-picker">
-      <div className="folio-pilot-eyebrow mb-1.5">
+    <div className="mb-3 marketlens-pilot-strategy-picker" data-testid="strategy-picker">
+      <div className="marketlens-pilot-eyebrow mb-1.5">
         {t('research.researchStrategy')}
       </div>
       <RadioGroup.Root

@@ -1,6 +1,6 @@
 /**
  * PortfolioNormalizer — maps raw `longbridge` CLI JSON into the provider-neutral
- * account domain (`@finagent/core` `account.ts`). This is the single place that
+ * account domain (`@marketlens/core` `account.ts`). This is the single place that
  * knows the vendor's wire shape for portfolio data; everything downstream
  * (fetchers, capabilities, risk service, UI) consumes ONLY the neutral shapes.
  *
@@ -20,7 +20,7 @@ import type {
   PortfolioAccount,
   PortfolioFailure,
   PortfolioSnapshot,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { isLongBridgeError } from './errors.ts';
 
 // ── Raw wire shapes (real `longbridge --format json` output) ───────────────

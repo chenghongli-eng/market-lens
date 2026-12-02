@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAtom, useSetAtom } from 'jotai';
-import { LOCALE_LABELS, type LocalePreference } from '@finagent/i18n';
+import { LOCALE_LABELS, type LocalePreference } from '@marketlens/i18n';
 import { acceptDisclaimersAtom, disclaimersAcceptedAtom } from '../../atoms';
 import { DISCLAIMERS } from './disclaimers';
 import { useI18n } from '../../i18n/I18nProvider';

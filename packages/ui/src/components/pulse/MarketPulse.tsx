@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react'
 import { useAtomValue, useSetAtom } from 'jotai'
 import { useTranslation } from 'react-i18next'
-import type { ScreeningCandidate } from '@finagent/core'
+import type { ScreeningCandidate } from '@marketlens/core'
 import { loadPulseAtom, pulseCacheAtom } from '../../atoms/pulseAtoms'
-import { useFinagentClient } from '../../client'
+import { useMarketLensClient } from '../../client'
 import {
   partitionPulseMovers,
   toFiniteNumber,
@@ -19,7 +19,7 @@ const DASH = '\u2014'
 
 /**
  * Market Pulse card for the Today dashboard (spec §51–52). Standalone: no
- * props, self-loads via its own atoms (`pulseAtoms` × `useFinagentClient`).
+ * props, self-loads via its own atoms (`pulseAtoms` × `useMarketLensClient`).
  *
  * Every number is REAL capability data produced by the main-process
  * `PulseService`; when a section has nothing, it renders an honest empty
@@ -146,7 +146,7 @@ const ImpactRow: React.FC<{ item: PulsePersonalImpactItem }> = ({ item }) => {
 
 export const MarketPulse: React.FC = () => {
   const { t } = useTranslation()
-  const client = useFinagentClient()
+  const client = useMarketLensClient()
   const { snapshot, loading, error, isDemo } = useAtomValue(pulseCacheAtom)
   const loadPulse = useSetAtom(loadPulseAtom)
 

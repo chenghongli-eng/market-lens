@@ -14,7 +14,7 @@ import {
   activeSymbolAtom,
   activeViewAtom,
 } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import { Input } from '../primitives/Input';
 import { Button } from '../primitives/Button';
 import { DataFreshness } from '../primitives/DataFreshness';
@@ -29,7 +29,7 @@ const formatPercent = (value: number): string =>
 
 export const Watchlist: React.FC<{ showHeader?: boolean }> = ({ showHeader = true }) => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const watchlist = useAtomValue(watchlistAtom);
   const addSymbol = useSetAtom(addToWatchlistAtom);
   const removeSymbol = useSetAtom(removeFromWatchlistAtom);
@@ -98,8 +98,8 @@ export const Watchlist: React.FC<{ showHeader?: boolean }> = ({ showHeader = tru
   };
 
   return (
-    <div className="folio-watchlist flex h-full flex-col">
-      <div className="folio-watchlist-header border-b mac-section-divider px-3 py-3">
+    <div className="marketlens-watchlist flex h-full flex-col">
+      <div className="marketlens-watchlist-header border-b mac-section-divider px-3 py-3">
         {showHeader && (
           <div className="mb-2 flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 px-0.5">
             <span className="text-[11px] font-semibold uppercase text-foreground/42">
@@ -136,7 +136,7 @@ export const Watchlist: React.FC<{ showHeader?: boolean }> = ({ showHeader = tru
         </div>
       </div>
 
-      <div className="folio-watchlist-list flex-1 overflow-y-auto p-1.5">
+      <div className="marketlens-watchlist-list flex-1 overflow-y-auto p-1.5">
         {watchlist.map((symbol) => (
           <WatchlistRow
             key={symbol}
@@ -177,7 +177,7 @@ const WatchlistRow: React.FC<WatchlistRowProps> = ({
   onRemove,
 }) => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const cache = useAtomValue(quoteCacheAtomFamily(symbol));
   const fetchQuote = useSetAtom(fetchQuoteAtom);
 
@@ -208,9 +208,9 @@ const WatchlistRow: React.FC<WatchlistRowProps> = ({
           onSelect();
         }
       }}
-      className={`folio-watchlist-row group relative flex cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 transition-colors ${
+      className={`marketlens-watchlist-row group relative flex cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 transition-colors ${
         active
-          ? 'folio-watchlist-row--active bg-[var(--mac-blue-soft)]'
+          ? 'marketlens-watchlist-row--active bg-[var(--mac-blue-soft)]'
           : 'hover:bg-[var(--mac-sidebar-hover)]'
       }`}
     >

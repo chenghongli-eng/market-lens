@@ -1,5 +1,5 @@
 // Langfuse EvaluationBackend + run exporter (issue #14).
-import type { PrivacyLevel, TraceReference } from '@finagent/core';
+import type { PrivacyLevel, TraceReference } from '@marketlens/core';
 import type {
   BackendStatus,
   EvaluationBackend,
@@ -135,7 +135,7 @@ export class LangfuseEvaluationBackend implements EvaluationBackend {
       batch.traceId,
       batch.events,
       snapshot.startedAt,
-      snapshot.metadata.folioSessionId,
+      snapshot.metadata.marketlensSessionId,
       snapshot.metadata.threadId,
       snapshot.metadata
     );
@@ -154,8 +154,8 @@ export class LangfuseEvaluationBackend implements EvaluationBackend {
       traceId,
       sessionId,
       threadId,
-      runId: typeof (metadata as { folioRunId?: string }).folioRunId === 'string'
-        ? (metadata as { folioRunId: string }).folioRunId
+      runId: typeof (metadata as { marketlensRunId?: string }).marketlensRunId === 'string'
+        ? (metadata as { marketlensRunId: string }).marketlensRunId
         : traceId,
       url: this.traceUrl(traceId),
     };

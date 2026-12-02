@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AllocationItem, PortfolioRiskReport, RiskSignal } from '@finagent/core';
+import type { AllocationItem, PortfolioRiskReport, RiskSignal } from '@marketlens/core';
 import { severityVisual } from '../../atoms/portfolioRiskAtoms';
-import { formatCurrency, formatPercentRatio } from '@finagent/i18n';
+import { formatCurrency, formatPercentRatio } from '@marketlens/i18n';
 
 interface PortfolioRiskPanelProps {
   report: PortfolioRiskReport;

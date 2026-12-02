@@ -1,4 +1,4 @@
-import type { AlertTriggerEvent, AutomationRun, ResearchDiff } from '@finagent/core'
+import type { AlertTriggerEvent, AutomationRun, ResearchDiff } from '@marketlens/core'
 import { MATERIAL_PRICE_MOVE_PCT } from '../research-diff/materiality.ts'
 
 /**

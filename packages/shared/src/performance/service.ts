@@ -1,4 +1,4 @@
-import type { PerformanceHorizon, SkillPerformance, StrategyPerformance } from '@finagent/core'
+import type { PerformanceHorizon, SkillPerformance, StrategyPerformance } from '@marketlens/core'
 import type { OutcomeRepository } from '../outcome/repository.ts'
 import { aggregateSkillPerformance, aggregateStrategyPerformance } from './aggregate.ts'
 

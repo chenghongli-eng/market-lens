@@ -1,4 +1,4 @@
-import type { Comparison } from '@finagent/core';
+import type { Comparison } from '@marketlens/core';
 import { unwrapIpcResult } from './unwrap';
 
 /**

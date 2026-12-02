@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { FinancialReport } from '@finagent/core';
+import type { FinancialReport } from '@marketlens/core';
 import { parseFinancialReportResponse } from '../../../longbridge-tools/src/parser.ts';
 import { loadFixtureText } from '../../../longbridge-tools/src/testing/load-fixture.ts';
 import { defaultCapabilityFetchers } from './fetchers.ts';

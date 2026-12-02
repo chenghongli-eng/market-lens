@@ -1,8 +1,8 @@
 > 本文是 [UI-SYSTEM.md](UI-SYSTEM.md) 的中文翻译；如有出入，以英文原文为准。
 
-# Folio UI 系统
+# MarketLens UI 系统
 
-Folio 是一个安静（quiet）的金融工作区：密度足以支撑实时行情工作，又足够平静，让用户的注意力始终停留在决策上。本文是渲染进程中新增 UI 工作的一份简明契约。
+MarketLens 是一个安静（quiet）的金融工作区：密度足以支撑实时行情工作，又足够平静，让用户的注意力始终停留在决策上。本文是渲染进程中新增 UI 工作的一份简明契约。
 
 ## 基础
 
@@ -86,7 +86,7 @@ node e2e/visual.mjs
 bun test
 bun run typecheck
 bun run build
-FINAGENT_AGENT_PROVIDER=local bun run test:e2e
+MARKETLENS_AGENT_PROVIDER=local bun run test:e2e
 ```
 
 在发布新页面之前，在 1440×900、1280×800 以及更大的视口下检查：溢出、被裁切的焦点环、难以阅读的弱化文字，以及侧栏/次级面板是否会在金融工作区变得不可用之前折叠。

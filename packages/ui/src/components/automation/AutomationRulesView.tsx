@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAtomValue, useSetAtom } from 'jotai'
 import { Search, SlidersHorizontal } from 'lucide-react'
-import type { AutomationRule } from '@finagent/core'
-import { useFinagentClient } from '../../client'
+import type { AutomationRule } from '@marketlens/core'
+import { useMarketLensClient } from '../../client'
 import {
   automationStateAtom,
   loadAutomationRulesAtom,
@@ -20,7 +20,7 @@ import { AUTOMATION_TYPE_KEYS } from './RuleCard'
  */
 export const AutomationRulesView: React.FC = () => {
   const { t } = useTranslation()
-  const client = useFinagentClient()
+  const client = useMarketLensClient()
   const { rules, runs, rulesLoading, error } = useAtomValue(automationStateAtom)
   const loadRules = useSetAtom(loadAutomationRulesAtom)
   const toggleRule = useSetAtom(toggleAutomationRuleAtom)

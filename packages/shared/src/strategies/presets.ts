@@ -1,4 +1,4 @@
-import type { ResearchStrategy, StrategyId } from '@finagent/core';
+import type { ResearchStrategy, StrategyId } from '@marketlens/core';
 
 /**
  * V5 research strategy presets (spec §12).
@@ -14,7 +14,7 @@ import type { ResearchStrategy, StrategyId } from '@finagent/core';
  * capability list is a subsequence of `COMPREHENSIVE_CAPABILITY_IDS`.
  *
  * Naming reality check (skill ids below are the real keys of
- * `skillCapabilityMap` in @finagent/skill-hub):
+ * `skillCapabilityMap` in @marketlens/skill-hub):
  *   - `longbridge-value-investing`  — Graham/Buffett value scores
  *   - `longbridge-fundamentals`     — financials/valuation/dividends/profile
  *   - `longbridge-earnings`         — EPS consensus, financials, ratings, news

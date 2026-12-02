@@ -1,5 +1,5 @@
 {
-  "name": "@finagent/pi-extension",
+  "name": "@marketlens/pi-extension",
   "version": "0.1.0",
   "type": "module",
   "main": "./src/index.ts",
@@ -8,7 +8,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@finagent/shared": "workspace:*",
+    "@marketlens/shared": "workspace:*",
     "@sinclair/typebox": "^0.34.0"
   },
   "devDependencies": {

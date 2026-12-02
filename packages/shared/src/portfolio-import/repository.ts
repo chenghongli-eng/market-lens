@@ -7,7 +7,7 @@
  * Only CONFIRMED drafts reach this repository; draft creation itself never
  * writes anything.
  */
-import type { Holding, ManualPortfolio } from '@finagent/core'
+import type { Holding, ManualPortfolio } from '@marketlens/core'
 import { resolve as resolvePath } from 'node:path'
 import type { JsonFileStore } from '../storage/json-file-store.ts'
 import { createPortfolioId } from './draft.ts'

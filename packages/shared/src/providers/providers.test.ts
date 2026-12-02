@@ -14,7 +14,7 @@ import type {
   PortfolioSnapshot,
   ProviderHealth,
   ProviderResult,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { ConnectionStore } from './connection.ts';
 import { BROKER_CAPABILITY_IDS, capabilityMapping } from './coverage.ts';
@@ -595,7 +595,7 @@ describe('ConnectionStore', () => {
   let store: JsonFileStore;
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'finagent-connections-'));
+    dir = await mkdtemp(join(tmpdir(), 'marketlens-connections-'));
     store = new JsonFileStore(dir);
   });
 

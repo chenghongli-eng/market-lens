@@ -2,14 +2,14 @@ import { describe, expect, it } from 'bun:test'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { ManualPortfolio } from '@finagent/core'
+import type { ManualPortfolio } from '@marketlens/core'
 import { JsonFileStore } from '../storage/json-file-store.ts'
 import { createDraft, draftHasRecognizableSymbols, draftToPortfolioInput, validateDraft } from './draft.ts'
 import { parseCsv, parsePaste } from './parsers.ts'
 import { ManualPortfolioRepository } from './repository.ts'
 
 function tempStore(): JsonFileStore {
-  return new JsonFileStore(mkdtempSync(join(tmpdir(), 'folio-manual-portfolios-')))
+  return new JsonFileStore(mkdtempSync(join(tmpdir(), 'marketlens-manual-portfolios-')))
 }
 
 const INPUT = {
@@ -22,7 +22,7 @@ const INPUT = {
 
 describe('ManualPortfolioRepository', () => {
   it('retains every simultaneous confirmed import across repository instances', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'folio-manual-portfolios-'))
+    const dir = mkdtempSync(join(tmpdir(), 'marketlens-manual-portfolios-'))
     const repositories = [
       new ManualPortfolioRepository(new JsonFileStore(dir)),
       new ManualPortfolioRepository(new JsonFileStore(dir)),
@@ -39,7 +39,7 @@ describe('ManualPortfolioRepository', () => {
   })
 
   it('retains simultaneous edits to different portfolios', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'folio-manual-portfolios-'))
+    const dir = mkdtempSync(join(tmpdir(), 'marketlens-manual-portfolios-'))
     const first = new ManualPortfolioRepository(new JsonFileStore(dir))
     const second = new ManualPortfolioRepository(new JsonFileStore(dir))
     const a = await first.create({ ...INPUT, name: 'A' })
@@ -54,7 +54,7 @@ describe('ManualPortfolioRepository', () => {
   })
 
   it('does not resurrect a deleted portfolio during a simultaneous edit', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'folio-manual-portfolios-'))
+    const dir = mkdtempSync(join(tmpdir(), 'marketlens-manual-portfolios-'))
     const first = new ManualPortfolioRepository(new JsonFileStore(dir))
     const second = new ManualPortfolioRepository(new JsonFileStore(dir))
     const a = await first.create({ ...INPUT, name: 'A' })
@@ -91,7 +91,7 @@ describe('ManualPortfolioRepository', () => {
         return super.write(file, data)
       }
     }
-    const dir = mkdtempSync(join(tmpdir(), 'folio-manual-portfolios-'))
+    const dir = mkdtempSync(join(tmpdir(), 'marketlens-manual-portfolios-'))
     const first = new ManualPortfolioRepository(new FailOnceStore(dir))
     const second = new ManualPortfolioRepository(new JsonFileStore(dir))
     const failed = first.create(INPUT).catch((error: unknown) => error)
@@ -212,7 +212,7 @@ describe('ManualPortfolioRepository', () => {
   })
 
   it('treats a corrupt file as empty and never throws', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'folio-manual-portfolios-'))
+    const dir = mkdtempSync(join(tmpdir(), 'marketlens-manual-portfolios-'))
     writeFileSync(join(dir, 'manual-portfolios.json'), 'not json{')
     const repository = new ManualPortfolioRepository(new JsonFileStore(dir))
     expect(await repository.list()).toEqual([])
@@ -228,7 +228,7 @@ describe('ManualPortfolioRepository', () => {
     ['a non-array portfolios field', '{"portfolios":{}}'],
   ] as const) {
     it(`treats ${description} as empty and allows a new portfolio to be created`, async () => {
-      const dir = mkdtempSync(join(tmpdir(), 'folio-manual-portfolios-'))
+      const dir = mkdtempSync(join(tmpdir(), 'marketlens-manual-portfolios-'))
       writeFileSync(join(dir, 'manual-portfolios.json'), contents)
       const repository = new ManualPortfolioRepository(new JsonFileStore(dir))
 

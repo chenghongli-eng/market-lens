@@ -120,7 +120,7 @@ export function createJudgeClient(options: JudgeClientOptions): JudgeClient {
 
 export interface ResolvedJudgeConfig extends JudgeClientOptions {}
 
-/** Parse FINAGENT_JUDGE_HEADERS (JSON object of string→string); invalid input is ignored. */
+/** Parse MARKETLENS_JUDGE_HEADERS (JSON object of string→string); invalid input is ignored. */
 function parseJudgeHeaders(raw: string | undefined): Record<string, string> | undefined {
   if (!raw) return undefined;
   try {
@@ -160,23 +160,23 @@ export function resolveJudgeConfigStatus(
   env: NodeJS.ProcessEnv,
   explicit?: { provider?: string; model?: string; apiKey?: string; baseUrl?: string },
 ): JudgeConfigResolution {
-  const provider = judgeSetting(explicit?.provider ?? env.FINAGENT_JUDGE_PROVIDER);
-  const model = judgeSetting(explicit?.model ?? env.FINAGENT_JUDGE_MODEL);
-  const apiKey = judgeSetting(explicit?.apiKey ?? env.FINAGENT_JUDGE_API_KEY);
+  const provider = judgeSetting(explicit?.provider ?? env.MARKETLENS_JUDGE_PROVIDER);
+  const model = judgeSetting(explicit?.model ?? env.MARKETLENS_JUDGE_MODEL);
+  const apiKey = judgeSetting(explicit?.apiKey ?? env.MARKETLENS_JUDGE_API_KEY);
   const requested = provider.length > 0 || model.length > 0 || apiKey.length > 0;
   if (!requested) return { requested: false, missing: [] };
 
   const missing: string[] = [];
-  if (provider.length === 0) missing.push('provider (--judge-provider / FINAGENT_JUDGE_PROVIDER)');
-  if (model.length === 0) missing.push('model (--judge-model / FINAGENT_JUDGE_MODEL)');
-  if (apiKey.length === 0) missing.push('API key (--judge-api-key / FINAGENT_JUDGE_API_KEY)');
+  if (provider.length === 0) missing.push('provider (--judge-provider / MARKETLENS_JUDGE_PROVIDER)');
+  if (model.length === 0) missing.push('model (--judge-model / MARKETLENS_JUDGE_MODEL)');
+  if (apiKey.length === 0) missing.push('API key (--judge-api-key / MARKETLENS_JUDGE_API_KEY)');
   if (missing.length > 0) return { requested: true, missing };
 
   return { requested: true, config: resolveJudgeConfig(env, explicit), missing: [] };
 }
 
 /**
- * Resolve judge credentials from env with FINAGENT_JUDGE_* taking precedence,
+ * Resolve judge credentials from env with MARKETLENS_JUDGE_* taking precedence,
  * then provider-specific fallbacks. Never reads secrets from files — the
  * caller (main process) supplies them from safeStorage where applicable.
  */
@@ -184,11 +184,11 @@ export function resolveJudgeConfig(
   env: NodeJS.ProcessEnv,
   explicit?: { provider?: string; model?: string; apiKey?: string; baseUrl?: string; headers?: Record<string, string> },
 ): ResolvedJudgeConfig | undefined {
-  const provider = judgeSetting(explicit?.provider ?? env.FINAGENT_JUDGE_PROVIDER).toLowerCase();
-  const model = judgeSetting(explicit?.model ?? env.FINAGENT_JUDGE_MODEL);
-  const apiKey = judgeSetting(explicit?.apiKey ?? env.FINAGENT_JUDGE_API_KEY);
+  const provider = judgeSetting(explicit?.provider ?? env.MARKETLENS_JUDGE_PROVIDER).toLowerCase();
+  const model = judgeSetting(explicit?.model ?? env.MARKETLENS_JUDGE_MODEL);
+  const apiKey = judgeSetting(explicit?.apiKey ?? env.MARKETLENS_JUDGE_API_KEY);
   if (!provider || !model || !apiKey) return undefined;
-  const headers = explicit?.headers ?? parseJudgeHeaders(env.FINAGENT_JUDGE_HEADERS);
+  const headers = explicit?.headers ?? parseJudgeHeaders(env.MARKETLENS_JUDGE_HEADERS);
   const extra = headers ? { headers } : {};
 
   if (provider.startsWith('anthropic')) {
@@ -196,7 +196,7 @@ export function resolveJudgeConfig(
       provider: 'anthropic',
       model,
       apiKey,
-      baseUrl: explicit?.baseUrl ?? env.FINAGENT_JUDGE_BASE_URL ?? env.ANTHROPIC_BASE_URL,
+      baseUrl: explicit?.baseUrl ?? env.MARKETLENS_JUDGE_BASE_URL ?? env.ANTHROPIC_BASE_URL,
       ...extra,
     };
   }
@@ -204,7 +204,7 @@ export function resolveJudgeConfig(
     provider: 'openai-compatible',
     model,
     apiKey,
-    baseUrl: explicit?.baseUrl ?? env.FINAGENT_JUDGE_BASE_URL ?? env.OPENAI_BASE_URL,
+    baseUrl: explicit?.baseUrl ?? env.MARKETLENS_JUDGE_BASE_URL ?? env.OPENAI_BASE_URL,
     ...extra,
   };
 }

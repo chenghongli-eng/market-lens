@@ -3,7 +3,7 @@ import type {
   Comparison,
   ComparisonCell,
   ComparisonRow,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { CapabilityExecutor, type RunAllSpec } from '../capabilities/executor.ts';
 import { isRecord, toFiniteNumber } from '../guards.ts';
 

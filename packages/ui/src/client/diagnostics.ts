@@ -1,8 +1,8 @@
-import type { ApiResult } from '@finagent/core';
-import type { FinagentClient } from '../client';
+import type { ApiResult } from '@marketlens/core';
+import type { MarketLensClient } from '../client';
 
 /**
- * Renderer-facing mirror of the `@finagent/shared/diagnostics` bundle shape.
+ * Renderer-facing mirror of the `@marketlens/shared/diagnostics` bundle shape.
  *
  * Kept here (like `CapabilityMetadata` above) so the renderer never imports
  * the shared package — which drags in node/executor code. The main process
@@ -95,14 +95,14 @@ export interface DiagnosticsChannel {
   restartRuntime: () => Promise<ApiResult<void>>;
 }
 
-function channel(client: FinagentClient): Partial<DiagnosticsChannel> {
+function channel(client: MarketLensClient): Partial<DiagnosticsChannel> {
   const diagnostics = (client as { diagnostics?: Partial<DiagnosticsChannel> }).diagnostics;
   return diagnostics ?? {};
 }
 
 /** Collect a diagnostics snapshot; returns null when the channel is absent/fails. */
 export async function collectDiagnosticsSnapshot(
-  client: FinagentClient
+  client: MarketLensClient
 ): Promise<DiagnosticsBundle | null> {
   const collect = channel(client).collect;
   if (typeof collect !== 'function') return null;
@@ -116,7 +116,7 @@ export async function collectDiagnosticsSnapshot(
 
 /** Trigger a main-process support-bundle export; returns null on absence/failure. */
 export async function exportDiagnosticsBundle(
-  client: FinagentClient
+  client: MarketLensClient
 ): Promise<DiagnosticsExportResult | null> {
   const exportFn = channel(client).export;
   if (typeof exportFn !== 'function') return null;

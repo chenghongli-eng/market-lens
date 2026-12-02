@@ -6,8 +6,8 @@ import type {
   ProviderHealth,
   ProviderProvenance,
   ProviderResult,
-} from '@finagent/core';
-import { DEFAULT_MARKETS } from '@finagent/core';
+} from '@marketlens/core';
+import { DEFAULT_MARKETS } from '@marketlens/core';
 import {
   getCalcIndex,
   getCalendarEvents,
@@ -27,20 +27,20 @@ import {
   getTrades,
   isLongBridgeError,
   LongBridgeError,
-} from '@finagent/longbridge-tools';
+} from '@marketlens/longbridge-tools';
 import type {
   CalendarEventType,
   FinancialReportKind,
   GetCalendarEventsOptions,
   GetKlineOptions,
-} from '@finagent/longbridge-tools';
+} from '@marketlens/longbridge-tools';
 import { isRecord } from '../../guards.ts';
 import { bindProviderInput, stampProviderResult } from '../instrument.ts';
 import { LongbridgeHealthProbe, type LongbridgeExec } from './health.ts';
 
 /**
  * Longbridge market-data provider (spec §4). Dispatch maps a capability id to
- * the matching `@finagent/longbridge-tools` function and normalizes its result
+ * the matching `@marketlens/longbridge-tools` function and normalizes its result
  * into a `ProviderResult` with Longbridge provenance. All failures map to
  * user-safe `ProviderError`s — raw CLI output never reaches a message.
  */

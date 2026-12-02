@@ -2,9 +2,9 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ArrowUpRight, CalendarDays, RefreshCw, Sparkles } from 'lucide-react';
 import { useSetAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
-import type { ApiResult, CalendarEvent } from '@finagent/core';
+import type { ApiResult, CalendarEvent } from '@marketlens/core';
 import { activeSymbolAtom, navSectionAtom } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import { mapUpcomingEvents, type UpcomingEventItem } from '../../atoms/todayAtoms';
 import { demoCalendarEvents } from '../../demo/demoData';
 import { Button } from '../primitives/Button';
@@ -28,7 +28,7 @@ function formatEventDate(event: UpcomingEventItem): string {
 /** Stitch Events & Catalysts surface, backed only by the optional calendar channel. */
 export const EventsView: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const setActiveSymbol = useSetAtom(activeSymbolAtom);
   const setNavSection = useSetAtom(navSectionAtom);
   const [events, setEvents] = useState<UpcomingEventItem[]>([]);
@@ -78,12 +78,12 @@ export const EventsView: React.FC = () => {
   const state = loading ? 'loading' : error ? 'error' : events.length === 0 ? 'empty' : null;
 
   return (
-    <main className="folio-page folio-events-view flex h-full min-h-0 flex-col overflow-y-auto bg-background" data-testid="events-view">
-      <header className="folio-page-header flex shrink-0 items-start justify-between gap-4 border-b border-border bg-surface px-6 py-5">
+    <main className="marketlens-page marketlens-events-view flex h-full min-h-0 flex-col overflow-y-auto bg-background" data-testid="events-view">
+      <header className="marketlens-page-header flex shrink-0 items-start justify-between gap-4 border-b border-border bg-surface px-6 py-5">
         <div>
-          <div className="folio-eyebrow"><CalendarDays className="h-3.5 w-3.5" />{t('events.eyebrow')}</div>
-          <h1 className="folio-page-title">{t('events.title')}</h1>
-          <p className="folio-page-subtitle">{t('events.subtitle')}</p>
+          <div className="marketlens-eyebrow"><CalendarDays className="h-3.5 w-3.5" />{t('events.eyebrow')}</div>
+          <h1 className="marketlens-page-title">{t('events.title')}</h1>
+          <p className="marketlens-page-subtitle">{t('events.subtitle')}</p>
         </div>
         <Button variant="outline" size="sm" onClick={() => void refresh()} disabled={loading}>
           <RefreshCw className={`mr-1.5 h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -92,15 +92,15 @@ export const EventsView: React.FC = () => {
       </header>
 
       <div className="grid min-h-0 flex-1 gap-5 p-6 xl:grid-cols-[minmax(0,1fr)_19rem]">
-        <section className="folio-page-section min-w-0">
-          <div className="folio-section-heading">
+        <section className="marketlens-page-section min-w-0">
+          <div className="marketlens-section-heading">
             <div>
-              <div className="folio-eyebrow">{t('events.upcomingEyebrow')}</div>
+              <div className="marketlens-eyebrow">{t('events.upcomingEyebrow')}</div>
               <h2>{t('events.upcomingTitle')}</h2>
             </div>
             <span className="flex items-center gap-2">
               {isDemo && <DemoBadge />}
-              <span className="folio-count-badge">{events.length || '—'}</span>
+              <span className="marketlens-count-badge">{events.length || '—'}</span>
             </span>
           </div>
 
@@ -109,21 +109,21 @@ export const EventsView: React.FC = () => {
           {state === 'empty' && <SectionState kind="empty" message={t('events.empty')} />}
 
           {events.length > 0 && (
-            <div className="folio-events-list" data-testid="events-list">
+            <div className="marketlens-events-list" data-testid="events-list">
               {events.map((event) => (
-                <article key={event.id} className="folio-event-row">
-                  <div className="folio-event-date tnum">{formatEventDate(event)}</div>
+                <article key={event.id} className="marketlens-event-row">
+                  <div className="marketlens-event-date tnum">{formatEventDate(event)}</div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="folio-event-type">{event.type || t('events.event')}</span>
-                      {event.symbol && <span className="folio-event-symbol">{event.symbol}</span>}
+                      <span className="marketlens-event-type">{event.type || t('events.event')}</span>
+                      {event.symbol && <span className="marketlens-event-symbol">{event.symbol}</span>}
                     </div>
                     <h3>{event.name || event.symbol || t('events.marketEvent')}</h3>
                     <p>{event.content || t('events.noDescription')}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     {event.symbol && (
-                      <button type="button" className="folio-icon-action" aria-label={t('events.openResearch', { symbol: event.symbol })} onClick={() => openResearch(event.symbol)}>
+                      <button type="button" className="marketlens-icon-action" aria-label={t('events.openResearch', { symbol: event.symbol })} onClick={() => openResearch(event.symbol)}>
                         <ArrowUpRight className="h-4 w-4" />
                       </button>
                     )}
@@ -134,8 +134,8 @@ export const EventsView: React.FC = () => {
           )}
         </section>
 
-        <aside className="folio-events-rail folio-page-section h-fit">
-          <div className="folio-eyebrow"><Sparkles className="h-3.5 w-3.5" />{t('events.catalystEyebrow')}</div>
+        <aside className="marketlens-events-rail marketlens-page-section h-fit">
+          <div className="marketlens-eyebrow"><Sparkles className="h-3.5 w-3.5" />{t('events.catalystEyebrow')}</div>
           <h2 className="mt-2">{t('events.catalystTitle')}</h2>
           <p className="mt-2 text-[12px] leading-relaxed text-foreground/58">{t('events.catalystEmpty')}</p>
           <div className="mt-5 border-t border-border pt-4 text-[11px] leading-relaxed text-foreground/42">

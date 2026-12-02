@@ -2,8 +2,8 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
-import type { EvidenceRef, ResearchReport } from '@finagent/core';
-import { EVIDENCE_CONTRACT_SCHEMA_VERSION } from '@finagent/core';
+import type { EvidenceRef, ResearchReport } from '@marketlens/core';
+import { EVIDENCE_CONTRACT_SCHEMA_VERSION } from '@marketlens/core';
 import { buildReportEvidenceBundle } from '../evidence/contract.ts';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { ResearchReportRepository } from './repository.ts';
@@ -13,7 +13,7 @@ let store: JsonFileStore;
 let repository: ResearchReportRepository;
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-research-evidence-'));
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-research-evidence-'));
   store = new JsonFileStore(dir);
   repository = new ResearchReportRepository(store);
 });

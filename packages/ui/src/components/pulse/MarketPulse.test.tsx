@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import type { ScreeningCandidate } from '@finagent/core'
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client'
+import type { ScreeningCandidate } from '@marketlens/core'
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client'
 import { partitionPulseMovers, type MarketPulseSnapshot } from '../../client/pulse'
 import { installHappyDom } from '../../test/setupHappyDom'
 import { withI18n } from '../../test/i18n'
@@ -70,22 +70,22 @@ const SNAPSHOT: MarketPulseSnapshot = {
   generatedAt: Date.now(),
 }
 
-function clientWithPulse(snapshot: MarketPulseSnapshot | null): FinagentClient {
+function clientWithPulse(snapshot: MarketPulseSnapshot | null): MarketLensClient {
   return {
     ...fallbackClient,
     pulse: {
       snapshot: async () => ({ ok: true, data: snapshot }),
     },
-  } as unknown as FinagentClient
+  } as unknown as MarketLensClient
 }
 
-async function renderPulse(client: FinagentClient): Promise<void> {
+async function renderPulse(client: MarketLensClient): Promise<void> {
   root = createRoot(container)
   await act(async () => {
     root.render(
-      <FinagentClientProvider client={client}>
+      <MarketLensClientProvider client={client}>
         {withI18n(<MarketPulse />)}
-      </FinagentClientProvider>
+      </MarketLensClientProvider>
     )
   })
   // flush the mount effect's async snapshot load

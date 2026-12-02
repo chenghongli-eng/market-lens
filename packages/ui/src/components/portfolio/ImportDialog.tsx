@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ImportSource, PortfolioImportDraft } from '@finagent/core';
+import type { ImportSource, PortfolioImportDraft } from '@marketlens/core';
 import { Dialog } from '../primitives/Dialog';
 import { Button } from '../primitives/Button';
 import { parsePortfolioImport, confirmPortfolioImport } from '../../client/portfolioImport';

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import { Type } from '@sinclair/typebox'
-import type { FinanceCapability, Kline } from '@finagent/core'
+import type { FinanceCapability, Kline } from '@marketlens/core'
 import { defineCapability } from '../capabilities/define.ts'
 import { createCapabilityRegistry } from '../capabilities/registry.ts'
 import { JsonFileStore } from '../storage/json-file-store.ts'
@@ -156,7 +156,7 @@ function makeService(fixture: FixtureRegistry, dir: string, universeProvider?: (
 describe('ScreeningService.runScreening', () => {
   let dir = ''
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'finagent-screening-'))
+    dir = await mkdtemp(join(tmpdir(), 'marketlens-screening-'))
   })
   afterEach(async () => {
     await rm(dir, { recursive: true, force: true })

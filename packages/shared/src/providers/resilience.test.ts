@@ -14,7 +14,7 @@ import type {
   FinancialDataProvider,
   ProviderHealth,
   ProviderResult,
-} from '@finagent/core';
+} from '@marketlens/core';
 import {
   backoffDelayMs,
   CircuitBreaker,

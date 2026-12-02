@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { AlertRule, AlertRuleBase, Quote } from '@finagent/core';
+import type { AlertRule, AlertRuleBase, Quote } from '@marketlens/core';
 import { evaluateRule } from './evaluators.ts';
 import { base, makeRegistry, makeSnapshotContext } from './testing.ts';
 

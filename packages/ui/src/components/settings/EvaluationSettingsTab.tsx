@@ -2,9 +2,9 @@ import React, { useCallback, useEffect, useState } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink, Info } from 'lucide-react';
-import type { ApiError, EvaluationSettings, LangSmithConnectionStatus, LangfuseConnectionStatus, PrivacyLevel } from '@finagent/core';
-import { translateErrorCode } from '@finagent/i18n';
-import { useFinagentClient } from '../../client';
+import type { ApiError, EvaluationSettings, LangSmithConnectionStatus, LangfuseConnectionStatus, PrivacyLevel } from '@marketlens/core';
+import { translateErrorCode } from '@marketlens/i18n';
+import { useMarketLensClient } from '../../client';
 import { Button } from '../primitives/Button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { Switch } from '../ui/switch';
@@ -24,7 +24,7 @@ const LANGFUSE_HOST_PLACEHOLDER = 'https://cloud.langfuse.com';
 /**
  * User-facing copy for a failed `ApiResult`.
  *
- * `@finagent/i18n` registers localised copy per *stable* `ApiError.code`
+ * `@marketlens/i18n` registers localised copy per *stable* `ApiError.code`
  * (`ERROR_CODE_TO_KEY` → the `errors.*` namespace) and documents that resolver
  * as the user-facing path, with the sanitized technical message reserved for
  * Diagnostics. This page rendered `error.message` straight from the IPC
@@ -63,7 +63,7 @@ function formatUpdated(updatedAt: number): string {
 
 export const EvaluationSettingsTab: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const channelAvailable = typeof client.evaluation?.getSettings === 'function';
 
   const [settings, setSettings] = useState<EvaluationSettings | null>(null);
@@ -375,7 +375,7 @@ export const EvaluationSettingsTab: React.FC = () => {
               className={fieldClass}
               value={project}
               onChange={(e) => setProject(e.target.value)}
-              placeholder="folio-agent"
+              placeholder="marketlens-agent"
               spellCheck={false}
             />
           </label>

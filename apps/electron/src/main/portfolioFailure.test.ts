@@ -1,5 +1,5 @@
 import { describe, expect, it, mock } from 'bun:test';
-import { LongBridgeError } from '@finagent/longbridge-tools';
+import { LongBridgeError } from '@marketlens/longbridge-tools';
 import { MarketDataService } from '../../../../packages/shared/src/agent/market-data-service';
 import { runProviderCall } from '../../../../packages/shared/src/providers/longbridge/adapter';
 import { ProviderFetchError } from '../../../../packages/shared/src/providers/router-fetchers';

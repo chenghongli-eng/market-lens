@@ -3,7 +3,7 @@
 // path (AgentKernel -> RunManager -> Pi runtime), with budgets small enough that
 // the run must be stopped by the guard rather than by the model finishing.
 //
-//   source ~/.folio-e2e.env
+//   source ~/.marketlens-e2e.env
 //   bun scripts/eval/budget-smoke.ts --prompt "..." --max-model-calls 2
 //   bun scripts/eval/budget-smoke.ts --prompt "..." --loop-threshold 2 --max-tool-calls 20
 //
@@ -139,12 +139,12 @@ function parseFlags(argv: string[]): CliOptions {
 
 async function main(): Promise<number> {
   const options = parseFlags(process.argv.slice(2));
-  if (!process.env.ANTHROPIC_API_KEY && !process.env.FINAGENT_PROVIDER_OVERRIDES) {
-    console.error('no LLM credential: set ANTHROPIC_API_KEY or FINAGENT_PROVIDER_OVERRIDES');
+  if (!process.env.ANTHROPIC_API_KEY && !process.env.MARKETLENS_PROVIDER_OVERRIDES) {
+    console.error('no LLM credential: set ANTHROPIC_API_KEY or MARKETLENS_PROVIDER_OVERRIDES');
     return 1;
   }
 
-  const runtimeDir = await mkdtemp(join(tmpdir(), 'folio-budget-smoke-'));
+  const runtimeDir = await mkdtemp(join(tmpdir(), 'marketlens-budget-smoke-'));
   const kernel = new AgentKernel({
     provider: 'pi-runtime',
     storageDir: join(runtimeDir, 'store'),

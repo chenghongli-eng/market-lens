@@ -2,7 +2,7 @@ import React from 'react';
 import { useAtom } from 'jotai';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import { LOCALE_LABELS, type LocalePreference } from '@finagent/i18n';
+import { LOCALE_LABELS, type LocalePreference } from '@marketlens/i18n';
 import { llmStateAtom } from '../../atoms';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { useTheme, type ThemeMode } from '../layout/ThemeProvider';
@@ -17,7 +17,7 @@ export const GeneralTab: React.FC = () => {
   const model = state.model;
 
   const rows: Array<{ label: string; value: string }> = [
-    { label: t('settings.rows.application'), value: 'Folio' },
+    { label: t('settings.rows.application'), value: 'MarketLens' },
     { label: t('settings.rows.agentRuntime'), value: state.runtimeProvider },
     { label: t('settings.rows.streaming'), value: state.isStreaming ? t('settings.enabled') : t('settings.disabled') },
     { label: t('settings.rows.activeModel'), value: model ? (model.name || `${model.provider}/${model.id}`) : '—' },

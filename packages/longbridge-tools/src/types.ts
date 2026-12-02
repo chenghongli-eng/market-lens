@@ -1,10 +1,10 @@
 /**
  * Longbridge output types.
  *
- * Provider-neutral LONG-TAIL market-data output types live in `@finagent/core`
+ * Provider-neutral LONG-TAIL market-data output types live in `@marketlens/core`
  * (`market-data.ts`) and are re-exported below so existing consumers keep
  * compiling unchanged. Portfolio-shaped output types moved to
- * `@finagent/core` (`account.ts`); raw portfolio wire shapes live in
+ * `@marketlens/core` (`account.ts`); raw portfolio wire shapes live in
  * `normalizer.ts`.
  *
  * Timestamps are epoch SECONDS unless noted otherwise, matching the existing
@@ -14,7 +14,7 @@
  * are normalized to epoch seconds by the parsers.
  */
 
-// Provider-neutral long-tail market-data types (relocated to @finagent/core).
+// Provider-neutral long-tail market-data types (relocated to @marketlens/core).
 export type {
   CalendarEvent,
   CalendarEventData,
@@ -33,10 +33,10 @@ export type {
   MarketTemperature,
   RatingDistribution,
   TradeTick,
-} from '@finagent/core/market-data';
+} from '@marketlens/core/market-data';
 
 /**
- * Portfolio-shaped output types have moved to `@finagent/core` (`account.ts`):
+ * Portfolio-shaped output types have moved to `@marketlens/core` (`account.ts`):
  * `Holding`, `PortfolioAccount`, `PortfolioSnapshot`, `AccountAssets`, and
  * `CashFlowRecord`. Raw CLI wire shapes live in `normalizer.ts`.
  */

@@ -1,4 +1,4 @@
-import type { ResearchDiff } from '@finagent/core'
+import type { ResearchDiff } from '@marketlens/core'
 import { resolve } from 'node:path'
 import type { JsonFileStore } from '../storage/json-file-store.ts'
 import { withWriteLock } from '../storage/write-lock.ts'

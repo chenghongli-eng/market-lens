@@ -1,7 +1,7 @@
 import { executeLongBridge } from '../executor.ts';
 import { validateSymbolOrThrow } from '../validator.ts';
 import { parseQuoteResponse } from '../parser.ts';
-import type { Quote } from '@finagent/core';
+import type { Quote } from '@marketlens/core';
 
 export interface GetQuoteOptions {
   symbol: string;

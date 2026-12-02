@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type {
   EvaluationExperiment,
   EvaluationFailureMode,
-} from '@finagent/core';
+} from '@marketlens/core';
 import type { EvaluationExperimentDetail } from '../../client';
 import { failureModeLabel } from './format';
 import type { CaseRef } from './EvaluationCenter';

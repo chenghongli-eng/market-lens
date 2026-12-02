@@ -11,14 +11,14 @@
 // markers resolve to actual tool-call/evidence records.
 //
 // Env: ANTHROPIC_API_KEY (+ ANTHROPIC_BASE_URL / ANTHROPIC_MODEL /
-// FINAGENT_PI_MODEL). Exit 0 = all assertions held.
+// MARKETLENS_PI_MODEL). Exit 0 = all assertions held.
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { delimiter } from 'node:path';
-import type { AgentEvent, ToolCall } from '@finagent/core';
-import { CITATION_MARKER_START, parseCitationSegments } from '@finagent/core';
+import type { AgentEvent, ToolCall } from '@marketlens/core';
+import { CITATION_MARKER_START, parseCitationSegments } from '@marketlens/core';
 import { AgentKernel } from '../../../packages/shared/src/kernel/agent-kernel';
 import { buildFinancialEvidence } from '../../../packages/shared/src/evidence/financial-evidence';
 

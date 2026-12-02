@@ -1,5 +1,5 @@
-import type { ProviderHealth, ProviderPermission } from '@finagent/core';
-import { executeLongBridge } from '@finagent/longbridge-tools';
+import type { ProviderHealth, ProviderPermission } from '@marketlens/core';
+import { executeLongBridge } from '@marketlens/longbridge-tools';
 import { isRecord } from '../../guards.ts';
 
 /**

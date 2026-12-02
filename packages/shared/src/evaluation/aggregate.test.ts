@@ -12,8 +12,8 @@ import type {
   EvaluationResultRecord,
   EvaluationRun,
   EvaluationScore,
-} from '@finagent/core';
-import { EVALUATION_METRICS } from '@finagent/core';
+} from '@marketlens/core';
+import { EVALUATION_METRICS } from '@marketlens/core';
 import {
   aggregateScores,
   compareToBaseline,

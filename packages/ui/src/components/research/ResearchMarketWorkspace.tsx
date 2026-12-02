@@ -14,11 +14,11 @@ import {
   Star,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { Kline, ResearchReport, ResearchRunStatus, StaticInfo } from '@finagent/core';
-import { formatDateTime } from '@finagent/i18n';
+import type { Kline, ResearchReport, ResearchRunStatus, StaticInfo } from '@marketlens/core';
+import { formatDateTime } from '@marketlens/i18n';
 import { addToWatchlistAtom, quoteCacheAtomFamily, fetchQuoteAtom, removeFromWatchlistAtom, watchlistAtom } from '../../atoms';
 import { formatMoney } from '../../lib/money';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import { FinancialKLineChart } from '../chart/FinancialKLineChart';
 import { normalizeKlines, type FinancialBar } from '../chart/klineAdapter';
 import { semanticCapabilityLabelKey } from '../../lib/agentPresentation';
@@ -51,9 +51,9 @@ const formatCompact = (value: number | undefined): string => {
 };
 
 const STANCE_TONE = {
-  bullish: 'folio-research-decision--positive',
-  bearish: 'folio-research-decision--negative',
-  neutral: 'folio-research-decision--neutral',
+  bullish: 'marketlens-research-decision--positive',
+  bearish: 'marketlens-research-decision--negative',
+  neutral: 'marketlens-research-decision--neutral',
 } as const;
 
 /**
@@ -70,7 +70,7 @@ export const ResearchMarketWorkspace: React.FC<ResearchMarketWorkspaceProps> = (
   onStart,
 }) => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const quoteCache = useAtomValue(quoteCacheAtomFamily(symbol));
   const fetchQuote = useSetAtom(fetchQuoteAtom);
   const watchlist = useAtomValue(watchlistAtom);
@@ -141,7 +141,7 @@ export const ResearchMarketWorkspace: React.FC<ResearchMarketWorkspaceProps> = (
 
   const confidence = report ? Math.round(report.confidence * 100) : 0;
   const stance = report?.stance ?? 'neutral';
-  const stanceTone = report ? STANCE_TONE[stance] : 'folio-research-decision--empty';
+  const stanceTone = report ? STANCE_TONE[stance] : 'marketlens-research-decision--empty';
   const stanceLabel = report
     ? t(`research.stance.${stance}`)
     : t('research.workspace.awaitingDecision');
@@ -152,66 +152,66 @@ export const ResearchMarketWorkspace: React.FC<ResearchMarketWorkspaceProps> = (
       : 'idle';
 
   return (
-    <section className="folio-research-workspace" data-testid="research-market-workspace">
-      <div className="folio-research-market-main">
-        <div className="folio-research-asset-header">
-          <div className="folio-research-asset-copy min-w-0">
-            <div className="folio-research-asset-overline">
-              <span className="folio-research-market-dot" aria-hidden="true" />
+    <section className="marketlens-research-workspace" data-testid="research-market-workspace">
+      <div className="marketlens-research-market-main">
+        <div className="marketlens-research-asset-header">
+          <div className="marketlens-research-asset-copy min-w-0">
+            <div className="marketlens-research-asset-overline">
+              <span className="marketlens-research-market-dot" aria-hidden="true" />
               <span>{currency} · {quote ? t('research.workspace.live') : t('research.workspace.marketStatus')}</span>
             </div>
-            <div className="folio-research-asset-identity">
-              <h1 className="folio-research-symbol">{symbol}</h1>
-              <span className="folio-research-asset-company">{companyName}</span>
+            <div className="marketlens-research-asset-identity">
+              <h1 className="marketlens-research-symbol">{symbol}</h1>
+              <span className="marketlens-research-asset-company">{companyName}</span>
             </div>
-            <div className="folio-research-price-line">
+            <div className="marketlens-research-price-line">
               <strong className="tnum">{formatMoney(quote?.lastPrice, currency)}</strong>
-              <span className={`folio-research-price-change tnum ${quote && quote.change >= 0 ? 'text-positive' : 'text-negative'}`}>
+              <span className={`marketlens-research-price-change tnum ${quote && quote.change >= 0 ? 'text-positive' : 'text-negative'}`}>
                 {formatSigned(quote?.change)} ({formatPercent(quote?.changePercent)})
               </span>
             </div>
-            <p className="folio-research-market-meta">
+            <p className="marketlens-research-market-meta">
               {quote?.timestamp
                 ? `${t('research.workspace.lastUpdated')} ${formatDateTime(quote.timestamp * 1000)}`
                 : t('research.workspace.marketDataUnavailable')}
             </p>
           </div>
-          <div className="folio-research-asset-actions">
+          <div className="marketlens-research-asset-actions">
             <button
               type="button"
               onClick={() => (watched ? removeFromWatchlist(symbol) : addToWatchlist(symbol))}
-              className={`folio-research-outline-button ${watched ? 'folio-research-outline-button--active' : ''}`}
+              className={`marketlens-research-outline-button ${watched ? 'marketlens-research-outline-button--active' : ''}`}
               aria-pressed={watched}
               data-testid="research-watchlist-toggle"
             >
               <Star className="h-3.5 w-3.5" fill={watched ? 'currentColor' : 'none'} />
               {watched ? t('research.workspace.inWatchlist') : t('research.workspace.addToWatchlist')}
             </button>
-            <button type="button" className="folio-research-icon-button" aria-label={t('research.workspace.moreActions')}>
+            <button type="button" className="marketlens-research-icon-button" aria-label={t('research.workspace.moreActions')}>
               <Ellipsis className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <nav className="folio-research-tabs" aria-label={t('research.workspace.tabsAria')}>
-          <a className="folio-research-tab folio-research-tab--active" href="#research-overview">{t('research.workspace.overview')}</a>
-          <a className="folio-research-tab" href="#research-signals">{t('research.workspace.signals')}</a>
-          <a className="folio-research-tab" href="#research-evidence">{t('research.workspace.evidence')}</a>
-          <a className="folio-research-tab" href="#research-thesis">{t('research.workspace.thesis')}</a>
+        <nav className="marketlens-research-tabs" aria-label={t('research.workspace.tabsAria')}>
+          <a className="marketlens-research-tab marketlens-research-tab--active" href="#research-overview">{t('research.workspace.overview')}</a>
+          <a className="marketlens-research-tab" href="#research-signals">{t('research.workspace.signals')}</a>
+          <a className="marketlens-research-tab" href="#research-evidence">{t('research.workspace.evidence')}</a>
+          <a className="marketlens-research-tab" href="#research-thesis">{t('research.workspace.thesis')}</a>
         </nav>
 
-        <div id="research-overview" className="folio-research-chart-panel">
-          <div className="folio-research-chart-toolbar">
-            <div className="folio-research-chart-toolbar-left">
-              <span className="folio-research-chart-mode"><Activity className="h-3.5 w-3.5" />{t('research.workspace.chartMode')}</span>
-              <div className="folio-research-periods">
+        <div id="research-overview" className="marketlens-research-chart-panel">
+          <div className="marketlens-research-chart-toolbar">
+            <div className="marketlens-research-chart-toolbar-left">
+              <span className="marketlens-research-chart-mode"><Activity className="h-3.5 w-3.5" />{t('research.workspace.chartMode')}</span>
+              <div className="marketlens-research-periods">
               {PERIODS.map((value) => (
                 <button
                   key={value}
                   type="button"
                   onClick={() => setPeriod(value)}
                   aria-pressed={period === value}
-                  className={`folio-research-period ${period === value ? 'folio-research-period--active' : ''}`}
+                  className={`marketlens-research-period ${period === value ? 'marketlens-research-period--active' : ''}`}
                 >
                   {value.toUpperCase()}
                 </button>
@@ -219,26 +219,26 @@ export const ResearchMarketWorkspace: React.FC<ResearchMarketWorkspaceProps> = (
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <button type="button" className="folio-research-toolbar-control"><SlidersHorizontal className="h-3.5 w-3.5" />{t('research.workspace.indicators')}<ChevronDown className="h-3 w-3" /></button>
-              <button type="button" className="folio-research-icon-button" aria-label={t('research.workspace.expandChart')}><Maximize2 className="h-3.5 w-3.5" /></button>
+              <button type="button" className="marketlens-research-toolbar-control"><SlidersHorizontal className="h-3.5 w-3.5" />{t('research.workspace.indicators')}<ChevronDown className="h-3 w-3" /></button>
+              <button type="button" className="marketlens-research-icon-button" aria-label={t('research.workspace.expandChart')}><Maximize2 className="h-3.5 w-3.5" /></button>
             </div>
           </div>
-          <div className="folio-research-chart-canvas">
+          <div className="marketlens-research-chart-canvas">
             {chartLoading ? (
-              <div className="folio-research-chart-empty" data-testid="research-chart-loading">
-                <div className="folio-research-chart-skeleton" />
+              <div className="marketlens-research-chart-empty" data-testid="research-chart-loading">
+                <div className="marketlens-research-chart-skeleton" />
                 <span>{t('research.workspace.loadingChart')}</span>
               </div>
             ) : bars.length > 0 ? (
               <FinancialKLineChart bars={bars} symbol={symbol} period={period} showMA showEMA />
             ) : (
-              <div className="folio-research-chart-empty" data-testid="research-chart-empty">
+              <div className="marketlens-research-chart-empty" data-testid="research-chart-empty">
                 <BarChart3 className="h-5 w-5" />
                 <span>{chartError ?? t('research.workspace.noChartData')}</span>
               </div>
             )}
           </div>
-          <div className="folio-research-stat-strip">
+          <div className="marketlens-research-stat-strip">
             <ResearchStat label={t('research.workspace.open')} value={formatMoney(quote?.open, currency)} />
             <ResearchStat label={t('research.workspace.high')} value={formatMoney(quote?.high, currency)} />
             <ResearchStat label={t('research.workspace.low')} value={formatMoney(quote?.low, currency)} />
@@ -251,27 +251,27 @@ export const ResearchMarketWorkspace: React.FC<ResearchMarketWorkspaceProps> = (
         <EvidencePreview report={report} rows={evidenceRows} />
       </div>
 
-      <aside className={`folio-research-decision-rail ${stanceTone}`} aria-label={t('research.workspace.decision')}>
-        <div className="folio-research-rail-heading">
+      <aside className={`marketlens-research-decision-rail ${stanceTone}`} aria-label={t('research.workspace.decision')}>
+        <div className="marketlens-research-rail-heading">
           <div>
-            <span className="folio-research-rail-kicker">{t('research.workspace.signals')}</span>
+            <span className="marketlens-research-rail-kicker">{t('research.workspace.signals')}</span>
             <h2>{t('research.workspace.decision')}</h2>
           </div>
           <CircleHelp className="h-3.5 w-3.5" />
         </div>
-        <div className="folio-research-decision-status">
+        <div className="marketlens-research-decision-status">
           {activeRun && <AgentAmbientField state={ambientState} />}
-          <div className="folio-research-decision-card">
-            {report ? <ArrowUpRight className="folio-research-decision-icon h-7 w-7" /> : <Sparkles className="folio-research-decision-icon h-6 w-6" />}
+          <div className="marketlens-research-decision-card">
+            {report ? <ArrowUpRight className="marketlens-research-decision-icon h-7 w-7" /> : <Sparkles className="marketlens-research-decision-icon h-6 w-6" />}
             <div>
               <strong>{stanceLabel}</strong>
               <p>{report ? t('research.workspace.decisionSummary') : t('research.workspace.decisionEmptyHint')}</p>
             </div>
           </div>
         </div>
-        <div className="folio-research-confidence-row">
+        <div className="marketlens-research-confidence-row">
           <span>{t('research.confidence')}</span>
-          <div className="folio-research-confidence-ring" style={{ '--confidence': `${confidence * 3.6}deg` } as React.CSSProperties}>
+          <div className="marketlens-research-confidence-ring" style={{ '--confidence': `${confidence * 3.6}deg` } as React.CSSProperties}>
             <span>{report ? `${confidence}%` : '—'}</span>
           </div>
         </div>
@@ -279,9 +279,9 @@ export const ResearchMarketWorkspace: React.FC<ResearchMarketWorkspaceProps> = (
         <DecisionRow label={t('research.workspace.priceTarget')} value="—" />
         <DecisionRow label={t('research.workspace.potentialReturn')} value="—" />
         <DecisionRow label={t('research.workspace.keyRisk')} value={report?.risks[0] ?? '—'} multiline />
-        <div id="research-thesis" className="folio-research-next-action-block">
-          <div className="folio-research-next-action-label">{t('research.workspace.nextAction')}</div>
-          <button type="button" onClick={onStart} disabled={loading || Boolean(activeRun) || Boolean(report)} className="folio-research-next-action-button">
+        <div id="research-thesis" className="marketlens-research-next-action-block">
+          <div className="marketlens-research-next-action-label">{t('research.workspace.nextAction')}</div>
+          <button type="button" onClick={onStart} disabled={loading || Boolean(activeRun) || Boolean(report)} className="marketlens-research-next-action-button">
             <Activity className="h-4 w-4" />
             <span>
               <strong>{report ? t('research.workspace.reportReady') : activeRun ? t('research.synthesizing') : t('research.deepResearch')}</strong>
@@ -289,7 +289,7 @@ export const ResearchMarketWorkspace: React.FC<ResearchMarketWorkspaceProps> = (
             </span>
           </button>
         </div>
-        <div className="folio-research-source-count">
+        <div className="marketlens-research-source-count">
           <span>{t('research.workspace.sources')}</span>
           <strong>{evidenceRows.length || '—'}</strong>
         </div>
@@ -299,14 +299,14 @@ export const ResearchMarketWorkspace: React.FC<ResearchMarketWorkspaceProps> = (
 };
 
 const ResearchStat: React.FC<{ label: string; value: string }> = ({ label, value }) => (
-  <div className="folio-research-stat">
+  <div className="marketlens-research-stat">
     <span>{label}</span>
     <strong>{value}</strong>
   </div>
 );
 
 const DecisionRow: React.FC<{ label: string; value: string; multiline?: boolean }> = ({ label, value, multiline = false }) => (
-  <div className={`folio-research-decision-row ${multiline ? 'folio-research-decision-row--multiline' : ''}`}>
+  <div className={`marketlens-research-decision-row ${multiline ? 'marketlens-research-decision-row--multiline' : ''}`}>
     <span>{label}</span>
     <strong>{value}</strong>
   </div>
@@ -318,32 +318,32 @@ const EvidencePreview: React.FC<{
 }> = ({ report, rows }) => {
   const { t } = useTranslation();
   return (
-    <section id="research-evidence" className="folio-research-evidence-panel" data-testid="research-evidence-preview">
-      <div className="folio-research-section-heading">
+    <section id="research-evidence" className="marketlens-research-evidence-panel" data-testid="research-evidence-preview">
+      <div className="marketlens-research-section-heading">
         <div>
-          <div className="folio-research-section-kicker"><Search className="h-3.5 w-3.5" />{t('research.workspace.evidence')}</div>
+          <div className="marketlens-research-section-kicker"><Search className="h-3.5 w-3.5" />{t('research.workspace.evidence')}</div>
           <h2>{t('research.workspace.evidenceTitle')} <span>{rows.length || '—'}</span></h2>
         </div>
         <div className="flex items-center gap-1.5">
-          <button type="button" className="folio-research-toolbar-control"><SlidersHorizontal className="h-3.5 w-3.5" />{t('research.workspace.filters')}</button>
-          <button type="button" className="folio-research-toolbar-control"><BarChart3 className="h-3.5 w-3.5" />{t('research.workspace.columns')}</button>
-          <button type="button" className="folio-research-icon-button" aria-label={t('research.workspace.moreActions')}><Ellipsis className="h-4 w-4" /></button>
+          <button type="button" className="marketlens-research-toolbar-control"><SlidersHorizontal className="h-3.5 w-3.5" />{t('research.workspace.filters')}</button>
+          <button type="button" className="marketlens-research-toolbar-control"><BarChart3 className="h-3.5 w-3.5" />{t('research.workspace.columns')}</button>
+          <button type="button" className="marketlens-research-icon-button" aria-label={t('research.workspace.moreActions')}><Ellipsis className="h-4 w-4" /></button>
         </div>
       </div>
       {rows.length === 0 ? (
-        <div className="folio-research-evidence-empty">
+        <div className="marketlens-research-evidence-empty">
           <Sparkles className="h-4 w-4" />
           <span>{report ? t('research.workspace.noEvidence') : t('research.workspace.evidenceEmptyHint')}</span>
         </div>
       ) : (
-        <div className="folio-research-evidence-table">
-          <div className="folio-research-evidence-head"><span>{t('research.workspace.source')}</span><span>{t('research.workspace.claim')}</span><span>{t('research.workspace.freshness')}</span><span>{t('research.confidence')}</span></div>
+        <div className="marketlens-research-evidence-table">
+          <div className="marketlens-research-evidence-head"><span>{t('research.workspace.source')}</span><span>{t('research.workspace.claim')}</span><span>{t('research.workspace.freshness')}</span><span>{t('research.confidence')}</span></div>
           {rows.map((row) => (
-            <div key={row.runId} className="folio-research-evidence-table-row">
-              <span className="folio-research-evidence-source"><span className="folio-research-source-mark">{row.sectionTitle.slice(0, 1)}</span>{t(semanticCapabilityLabelKey(row.capabilityId))}</span>
-              <span className="folio-research-evidence-claim">{row.claim}</span>
-              <span className="folio-research-evidence-freshness">{new Date(row.fetchedAt).toLocaleDateString()}</span>
-              <span className="folio-research-evidence-confidence"><i /><i /><i /><i /><i /></span>
+            <div key={row.runId} className="marketlens-research-evidence-table-row">
+              <span className="marketlens-research-evidence-source"><span className="marketlens-research-source-mark">{row.sectionTitle.slice(0, 1)}</span>{t(semanticCapabilityLabelKey(row.capabilityId))}</span>
+              <span className="marketlens-research-evidence-claim">{row.claim}</span>
+              <span className="marketlens-research-evidence-freshness">{new Date(row.fetchedAt).toLocaleDateString()}</span>
+              <span className="marketlens-research-evidence-confidence"><i /><i /><i /><i /><i /></span>
             </div>
           ))}
         </div>

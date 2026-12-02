@@ -3,7 +3,7 @@ import type {
   CapabilityQueryFilter,
   CapabilityRegistry,
   FinanceCapability,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { createCapabilityError } from './validate.ts';
 
 const ID_PATTERN = /^[a-z]+\.[a-zA-Z]+$/;

@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'bun:test';
 import { LocalRuntimeAdapter } from './local-runtime-adapter.ts';
-import { LocalFinanceAgentBackend } from './local-finance-agent-backend.ts';
+import { LocalFinanceAgentBackend } from './local-market-lens-backend.ts';
 
 function fakeMarketData() {
   return {

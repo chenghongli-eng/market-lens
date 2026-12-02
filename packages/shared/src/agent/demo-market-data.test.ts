@@ -4,12 +4,12 @@ import type { CapabilityFetchers } from '../capabilities/fetchers.ts';
 import { withDemoDataFallback } from './demo-market-data.ts';
 
 /**
- * Regression coverage for the offline demo market data (`FINAGENT_DEMO_DATA=1`).
+ * Regression coverage for the offline demo market data (`MARKETLENS_DEMO_DATA=1`).
  *
  * `demoKlinesFor` documents itself as a "deterministic daily close series
  * **ending at** the demo quote's last price", and the real provider path it
  * stands in for returns bars oldest→newest with the newest bar at `slice(-limit)`
- * (see `@finagent/longbridge-tools` `getKline`). The series must therefore walk
+ * (see `@marketlens/longbridge-tools` `getKline`). The series must therefore walk
  * backwards **from** the current quote: the last element is "today".
  */
 

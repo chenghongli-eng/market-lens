@@ -13,7 +13,7 @@ import type {
   ProviderResult,
   Quote,
   StaticInfo,
-} from '@finagent/core'
+} from '@marketlens/core'
 import { isRecord } from '../../guards.ts'
 import { bindProviderInput, stampProviderResult } from '../instrument.ts'
 import { TtlCache } from './cache.ts'

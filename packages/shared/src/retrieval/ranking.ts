@@ -5,7 +5,7 @@
  * signal. Every decision records the policy version and an explainable reason.
  */
 
-export const RETRIEVAL_RANKING_POLICY_VERSION = 'folio-retrieval-v1';
+export const RETRIEVAL_RANKING_POLICY_VERSION = 'marketlens-retrieval-v1';
 
 export type SourceClass =
   | 'regulator'

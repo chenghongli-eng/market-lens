@@ -1,5 +1,5 @@
 {
-  "name": "@finagent/longbridge-tools",
+  "name": "@marketlens/longbridge-tools",
   "version": "0.1.0",
   "type": "module",
   "main": "./src/index.ts",

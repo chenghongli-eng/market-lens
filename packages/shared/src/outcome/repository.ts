@@ -1,4 +1,4 @@
-import type { ResearchOpinion, ResearchOutcome } from '@finagent/core'
+import type { ResearchOpinion, ResearchOutcome } from '@marketlens/core'
 import { resolve } from 'node:path'
 import type { JsonFileStore } from '../storage/json-file-store.ts'
 import { HORIZON_MS } from './engine.ts'

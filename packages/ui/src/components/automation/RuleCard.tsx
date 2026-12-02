@@ -1,7 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import type { AutomationRule, AutomationRun, AutomationType } from '@finagent/core'
-import { formatShortDate, i18nCurrentLocale } from '@finagent/i18n'
+import type { AutomationRule, AutomationRun, AutomationType } from '@marketlens/core'
+import { formatShortDate, i18nCurrentLocale } from '@marketlens/i18n'
 
 interface RuleCardProps {
   rule: AutomationRule

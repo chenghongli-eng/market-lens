@@ -1,6 +1,6 @@
-# Folio UI System
+# MarketLens UI System
 
-Folio is a quiet financial workspace: dense enough for live market work, but
+MarketLens is a quiet financial workspace: dense enough for live market work, but
 calm enough to keep the user's attention on a decision. This document is the
 small contract for new UI work in the renderer.
 
@@ -119,7 +119,7 @@ checks are:
 bun test
 bun run typecheck
 bun run build
-FINAGENT_AGENT_PROVIDER=local bun run test:e2e
+MARKETLENS_AGENT_PROVIDER=local bun run test:e2e
 ```
 
 Before shipping a new page, check 1440×900, 1280×800, and a larger viewport

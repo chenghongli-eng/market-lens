@@ -1,9 +1,9 @@
 import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { PortfolioImportDraft, PortfolioImportRow } from '@finagent/core';
+import type { PortfolioImportDraft, PortfolioImportRow } from '@marketlens/core';
 import { Button } from '../primitives/Button';
 import { Input } from '../primitives/Input';
-import { formatCurrency } from '@finagent/i18n';
+import { formatCurrency } from '@marketlens/i18n';
 import { formatQuantity } from '../../lib/money';
 
 /**

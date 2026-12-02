@@ -12,7 +12,7 @@ import type {
   ManualPortfolio,
   PortfolioImportDraft,
   PortfolioImportRow,
-} from '@finagent/core'
+} from '@marketlens/core'
 
 /** Generate a unique draft id. */
 export function createDraftId(): string {

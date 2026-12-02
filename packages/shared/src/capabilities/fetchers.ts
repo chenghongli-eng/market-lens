@@ -20,7 +20,7 @@ import type {
   Quote,
   StaticInfo,
   TradeTick,
-} from '@finagent/core';
+} from '@marketlens/core';
 import {
   getAccountPositions,
   getAssets,
@@ -45,7 +45,7 @@ import {
   type GetCalendarEventsOptions,
   type GetCashFlowOptions,
   type GetKlineOptions,
-} from '@finagent/longbridge-tools';
+} from '@marketlens/longbridge-tools';
 
 /**
  * Opt-in enriched fetch result for capability paths that need the router's

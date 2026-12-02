@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
-import type { NewsItem } from '@finagent/core';
+import type { NewsItem } from '@marketlens/core';
 import { activeSymbolAtom } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 
 type TFunc = (key: string, vars?: Record<string, unknown>) => string;
 
@@ -29,7 +29,7 @@ const relativeTime = (timestamp: number, t: TFunc): string => {
 
 export const NewsView: React.FC = () => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const symbol = useAtomValue(activeSymbolAtom);
 
   const [news, setNews] = useState<NewsItem[] | null>(null);

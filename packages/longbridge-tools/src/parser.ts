@@ -11,7 +11,7 @@ import type {
   PortfolioSnapshot,
   Quote,
   StaticInfo,
-} from '@finagent/core';
+} from '@marketlens/core';
 import {
   normalizeAssets,
   normalizeCashFlow,
@@ -35,7 +35,7 @@ import type {
   MarketTemperature,
   RatingDistribution,
   TradeTick,
-} from '@finagent/core/market-data';
+} from '@marketlens/core/market-data';
 
 interface RawQuoteResponse {
   symbol: string;

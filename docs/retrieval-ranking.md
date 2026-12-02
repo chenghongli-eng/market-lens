@@ -1,8 +1,8 @@
 # Retrieval ranking and deduplication
 
-Folio applies deterministic source normalization before news results enter
+MarketLens applies deterministic source normalization before news results enter
 Deep Research synthesis. The policy implementation is in
-`packages/shared/src/retrieval` and is versioned as `folio-retrieval-v1`.
+`packages/shared/src/retrieval` and is versioned as `marketlens-retrieval-v1`.
 
 The pipeline:
 
@@ -37,6 +37,6 @@ not part of ordinary unit tests or CI.
 ## Boundaries
 
 Version 1 does not fetch article bodies or resolve network redirects. Providers
-may supply a resolved `canonicalUrl`; otherwise Folio uses deterministic URL,
+may supply a resolved `canonicalUrl`; otherwise MarketLens uses deterministic URL,
 title, and excerpt signals. UI display of clusters and claim-level citation
 verification remain separate integration work.

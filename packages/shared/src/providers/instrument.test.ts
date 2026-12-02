@@ -9,7 +9,7 @@ import {
   type NewsItem,
   type Quote,
   type StaticInfo,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import {
   InstrumentCatalogStore,
@@ -18,7 +18,7 @@ import {
 } from './instrument.ts';
 import { ProviderFetchError, createRouterFetchers } from './router-fetchers.ts';
 import { ProviderRouter } from './router.ts';
-import type { CapabilityId, FinancialDataProvider, ProviderHealth, ProviderResult } from '@finagent/core';
+import type { CapabilityId, FinancialDataProvider, ProviderHealth, ProviderResult } from '@marketlens/core';
 
 const APPLE = DEFAULT_INSTRUMENT_CATALOG.find((item) => item.instrumentId === 'XNAS:AAPL')!;
 
@@ -47,7 +47,7 @@ describe('InstrumentCatalogStore', () => {
   });
 
   it('seeds, persists, and reloads the provider alias catalog', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'folio-instruments-'));
+    const dir = await mkdtemp(join(tmpdir(), 'marketlens-instruments-'));
     dirs.push(dir);
     const store = new InstrumentCatalogStore(new JsonFileStore(dir), () => 1_700_000_000_000);
     const first = await store.load();

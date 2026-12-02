@@ -1,6 +1,6 @@
 # Yahoo Finance 行情
 
-在未配置 Longbridge 或 Massive 时，Folio 也可以从 Yahoo Finance 获取**美股报价、日/周 K 线，以及简要公司资料**，无需 API 密钥。
+在未配置 Longbridge 或 Massive 时，MarketLens 也可以从 Yahoo Finance 获取**美股报价、日/周 K 线，以及简要公司资料**，无需 API 密钥。
 
 ## 这是什么
 
@@ -10,7 +10,7 @@
 - **仅美股。** 港股、A 股和新加坡标的仍走 Longbridge。指数代码（例如 `SPX`）会映射到 Yahoo 的指数代码（`^GSPC`）。
 - **仅日 K 与周 K。** 分钟级周期仍由实际支持它们的提供方处理。
 
-该接口可能随时变更、拦截客户端或限流。Folio 会把成功响应缓存约一分钟，并发送常见的浏览器 User-Agent，因为空的 User-Agent 会被拒绝。
+该接口可能随时变更、拦截客户端或限流。MarketLens 会把成功响应缓存约一分钟，并发送常见的浏览器 User-Agent，因为空的 User-Agent 会被拒绝。
 
 ## 如何启用
 

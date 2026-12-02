@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AlertRule, AlertRuleType } from '@finagent/core';
+import type { AlertRule, AlertRuleType } from '@marketlens/core';
 import { currencyForSymbol, formatMoney } from '../../lib/money';
 import {
   ArrowDownRight,

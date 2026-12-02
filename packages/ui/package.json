@@ -1,5 +1,5 @@
 {
-  "name": "@finagent/ui",
+  "name": "@marketlens/ui",
   "version": "0.1.0",
   "type": "module",
   "main": "./src/index.ts",
@@ -38,10 +38,10 @@
     "remark-gfm": "^4.0.1",
     "sonner": "^2.0.8",
     "tailwind-merge": "^2.5.4",
-    "@finagent/i18n": "workspace:*",
+    "@marketlens/i18n": "workspace:*",
     "react-i18next": "^15.0.0",
     "i18next": "^24.2.0",
-    "@finagent/core": "workspace:*"
+    "@marketlens/core": "workspace:*"
   },
   "devDependencies": {
     "@types/d3-hierarchy": "^3.1.7",

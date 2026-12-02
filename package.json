@@ -1,5 +1,5 @@
 {
-  "name": "finagent",
+  "name": "marketlens",
   "version": "0.4.0-beta.2",
   "private": true,
   "workspaces": [
@@ -22,7 +22,7 @@
     "eval:retrieval-ranking-live": "bun scripts/eval/retrieval-ranking-smoke.ts",
     "test:ui": "bun test packages/ui",
     "test:e2e": "cd apps/electron && bun run test:e2e",
-    "test:e2e:visible": "cd apps/electron && FINAGENT_E2E_VISIBLE=1 bun run test:e2e",
+    "test:e2e:visible": "cd apps/electron && MARKETLENS_E2E_VISIBLE=1 bun run test:e2e",
     "test:package-smoke": "cd apps/electron && bun run test:package-smoke",
     "test:release": "bun run release:check",
     "release:check": "bun run scripts/release-check.mjs",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { SkillReadiness } from '@finagent/core';
+import type { SkillReadiness } from '@marketlens/core';
 import type { SkillListItem } from '../../client';
 import { filterSkills, matchesSkillQuery, matchesSkillStatus } from './skillFilters';
 

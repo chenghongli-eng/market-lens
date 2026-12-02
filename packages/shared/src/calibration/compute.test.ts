@@ -6,7 +6,7 @@ import {
   type PerformanceHorizon,
   type ResearchOpinion,
   type ResearchOutcome,
-} from '@finagent/core'
+} from '@marketlens/core'
 import {
   RELIABILITY_SENSITIVITY,
   SAMPLE_CONFIDENCE_FULL_SAMPLES,

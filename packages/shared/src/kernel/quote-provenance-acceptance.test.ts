@@ -14,7 +14,7 @@ import type {
   ProviderResult,
   RuntimeSession,
   ToolDefinition,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { createCapabilityTools } from '../capabilities/pi-tools.ts';
 import { createMarketQuoteCapability } from '../capabilities/manifests/market-quote.ts';
 import { JsonFileStore } from '../storage/json-file-store.ts';
@@ -48,7 +48,7 @@ let dir = '';
 let clock = 10_000;
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-quote-provenance-'));
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-quote-provenance-'));
   clock = 10_000;
 });
 

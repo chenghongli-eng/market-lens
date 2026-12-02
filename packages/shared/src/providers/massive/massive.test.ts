@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'bun:test'
-import type { FinancialReport, Kline, ProviderResult, Quote, StaticInfo } from '@finagent/core'
-import { DEFAULT_INSTRUMENT_CATALOG, InstrumentResolver } from '@finagent/core'
+import type { FinancialReport, Kline, ProviderResult, Quote, StaticInfo } from '@marketlens/core'
+import { DEFAULT_INSTRUMENT_CATALOG, InstrumentResolver } from '@marketlens/core'
 import { MarketDataService } from '../../agent/market-data-service.ts'
 import { HeatmapService, parseHeatmapSource } from '../../heatmap/service.ts'
 import { ProviderRouter } from '../router.ts'

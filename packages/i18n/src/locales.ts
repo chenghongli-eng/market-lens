@@ -2,15 +2,15 @@
  * Locale resolution layer (V8 spec §17–18, §90).
  *
  * The *types* (`SupportedLocale`, `LocalePreference`) are domain contracts in
- * @finagent/core — this package owns the resolution logic and endonym labels.
+ * @marketlens/core — this package owns the resolution logic and endonym labels.
  */
 import {
   SUPPORTED_LOCALES as CORE_LOCALES,
   type LocalePreference,
   type SupportedLocale,
-} from '@finagent/core';
+} from '@marketlens/core';
 
-export type { LocalePreference, SupportedLocale } from '@finagent/core';
+export type { LocalePreference, SupportedLocale } from '@marketlens/core';
 
 /** Guard for untrusted IPC / storage values (repo rule: no `any`, type guards). */
 export function isSupportedLocale(value: unknown): value is SupportedLocale {

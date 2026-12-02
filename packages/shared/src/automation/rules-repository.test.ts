@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
-import type { AutomationRule, AutomationRun } from '@finagent/core'
+import type { AutomationRule, AutomationRun } from '@marketlens/core'
 import { JsonFileStore } from '../storage/json-file-store.ts'
 import { AutomationRuleRepository, AutomationRunRepository } from './rules-repository.ts'
 
@@ -11,7 +11,7 @@ let dir = ''
 let store: JsonFileStore
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-automation-'))
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-automation-'))
   store = new JsonFileStore(dir)
 })
 

@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { AgentEvent, AgentEventPayload, ApiError, TokenUsage, ToolCall } from '@finagent/core';
+import type { AgentEvent, AgentEventPayload, ApiError, TokenUsage, ToolCall } from '@marketlens/core';
 import { toFiniteNumber } from '../guards.ts';
 
 export interface PiEventAdapterOptions {
@@ -16,7 +16,7 @@ export interface AdaptedRunOutcome {
 }
 
 /**
- * Converts raw Pi JSONL events into Folio AgentEvents for one run.
+ * Converts raw Pi JSONL events into MarketLens AgentEvents for one run.
  *
  * Pure mapping layer: the UI never sees Pi event shapes. The adapter is
  * stateful per run (tracks the streaming answer and live tool calls) and is
@@ -37,7 +37,7 @@ export class PiEventAdapter {
     this.now = options.now ?? Date.now;
   }
 
-  /** Feed one raw Pi event; returns the Folio events it maps to. */
+  /** Feed one raw Pi event; returns the MarketLens events it maps to. */
   consume(event: Record<string, unknown>): AgentEvent[] {
     const type = String(event.type ?? 'unknown');
 

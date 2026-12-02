@@ -6,7 +6,7 @@ import type {
   PortfolioSnapshot,
   Quote,
   ScreeningCandidate,
-} from '@finagent/core';
+} from '@marketlens/core';
 import type { DailyBrief } from '../client/automation';
 import type { MarketPulseSnapshot } from '../client/pulse';
 

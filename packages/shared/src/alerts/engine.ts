@@ -3,7 +3,7 @@ import type {
   AlertTriggerEvent,
   CapabilityRegistry,
   MarketStatus,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { evaluateRule } from './evaluators.ts';
 import {
   isAnyMarketOpen,

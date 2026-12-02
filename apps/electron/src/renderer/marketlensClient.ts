@@ -6,14 +6,14 @@ import type {
   StreamEvent,
   ThesisImpact,
   WorkspaceContext,
-} from '@finagent/core';
-import { fallbackClient, type FinagentClient } from '@finagent/ui';
+} from '@marketlens/core';
+import { fallbackClient, type MarketLensClient } from '@marketlens/ui';
 
 function ipcResult<T>(promise: Promise<unknown>): Promise<ApiResult<T>> {
   return promise as Promise<ApiResult<T>>;
 }
 
-function createElectronClient(): FinagentClient {
+function createElectronClient(): MarketLensClient {
   if (!window.electronAPI) {
     return fallbackClient;
   }
@@ -205,4 +205,4 @@ function createElectronClient(): FinagentClient {
   };
 }
 
-export const finagentClient: FinagentClient = createElectronClient();
+export const marketlensClient: MarketLensClient = createElectronClient();

@@ -1,7 +1,7 @@
 // Stream Event Protocol v1 — replay 全链路 E2E（issue #27）。
 //
 // 与 stream-history.test.ts（纯内存历史单测）不同，这里走真实运行链路：
-// RunManager + LocalRuntimeAdapter（FINAGENT_AGENT_PROVIDER=local 时 E2E
+// RunManager + LocalRuntimeAdapter（MARKETLENS_AGENT_PROVIDER=local 时 E2E
 // 使用的同一 runtime）+ 真实持久化仓储，验证 ADR 0001 的 replay 契约：
 //   1. sequence 每 run 严格单调 +1（所有生产者共同遵守的协议契约）；
 //   2. 无实时订阅者时事件仍入历史（reconnect 的数据源保证）；
@@ -14,7 +14,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
-import type { StreamEvent, ToolDefinition } from '@finagent/core';
+import type { StreamEvent, ToolDefinition } from '@marketlens/core';
 import { LocalRuntimeAdapter } from '../agent/local-runtime-adapter.ts';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { MessageRepository } from '../storage/message-repository.ts';
@@ -27,7 +27,7 @@ let dir = '';
 let clock = 1000;
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-stream-e2e-'));
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-stream-e2e-'));
   clock = 1000;
 });
 

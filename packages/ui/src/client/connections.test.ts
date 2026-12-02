@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import type { ApiResult, ProviderCoverage, ProviderHealth } from '@finagent/core';
-import { fallbackClient, type FinagentClient } from '../client';
+import type { ApiResult, ProviderCoverage, ProviderHealth } from '@marketlens/core';
+import { fallbackClient, type MarketLensClient } from '../client';
 import {
   connectProvider,
   disconnectProvider,
@@ -50,8 +50,8 @@ const REPORT: HealthCheckReport = {
 };
 
 function clientWithConnections(
-  overrides: Partial<FinagentClient['connections']> = {}
-): FinagentClient {
+  overrides: Partial<MarketLensClient['connections']> = {}
+): MarketLensClient {
   return {
     ...fallbackClient,
     connections: {
@@ -84,7 +84,7 @@ describe('connections client module', () => {
   });
 
   it('degrades to [] when the channel is absent', async () => {
-    const client: FinagentClient = { ...fallbackClient, connections: undefined };
+    const client: MarketLensClient = { ...fallbackClient, connections: undefined };
     expect(await loadConnections(client)).toEqual([]);
   });
 
@@ -95,7 +95,7 @@ describe('connections client module', () => {
   });
 
   it('loads health report through unwrapIpcResult and nulls on absence', async () => {
-    const withHealth: FinagentClient = {
+    const withHealth: MarketLensClient = {
       ...fallbackClient,
       health: { check: async () => ({ ok: true, data: REPORT }) },
     };
@@ -113,7 +113,7 @@ describe('connections client module', () => {
   });
 
   it('reports CHANNEL_UNAVAILABLE when the channel is missing', async () => {
-    const client: FinagentClient = { ...fallbackClient, connections: undefined };
+    const client: MarketLensClient = { ...fallbackClient, connections: undefined };
     const result = await setProviderConfig(client, 'massive', { apiKey: 'k' });
     expect(result.ok).toBe(false);
     expect(result.error?.code).toBe('CHANNEL_UNAVAILABLE');

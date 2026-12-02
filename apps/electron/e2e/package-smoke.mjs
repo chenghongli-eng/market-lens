@@ -1,11 +1,11 @@
-// Folio packaged-app smoke test — launches the electron-builder output from
+// MarketLens packaged-app smoke test — launches the electron-builder output from
 // OUTSIDE the source repo and asserts the packaged app is self-contained:
 // window renders, skills load from process.resourcesPath, agent tools are
 // present, and a local agent run completes.
 //
 //   bun run test:package-smoke
 //
-// Prerequisite: `bun run package` must have produced dist/electron/mac*/Folio.app.
+// Prerequisite: `bun run package` must have produced dist/electron/mac*/MarketLens.app.
 
 import { execSync, spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, statSync } from 'node:fs';
@@ -25,10 +25,10 @@ const distDir = join(repoRoot, 'dist', 'electron');
 const CDP_PORT = 9334;
 const CDP_URL = `http://127.0.0.1:${CDP_PORT}`;
 
-// FINAGENT_E2E_KEEP_OPEN=1 — debugging only, NEVER in automated runs: leave
+// MARKETLENS_E2E_KEEP_OPEN=1 — debugging only, NEVER in automated runs: leave
 // the app running when the harness finishes and print where it is, instead of
 // killing it. Automated runs/CI rely on the harness cleaning up its port.
-const KEEP_OPEN = process.env.FINAGENT_E2E_KEEP_OPEN === '1';
+const KEEP_OPEN = process.env.MARKETLENS_E2E_KEEP_OPEN === '1';
 function shutdown(appProcess) {
   if (KEEP_OPEN) {
     console.log(
@@ -57,12 +57,12 @@ function findAppBinary() {
   }
   for (const entry of readdirSync(distDir)) {
     if (!entry.startsWith('mac')) continue;
-    const candidate = join(distDir, entry, 'Folio.app', 'Contents', 'MacOS', 'Folio');
+    const candidate = join(distDir, entry, 'MarketLens.app', 'Contents', 'MacOS', 'MarketLens');
     if (existsSync(candidate) && statSync(candidate).isFile()) {
       return candidate;
     }
   }
-  throw new Error(`No Folio.app binary found under ${distDir}/mac*.`);
+  throw new Error(`No MarketLens.app binary found under ${distDir}/mac*.`);
 }
 
 async function waitForPage(context, timeoutMs) {
@@ -102,17 +102,17 @@ async function main() {
   } catch {
     // Nothing to clean.
   }
-  const userDataDir = mkdtempSync(join(tmpdir(), 'folio-smoke-'));
+  const userDataDir = mkdtempSync(join(tmpdir(), 'marketlens-smoke-'));
 
   const appProcess = spawn(appBinary, [`--remote-debugging-port=${CDP_PORT}`, '--no-sandbox'], {
     cwd: tmpdir(),
     stdio: 'ignore',
     env: {
       ...process.env,
-      FINAGENT_AGENT_PROVIDER: 'local',
-      FINAGENT_E2E: '1',
-      FINAGENT_E2E_HIDDEN: '1',
-      FINAGENT_USER_DATA_DIR: userDataDir,
+      MARKETLENS_AGENT_PROVIDER: 'local',
+      MARKETLENS_E2E: '1',
+      MARKETLENS_E2E_HIDDEN: '1',
+      MARKETLENS_USER_DATA_DIR: userDataDir,
     },
   });
 

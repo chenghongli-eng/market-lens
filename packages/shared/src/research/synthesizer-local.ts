@@ -5,7 +5,7 @@ import type {
   ResearchSynthesisInput,
   ResearchSynthesizer,
   ResearchVerdict,
-} from '@finagent/core';
+} from '@marketlens/core';
 import { CAPABILITY_TITLES as SECTION_TITLES } from './planner.ts';
 
 /**

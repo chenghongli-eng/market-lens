@@ -27,8 +27,8 @@ Baseline: ca52f6b3bd50c463afe3973c7d170c3cc6d68d59 (unmodified main checkout wit
 Actual command, from repository root, after loading the local DeepSeek key into the process environment:
 
 ```powershell
-$env:FINAGENT_RECOVERY_OUTPUT = '<absolute path to a fresh output directory>'
-$env:FINAGENT_RECOVERY_NEWS_RELAY = '1'
+$env:MARKETLENS_RECOVERY_OUTPUT = '<absolute path to a fresh output directory>'
+$env:MARKETLENS_RECOVERY_NEWS_RELAY = '1'
 bun apps/electron/e2e/research-recovery-kernel.ts
 ```
 
@@ -103,4 +103,4 @@ The Electron/Pi desktop harness is provided at `apps/electron/e2e/research-recov
 
 Longbridge MCP quote/news calls succeeded. Longbridge CLI 0.28.5 was installed and checksum-verified, and its updater confirmed the version is current, but its default credential directory could not be created in this sandbox. The official Longbridge Skill was installed in the work directory and read. The DeepSeek key passed authentication, available-balance and real completion checks; no key or authorization code is committed.
 
-Pi CLI 0.73.1 was also installed outside the repository and configured with a custom DeepSeek provider using an environment-variable API key. Its direct `--provider deepseek --model deepseek-chat --no-session --no-extensions --no-skills --no-prompt-templates --mode text --print 'Reply with exactly OK. Do not use any tools.'` smoke test returned `OK`, exit 0. This verifies the Pi provider configuration, but does not claim validation of Folio's piped Pi RPC or extension integration.
+Pi CLI 0.73.1 was also installed outside the repository and configured with a custom DeepSeek provider using an environment-variable API key. Its direct `--provider deepseek --model deepseek-chat --no-session --no-extensions --no-skills --no-prompt-templates --mode text --print 'Reply with exactly OK. Do not use any tools.'` smoke test returned `OK`, exit 0. This verifies the Pi provider configuration, but does not claim validation of MarketLens's piped Pi RPC or extension integration.

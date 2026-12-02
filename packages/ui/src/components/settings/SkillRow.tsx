@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { SkillReadiness } from '@finagent/core';
+import type { SkillReadiness } from '@marketlens/core';
 import type { SkillListItem } from '../../client';
 import { SkillReadinessBadge } from './SkillReadinessBadge';
 import { SkillToggle } from './SkillToggle';

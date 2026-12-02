@@ -1,7 +1,7 @@
-# Folio
+# MarketLens
 
 <p align="center">
-  <img src="packages/ui/src/assets/folio-logo.png" alt="Folio logo" width="96" />
+  <img src="packages/ui/src/assets/marketlens-logo.png" alt="MarketLens logo" width="96" />
 </p>
 
 <p align="center">
@@ -14,31 +14,31 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/helsome/folio/releases">发布版本</a> ·
+  <a href="https://github.com/chenghongli-eng/market-lens/releases">发布版本</a> ·
   <a href="docs/architecture.zh-CN.md">系统架构</a> ·
   <a href="docs/PRD.md">产品需求</a>
 </p>
 
-> 行情终端告诉你 **What happened**。Folio 的 Agent 用来回答 **Why does this matter to you**，记下 **What did you believe before**，并继续追踪 **What changed**。
+> 行情终端告诉你 **What happened**。MarketLens 的 Agent 用来回答 **Why does this matter to you**，记下 **What did you believe before**，并继续追踪 **What changed**。
 
 ## 我们的产品
 
-Folio 是面向公开市场投资者的桌面研究环境。左侧是导航，中间是金融工作区（自选、K 线、财报、新闻、研究报告），右侧常驻一个能看见当前页面和标的的 Agent 副驾驶。选中哪只股票，K 线、概览、研究和 Agent 上下文一起切换。
+MarketLens 是面向公开市场投资者的桌面研究环境。左侧是导航，中间是金融工作区（自选、K 线、财报、新闻、研究报告），右侧常驻一个能看见当前页面和标的的 Agent 副驾驶。选中哪只股票，K 线、概览、研究和 Agent 上下文一起切换。
 
-Folio 本地优先：会话、凭证和研究状态默认留在本机。行情与模型是显式接入的提供方，密钥放在主进程的凭证库里。
+MarketLens 本地优先：会话、凭证和研究状态默认留在本机。行情与模型是显式接入的提供方，密钥放在主进程的凭证库里。
 
-> Folio 是研究与决策支持工具，只读。能力注册表里没有下单或交易能力。
+> MarketLens 是研究与决策支持工具，只读。能力注册表里没有下单或交易能力。
 
 当前包版本：`0.4.0-beta.2`。
 
 ## 截图
 
-下面的图来自 macOS 上 Folio `0.4.0-beta.2` 的一次真实运行（Electron）。美股报价和日/周 K 线来自 Yahoo Finance，界面标注为延迟行情。这台机器没有安装 Longbridge CLI，因此财报、新闻、盘口等依赖 Longbridge 的区域写明不可用。投资组合和事件页使用应用自带的示例数据，页面上有「示例数据」标记。
+下面的图来自 macOS 上 MarketLens `0.4.0-beta.2` 的一次真实运行（Electron）。美股报价和日/周 K 线来自 Yahoo Finance，界面标注为延迟行情。这台机器没有安装 Longbridge CLI，因此财报、新闻、盘口等依赖 Longbridge 的区域写明不可用。投资组合和事件页使用应用自带的示例数据，页面上有「示例数据」标记。
 
 ### 今日
 
 <p align="center">
-  <img src="docs/screenshots/today.jpg" alt="Folio 今日页：资产概览、自选异动、即将到来的事件和右侧 Agent" width="900" />
+  <img src="docs/screenshots/today.jpg" alt="MarketLens 今日页：资产概览、自选异动、即将到来的事件和右侧 Agent" width="900" />
 </p>
 
 <p align="center">
@@ -164,12 +164,12 @@ Folio 本地优先：会话、凭证和研究状态默认留在本机。行情�
 ### 评测
 
 <p align="center">
-  <img src="docs/screenshots/evaluation.jpg" alt="评测中心概览：folio-agent-v1 fixture 实验" width="49%" />
+  <img src="docs/screenshots/evaluation.jpg" alt="评测中心概览：marketlens-agent-v1 fixture 实验" width="49%" />
   <img src="docs/screenshots/evaluation-detail.jpg" alt="实验详情：指标得分和用例运行记录" width="49%" />
 </p>
 
 <p align="center">
-  <em>评测中心：概览、实验、模型对比、失败模式。图中是本地 fixture 实验 <code>folio-agent-v1</code>（15 次运行），用来查看任务完成、工具选择、证据和时效等维度，不是对外的收益承诺。</em>
+  <em>评测中心：概览、实验、模型对比、失败模式。图中是本地 fixture 实验 <code>marketlens-agent-v1</code>（15 次运行），用来查看任务完成、工具选择、证据和时效等维度，不是对外的收益承诺。</em>
 </p>
 
 ### 设置、连接与个人
@@ -260,7 +260,7 @@ Folio 本地优先：会话、凭证和研究状态默认留在本机。行情�
 
 - **AgentKernel**：`SessionManager` 持久化会话；`RunManager` 保证同一时间一个 run，并在超时、崩溃或工具失败时收敛。
 - **运行时**：`PiRuntimeAdapter` 通过 JSONL / stdio RPC 驱动 Pi；`LocalRuntimeAdapter` 用于确定性路径和测试。
-- **会话**：每个 Folio 会话对应一个 Pi 会话文件。工作区上下文随提问传入，不写进长期会话文件。
+- **会话**：每个 MarketLens 会话对应一个 Pi 会话文件。工作区上下文随提问传入，不写进长期会话文件。
 - **能力注册表**：只读能力的单一事实来源，同时生成 Pi 工具、驱动 UI 是否可用、以及技能就绪。没有交易能力。个人页在本次运行中显示 20 项可用能力。
 - **ProviderRouter**：主源加备用，返回带来源的 `ProviderResult`。界面上的「Yahoo Finance · Delayed」来自这条链路。
 - **研究综合**：综合阶段基于已取到的数据包写报告，并对进入提示词的外部文本做清洗。
@@ -276,7 +276,7 @@ Folio 本地优先：会话、凭证和研究状态默认留在本机。行情�
 
 - 评测中心查看实验、基线、模型对比、失败模式、案例详情和人工反馈。
 - 维度包括任务完成、工具选择与参数、证据/来源、时延、失败恢复、研究完整性和决策可用性。
-- `folio-agent-v1` 含 86 个案例（黄金路径、困难、长尾、工具失败、回归、对抗）。另有深度研究金标集 `deep-research-gold-v1`。
+- `marketlens-agent-v1` 含 86 个案例（黄金路径、困难、长尾、工具失败、回归、对抗）。另有深度研究金标集 `deep-research-gold-v1`。
 - 追踪可接 LangSmith 或 Langfuse，默认关闭。隐私级别和 API 密钥在设置中单独管理，界面不回显密钥。
 - PR 使用确定性的 `bun run eval:smoke`。完整 benchmark 用 `bun run eval:full`，按需或定时运行。
 
@@ -330,7 +330,7 @@ Yahoo Finance / Longbridge / Massive
 
 ### 面向用户
 
-从[发布页面](https://github.com/helsome/folio/releases)下载最新的 macOS 构建。启动后：
+从[发布页面](https://github.com/chenghongli-eng/market-lens/releases)下载最新的 macOS 构建。启动后：
 
 1. 可以直接浏览工作台。未接入的组合、事件等模块显示带「示例数据」标记的内置内容。
 2. 在 **设置 → LLM** 配置模型提供方。运行时、默认模型和思考等级在 **设置 → 通用**。
@@ -351,18 +351,18 @@ longbridge auth login
 > **Windows**：在普通（非管理员）开发终端下，先开启「开发人员模式」（设置 → 系统 → 开发者选项）。否则 Bun 安装 workspace 符号链接依赖时，可能出现 `node_modules` 空目录、缺少 `.bin` 或 `tsc not found`。已有符号链接权限或以提升权限运行的进程不受此限制。
 
 ```bash
-git clone https://github.com/helsome/folio.git
-cd folio
+git clone https://github.com/chenghongli-eng/market-lens.git
+cd market-lens
 bun install
 
 # 开发模式启动 Electron 渲染进程
 bun run dev
 
 # 确定性本地 Agent，不需要外部 LLM
-FINAGENT_AGENT_PROVIDER=local bun run dev
+MARKETLENS_AGENT_PROVIDER=local bun run dev
 
 # 离线演示：真实提供方不可用时回退到内置示例数据
-FINAGENT_AGENT_PROVIDER=local FINAGENT_DEMO_DATA=1 bun run dev
+MARKETLENS_AGENT_PROVIDER=local MARKETLENS_DEMO_DATA=1 bun run dev
 ```
 
 ### 命令
@@ -394,7 +394,7 @@ FINAGENT_AGENT_PROVIDER=local FINAGENT_DEMO_DATA=1 bun run dev
 
 ## 项目状态
 
-Folio 处于测试版，当前包通道为 `0.4.0-beta.2`。仓库包含研究工作区、深度研究、投资逻辑、对比、机会发现、组合与风险、提醒与事件、技能、命令面板，以及设置里的评测中心。
+MarketLens 处于测试版，当前包通道为 `0.4.0-beta.2`。仓库包含研究工作区、深度研究、投资逻辑、对比、机会发现、组合与风险、提醒与事件、技能、命令面板，以及设置里的评测中心。
 
 已知限制和发布决策见 [`docs/release-gates.zh-CN.md`](docs/release-gates.zh-CN.md)（[英文](docs/release-gates.md)）和 [`docs/provider-b-decision.zh-CN.md`](docs/provider-b-decision.zh-CN.md)（[英文](docs/provider-b-decision.md)）。
 

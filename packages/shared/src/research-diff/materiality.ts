@@ -1,4 +1,4 @@
-import type { ResearchChange } from '@finagent/core'
+import type { ResearchChange } from '@marketlens/core'
 
 /**
  * Deterministic materiality rules for research diffs (spec §25).

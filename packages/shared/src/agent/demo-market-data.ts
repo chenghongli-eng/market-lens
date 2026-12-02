@@ -1,4 +1,4 @@
-import type { Holding, Kline, PortfolioAccount, PortfolioSnapshot, Quote } from '@finagent/core';
+import type { Holding, Kline, PortfolioAccount, PortfolioSnapshot, Quote } from '@marketlens/core';
 import type { MarketDataFetchers } from './market-data-service.ts';
 import type { CapabilityFetchers, CapabilityFetchResult } from '../capabilities/fetchers.ts';
 
@@ -6,7 +6,7 @@ type QuoteResultFetcher = (symbol: string, signal?: AbortSignal) => Promise<Capa
 
 /**
  * Built-in sample data for the offline demo path (#31 E2E, README offline
- * promise). `FINAGENT_DEMO_DATA=1` makes provider-unavailable fetchers fall
+ * promise). `MARKETLENS_DEMO_DATA=1` makes provider-unavailable fetchers fall
  * back to these deterministic values so the Copilot can demonstrate typed
  * answer blocks without any vendor credential. Mirrors the renderer demo
  * specs (`packages/ui/src/demo/demoData.ts`); every surface built on it MUST

@@ -1,4 +1,4 @@
-import type { PortfolioRiskReport } from '@finagent/core';
+import type { PortfolioRiskReport } from '@marketlens/core';
 import { unwrapIpcResult } from './unwrap';
 
 /**

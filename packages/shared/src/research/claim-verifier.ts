@@ -1,4 +1,4 @@
-import type { ResearchReport } from '@finagent/core';
+import type { ResearchReport } from '@marketlens/core';
 import type { JudgeClient } from '../evaluation/judge-client.ts';
 import { buildReportEvidenceBundle } from '../evidence/contract.ts';
 import { createCodeError } from '../agent/errors.ts';

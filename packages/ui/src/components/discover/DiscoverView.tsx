@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useTranslation } from 'react-i18next'
-import type { SupportedLocale } from '@finagent/i18n'
-import type { ScreeningCandidate, ScreeningRun, ScreeningStrategy } from '@finagent/core'
+import type { SupportedLocale } from '@marketlens/i18n'
+import type { ScreeningCandidate, ScreeningRun, ScreeningStrategy } from '@marketlens/core'
 import { activeSymbolAtom, addToWatchlistAtom, navSectionAtom, watchlistAtom, settingsTabAtom } from '../../atoms'
 import { compareSymbolsAtom } from '../../atoms/compareAtoms'
 import {
@@ -22,7 +22,7 @@ import {
   pendingResearchStrategyAtom,
   researchOriginAtom,
 } from '../../atoms/discoverAtoms'
-import { useFinagentClient } from '../../client'
+import { useMarketLensClient } from '../../client'
 import { getScreeningRun, listScreeningRuns, runScreening } from '../../client/screening'
 import { Button } from '../primitives/Button'
 import { CandidateCard, type CandidateAction } from './CandidateCard'
@@ -50,7 +50,7 @@ type DiscoverMode = 'browse' | 'running' | 'results'
 export const DiscoverView: React.FC = () => {
   const { t, i18n } = useTranslation()
   const locale = i18n.language as SupportedLocale
-  const client = useFinagentClient()
+  const client = useMarketLensClient()
   const watchlist = useAtomValue(watchlistAtom)
   const [running, setRunning] = useAtom(screeningRunningStrategyAtom)
   const [results, setResults] = useAtom(screeningResultsAtom)
@@ -178,7 +178,7 @@ export const DiscoverView: React.FC = () => {
       type="button"
       onClick={handleBack}
       data-testid="discover-back"
-      className="folio-pilot-toolbar-button shrink-0"
+      className="marketlens-pilot-toolbar-button shrink-0"
     >
       ← {t('discover.back')}
     </button>
@@ -203,9 +203,9 @@ export const DiscoverView: React.FC = () => {
   const resultList = (
     <>
       {results && results.length > 0 && (
-        <div className="folio-pilot-table">
+        <div className="marketlens-pilot-table">
           <div
-            className="folio-pilot-table-header"
+            className="marketlens-pilot-table-header"
             data-testid="discover-results-header"
           >
             <span>{t('discover.security')}</span>
@@ -230,14 +230,14 @@ export const DiscoverView: React.FC = () => {
 
   // ── Render by mode ────────────────────────────────────────────────────────
   return (
-    <div ref={scrollRef} className="folio-discover-view folio-pilot-shell h-full overflow-y-auto p-4" data-testid="discover-view">
+    <div ref={scrollRef} className="marketlens-discover-view marketlens-pilot-shell h-full overflow-y-auto p-4" data-testid="discover-view">
       {mode === 'browse' && (
         <>
-          <div className="folio-pilot-page-header mb-4">
+          <div className="marketlens-pilot-page-header mb-4">
             <div>
-              <div className="folio-pilot-eyebrow">{t('discover.title')}</div>
-              <h1 className="folio-pilot-title">{t('discover.title')}</h1>
-              <p className="folio-pilot-subtitle">{t('discover.subtitle', { scope })}</p>
+              <div className="marketlens-pilot-eyebrow">{t('discover.title')}</div>
+              <h1 className="marketlens-pilot-title">{t('discover.title')}</h1>
+              <p className="marketlens-pilot-subtitle">{t('discover.subtitle', { scope })}</p>
             </div>
           </div>
 
@@ -245,7 +245,7 @@ export const DiscoverView: React.FC = () => {
             <div
               role="alert"
               data-testid="discover-error"
-              className="folio-pilot-status mb-3 border-destructive/30 bg-destructive/6 text-destructive"
+              className="marketlens-pilot-status mb-3 border-destructive/30 bg-destructive/6 text-destructive"
             >
               {error}
             </div>
@@ -280,7 +280,7 @@ export const DiscoverView: React.FC = () => {
             {runsLoading ? (
               <div className="py-4 text-center text-[12.5px] text-foreground/40">{t('common.loading')}</div>
             ) : runs.length === 0 ? (
-              <div className="folio-pilot-status py-4 text-center">
+              <div className="marketlens-pilot-status py-4 text-center">
                 {t('discover.noRuns')}
               </div>
             ) : (
@@ -292,13 +292,13 @@ export const DiscoverView: React.FC = () => {
 
       {mode === 'running' && (
         <div data-testid="discover-running" className="flex flex-col gap-4">
-          <div className="folio-pilot-toolbar justify-between">
+          <div className="marketlens-pilot-toolbar justify-between">
             {backButton}
             <div className="min-w-0 text-right">
               {rerunButton}
             </div>
           </div>
-          <div className="folio-pilot-status relative overflow-hidden">
+          <div className="marketlens-pilot-status relative overflow-hidden">
             <SubtleDotField />
             <div className="flex items-center gap-3">
               <span
@@ -324,16 +324,16 @@ export const DiscoverView: React.FC = () => {
       {mode === 'results' && (
         <ContentReveal testId="discover-results-reveal">
           <div data-testid="discover-results" aria-label={t('discover.resultsAria')} className="flex flex-col gap-4">
-          <div className="folio-pilot-toolbar justify-between">
+          <div className="marketlens-pilot-toolbar justify-between">
             {backButton}
-            <div className="folio-pilot-toolbar">
+            <div className="marketlens-pilot-toolbar">
               <button
                 type="button"
                 onClick={() => setHistoryOpen((value) => !value)}
                 aria-haspopup="true"
                 aria-expanded={historyOpen}
                 data-testid="discover-history-toggle"
-                className="folio-pilot-toolbar-button shrink-0"
+                className="marketlens-pilot-toolbar-button shrink-0"
               >
                 {t('discover.previousRuns')}
               </button>
@@ -351,11 +351,11 @@ export const DiscoverView: React.FC = () => {
             </div>
           )}
 
-          <div className="folio-pilot-page-header">
+          <div className="marketlens-pilot-page-header">
             <div>
-              <div className="folio-pilot-eyebrow">{t('discover.resultsAria')}</div>
-              <h1 className="folio-pilot-title">{runTitle}</h1>
-              <p className="folio-pilot-subtitle">
+              <div className="marketlens-pilot-eyebrow">{t('discover.resultsAria')}</div>
+              <h1 className="marketlens-pilot-title">{runTitle}</h1>
+              <p className="marketlens-pilot-subtitle">
                 {t('discover.candidates', { count: results?.length ?? 0 })} · {scope}
               </p>
             </div>
@@ -365,7 +365,7 @@ export const DiscoverView: React.FC = () => {
             <div
               role="alert"
               data-testid="discover-error"
-              className="folio-pilot-status border-destructive/30 bg-destructive/6 text-destructive"
+              className="marketlens-pilot-status border-destructive/30 bg-destructive/6 text-destructive"
             >
               {error}
             </div>
@@ -376,7 +376,7 @@ export const DiscoverView: React.FC = () => {
             <div
               role="status"
               data-testid="discover-provider-warning"
-              className="folio-pilot-status folio-pilot-status--warning"
+              className="marketlens-pilot-status marketlens-pilot-status--warning"
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="text-[12.5px] font-medium text-foreground">{t('discover.providerWarning')}</div>
@@ -384,7 +384,7 @@ export const DiscoverView: React.FC = () => {
                   type="button"
                   onClick={goToConnections}
                   data-testid="discover-goto-connections"
-                  className="folio-pilot-toolbar-button shrink-0 text-accent"
+                  className="marketlens-pilot-toolbar-button shrink-0 text-accent"
                 >
                   {t('discover.goToConnections')}
                 </button>
@@ -407,7 +407,7 @@ export const DiscoverView: React.FC = () => {
           {hasFailures && results && results.length > 0 && (
             <div
               data-testid="discover-failures"
-              className="folio-pilot-status folio-pilot-status--partial py-1.5"
+              className="marketlens-pilot-status marketlens-pilot-status--partial py-1.5"
             >
               {t('discover.partialData')}
             </div>
@@ -416,7 +416,7 @@ export const DiscoverView: React.FC = () => {
           {results && results.length === 0 ? (
             <div
               data-testid="discover-empty"
-              className="folio-pilot-status py-6 text-center"
+              className="marketlens-pilot-status py-6 text-center"
             >
               <div className="text-[13px] font-medium text-foreground">{t('discover.noCandidates')}</div>
               <ul className="mx-auto mt-2 inline-block list-disc space-y-0.5 pl-5 text-left text-[12px] text-foreground/54">

@@ -10,7 +10,7 @@ import type {
   Quote,
   RiskSeverity,
   RiskSignal,
-} from '@finagent/core';
+} from '@marketlens/core';
 import type { CapabilityExecutor, RunOutcome } from '../capabilities/executor.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;

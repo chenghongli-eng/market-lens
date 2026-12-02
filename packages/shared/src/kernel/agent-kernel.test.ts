@@ -2,7 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
-import type { AgentEvent, Kline, PortfolioSnapshot, Quote } from '@finagent/core';
+import type { AgentEvent, Kline, PortfolioSnapshot, Quote } from '@marketlens/core';
 import { AgentKernel } from './agent-kernel.ts';
 import { MarketDataService } from '../agent/market-data-service.ts';
 
@@ -54,7 +54,7 @@ const portfolio: PortfolioSnapshot = {
 let dir = '';
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-e2e-'));
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-e2e-'));
 });
 
 afterEach(async () => {

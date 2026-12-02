@@ -2,12 +2,12 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { hierarchy, treemap, treemapSquarify } from 'd3-hierarchy';
 import { useTranslation } from 'react-i18next';
 import { RefreshCw, Table2, LayoutGrid } from 'lucide-react';
-import { formatDateTime, formatPercent, formatPercentRatio } from '@finagent/i18n';
-import type { HeatmapSnapshot, HeatmapSourceSnapshot, HeatmapTile } from '@finagent/core';
-import { heatmapColor } from '@finagent/core';
+import { formatDateTime, formatPercent, formatPercentRatio } from '@marketlens/i18n';
+import type { HeatmapSnapshot, HeatmapSourceSnapshot, HeatmapTile } from '@marketlens/core';
+import { heatmapColor } from '@marketlens/core';
 import { useAtomValue } from 'jotai';
 import { activeSymbolAtom } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import { Button } from '../primitives/Button';
 
 type DisplayMode = 'equal' | 'weight';
@@ -70,7 +70,7 @@ export function HeatmapPanel({
   onResearch: (tile: HeatmapTile) => void;
 }) {
   const { t } = useTranslation('portfolio');
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const activeSymbol = useAtomValue(activeSymbolAtom);
   const [loadedSnapshot, setSnapshot] = useState<HeatmapSnapshot | null>(null);
   const snapshot = loadedSnapshot?.source.id === source.id && loadedSnapshot.source.revision === source.revision

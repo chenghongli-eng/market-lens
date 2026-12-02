@@ -1,5 +1,5 @@
 {
-  "name": "@finagent/i18n",
+  "name": "@marketlens/i18n",
   "version": "0.1.0",
   "type": "module",
   "main": "./src/index.ts",
@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "i18next": "^24.2.0",
-    "@finagent/core": "workspace:*"
+    "@marketlens/core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.6.0"

@@ -1,4 +1,4 @@
-import type { EvaluationSettings, PrivacyLevel } from '@finagent/core';
+import type { EvaluationSettings, PrivacyLevel } from '@marketlens/core';
 import { NoopEvaluationBackend, type EvaluationBackend, type FetchLike } from '../backend.ts';
 import { LangfuseEvaluationBackend, isLangfuseTracingEnabled, langfuseCredentialsFromEnv, parseLangfuseCredential } from './backend.ts';
 

@@ -1,7 +1,7 @@
-# Folio
+# MarketLens
 
 <p align="center">
-  <img src="packages/ui/src/assets/folio-logo.png" alt="Folio logo" width="96" />
+  <img src="packages/ui/src/assets/marketlens-logo.png" alt="MarketLens logo" width="96" />
 </p>
 
 <p align="center">
@@ -14,31 +14,31 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/helsome/folio/releases">Releases</a> ·
+  <a href="https://github.com/chenghongli-eng/market-lens/releases">Releases</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="docs/PRD.md">Product requirements</a>
 </p>
 
-> A quote terminal tells you **What happened**. Folio’s agent is there to answer **Why does this matter to you**, record **What did you believe before**, and keep tracking **What changed**.
+> A quote terminal tells you **What happened**. MarketLens’s agent is there to answer **Why does this matter to you**, record **What did you believe before**, and keep tracking **What changed**.
 
 ## Our Product
 
-Folio is a desktop research environment for public-market investors. Navigation sits on the left, the finance workspace (watchlist, K-line, filings, news, research reports) sits in the center, and an agent copilot that can see the current page and symbol stays on the right. Selecting a symbol moves the chart, overview, research, and agent context together.
+MarketLens is a desktop research environment for public-market investors. Navigation sits on the left, the finance workspace (watchlist, K-line, filings, news, research reports) sits in the center, and an agent copilot that can see the current page and symbol stays on the right. Selecting a symbol moves the chart, overview, research, and agent context together.
 
-Folio is local-first: sessions, credentials, and research state stay on the device by default. Market data and models are explicit providers. Secrets live in a main-process credential store.
+MarketLens is local-first: sessions, credentials, and research state stay on the device by default. Market data and models are explicit providers. Secrets live in a main-process credential store.
 
-> Folio is a research and decision-support tool, and it is read-only. The capability registry has no order or trading capability.
+> MarketLens is a research and decision-support tool, and it is read-only. The capability registry has no order or trading capability.
 
 Current package version: `0.4.0-beta.2`.
 
 ## Screenshots
 
-These images are from a real macOS run of Folio `0.4.0-beta.2` (Electron). US quotes and daily/weekly candles come from Yahoo Finance and are labeled as delayed. Longbridge CLI was not installed on that machine, so filings, news, and depth that depend on Longbridge say they are unavailable. Portfolio and events use the app’s built-in sample data and show a “Sample data” badge.
+These images are from a real macOS run of MarketLens `0.4.0-beta.2` (Electron). US quotes and daily/weekly candles come from Yahoo Finance and are labeled as delayed. Longbridge CLI was not installed on that machine, so filings, news, and depth that depend on Longbridge say they are unavailable. Portfolio and events use the app’s built-in sample data and show a “Sample data” badge.
 
 ### Today
 
 <p align="center">
-  <img src="docs/screenshots/today.jpg" alt="Folio Today: assets, watchlist movers, upcoming events, and the agent panel" width="900" />
+  <img src="docs/screenshots/today.jpg" alt="MarketLens Today: assets, watchlist movers, upcoming events, and the agent panel" width="900" />
 </p>
 
 <p align="center">
@@ -164,12 +164,12 @@ These images are from a real macOS run of Folio `0.4.0-beta.2` (Electron). US qu
 ### Evaluation
 
 <p align="center">
-  <img src="docs/screenshots/evaluation.jpg" alt="Evaluation overview for a folio-agent-v1 fixture experiment" width="49%" />
+  <img src="docs/screenshots/evaluation.jpg" alt="Evaluation overview for a marketlens-agent-v1 fixture experiment" width="49%" />
   <img src="docs/screenshots/evaluation-detail.jpg" alt="Experiment detail with metric scores and per-case runs" width="49%" />
 </p>
 
 <p align="center">
-  <em>Evaluation center: overview, experiments, model comparison, and failure modes. The figure is a local fixture experiment for <code>folio-agent-v1</code> (15 runs), showing task completion, tool selection, evidence, and freshness. It is not a return claim.</em>
+  <em>Evaluation center: overview, experiments, model comparison, and failure modes. The figure is a local fixture experiment for <code>marketlens-agent-v1</code> (15 runs), showing task completion, tool selection, evidence, and freshness. It is not a return claim.</em>
 </p>
 
 ### Settings, connections, and profile
@@ -260,7 +260,7 @@ The kernel runs in the Electron main process. The renderer subscribes to events 
 
 - **AgentKernel:** `SessionManager` persists sessions. `RunManager` allows one run at a time and settles the run on timeout, crash, or tool failure.
 - **Runtimes:** `PiRuntimeAdapter` drives Pi over JSONL / stdio RPC. `LocalRuntimeAdapter` is the deterministic path used in development and tests.
-- **Sessions:** Each Folio session maps to one Pi session file. Workspace context is sent with the question and is not written into the long-lived session file.
+- **Sessions:** Each MarketLens session maps to one Pi session file. Workspace context is sent with the question and is not written into the long-lived session file.
 - **Capability registry:** The single source of read-only capabilities. It generates Pi tools, drives what the UI can offer, and drives skill readiness. There is no trading capability. Profile on this run showed 20 available capabilities.
 - **ProviderRouter:** Primary plus backup. Each `ProviderResult` carries provenance. The on-screen “Yahoo Finance · Delayed” label comes from that path.
 - **Research synthesis:** The synthesis step writes from the bundle already fetched, and untrusted text is sanitized before it enters the prompt.
@@ -276,7 +276,7 @@ The kernel runs in the Electron main process. The renderer subscribes to events 
 
 - The evaluation center shows experiments, baselines, model comparisons, failure modes, case detail, and human feedback.
 - Dimensions include task completion, tool selection and arguments, evidence/provenance, latency, failure recovery, research completeness, and decision usefulness.
-- `folio-agent-v1` has 86 cases (golden, difficult, long-tail, tool-failure, regression, adversarial). `deep-research-gold-v1` is a separate deep-research gold set.
+- `marketlens-agent-v1` has 86 cases (golden, difficult, long-tail, tool-failure, regression, adversarial). `deep-research-gold-v1` is a separate deep-research gold set.
 - Tracing can use LangSmith or Langfuse and is off by default. Privacy level and API keys are managed separately in Settings. Keys are not echoed in the UI.
 - Pull requests use the deterministic `bun run eval:smoke` gate. The full benchmark is `bun run eval:full`, on demand or on a schedule.
 
@@ -330,7 +330,7 @@ Providers return normalized data with provenance, capabilities expose typed oper
 
 ### For users
 
-Download the latest macOS build from the [Releases page](https://github.com/helsome/folio/releases). After launch:
+Download the latest macOS build from the [Releases page](https://github.com/chenghongli-eng/market-lens/releases). After launch:
 
 1. The workspace is browsable immediately. Portfolio, events, and similar surfaces that are not connected show built-in content with a “Sample data” badge.
 2. Configure a model provider in **Settings → LLM**. Runtime, default model, and thinking level are under **Settings → General**.
@@ -351,18 +351,18 @@ Prerequisites: [Bun](https://bun.sh). Live Longbridge data needs the [Longbridge
 > **Windows**: From a standard (non-administrator) development terminal, enable Developer Mode first (Settings → System → For developers). Otherwise, installing this repo’s workspace symlink dependencies with Bun can leave empty `node_modules` directories, omit `.bin`, or fail with `tsc not found`. Processes that already have the symlink privilege, or that run elevated, are unaffected.
 
 ```bash
-git clone https://github.com/helsome/folio.git
-cd folio
+git clone https://github.com/chenghongli-eng/market-lens.git
+cd market-lens
 bun install
 
 # Start the Electron renderer in development
 bun run dev
 
 # Deterministic local agent — no external LLM
-FINAGENT_AGENT_PROVIDER=local bun run dev
+MARKETLENS_AGENT_PROVIDER=local bun run dev
 
 # Offline demo: fall back to built-in sample data when no real provider is available
-FINAGENT_AGENT_PROVIDER=local FINAGENT_DEMO_DATA=1 bun run dev
+MARKETLENS_AGENT_PROVIDER=local MARKETLENS_DEMO_DATA=1 bun run dev
 ```
 
 ### Commands
@@ -394,7 +394,7 @@ Packaged artifacts are staged in `dist/release/`.
 
 ## Project Status
 
-Folio is in beta. The current package channel is `0.4.0-beta.2`. The repo includes the research workspace, deep research, theses, compare, discover, portfolio and risk, alerts and events, skills, the command palette, and the evaluation center in Settings.
+MarketLens is in beta. The current package channel is `0.4.0-beta.2`. The repo includes the research workspace, deep research, theses, compare, discover, portfolio and risk, alerts and events, skills, the command palette, and the evaluation center in Settings.
 
 Known limitations and release decisions are in [`docs/release-gates.md`](docs/release-gates.md) ([简体中文](docs/release-gates.zh-CN.md)) and [`docs/provider-b-decision.md`](docs/provider-b-decision.md) ([简体中文](docs/provider-b-decision.zh-CN.md)).
 
@@ -429,7 +429,7 @@ Known limitations and release decisions are in [`docs/release-gates.md`](docs/re
 
 ## FAQ
 
-**Can I use Folio without a Longbridge account?** Yes. Yahoo Finance supplies delayed US quotes, daily/weekly candles, and company profile. Filings, news, depth, HK/CN names, and brokerage positions need Longbridge.
+**Can I use MarketLens without a Longbridge account?** Yes. Yahoo Finance supplies delayed US quotes, daily/weekly candles, and company profile. Filings, news, depth, HK/CN names, and brokerage positions need Longbridge.
 
 **Will the agent invent numbers?** A failed tool should be reported as a gap. In the screenshots above, quote tools all fail when Longbridge is not installed, and the answer does not state a price.
 

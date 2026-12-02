@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { ResearchRunSummary } from '@finagent/core';
+import type { ResearchRunSummary } from '@marketlens/core';
 import { createCapabilityRegistry } from '../capabilities/index.ts';
 import { LocalResearchSynthesizer } from './synthesizer-local.ts';
 import { ResearchRunner } from './runner.ts';
@@ -187,7 +187,7 @@ describe('ResearchRunner', () => {
     expect(newsBundle.provider).toBe('test');
     expect(selected.map((item) => item.id)).toEqual(['filing', 'wire']);
     expect(selected[0].sourceClass).toBe('regulator');
-    expect(metadata.policyVersion).toBe('folio-retrieval-v1');
+    expect(metadata.policyVersion).toBe('marketlens-retrieval-v1');
     expect(metadata.independentSourceCount).toBe(2);
     expect(metadata.decisions).toContainEqual({
       sourceId: 'wire-copy',

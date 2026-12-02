@@ -1,18 +1,18 @@
 // Provider-neutral evaluation backend (spec §15-16, §87, §89).
 //
-// Folio core only depends on `EvaluationBackend`. LangSmith is the first
+// MarketLens core only depends on `EvaluationBackend`. LangSmith is the first
 // implementation; local and disabled backends cover offline/dev modes.
 // Every backend MUST be failure-isolated: observability must never break the
 // agent (spec §87), so backend methods return statuses/lists instead of
 // throwing into agent execution paths.
-import type { TraceReference } from '@finagent/core';
+import type { TraceReference } from '@marketlens/core';
 
 export type EvaluationBackendKind = 'langsmith' | 'langfuse' | 'local' | 'none';
 
 export interface TraceQuery {
   /** Pi session id = LangSmith thread_id when known. */
   threadId?: string;
-  /** Folio session id (local backends). */
+  /** MarketLens session id (local backends). */
   sessionId?: string;
   /** Only traces that started at/after this epoch-ms timestamp. */
   startedAfter?: number;
@@ -215,7 +215,7 @@ export class LangSmithEvaluationBackend implements EvaluationBackend {
     await this.requestJson<unknown>(`/runs/${traceId}/feedback`, {
       score: feedback.score,
       comment: feedback.comment,
-      metadata: feedback.runId ? { folioRunId: feedback.runId } : undefined,
+      metadata: feedback.runId ? { marketlensRunId: feedback.runId } : undefined,
     });
   }
 

@@ -18,8 +18,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { I18nextProvider } from 'react-i18next';
-import { createSyncI18n, type I18nInstance, type SupportedLocale } from '@finagent/i18n';
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client';
+import { createSyncI18n, type I18nInstance, type SupportedLocale } from '@marketlens/i18n';
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client';
 import type { DiagnosticsBundle } from '../../client/diagnostics';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { DiagnosticsTab } from './DiagnosticsTab';
@@ -71,7 +71,7 @@ function bundleWith(markets: string[], capabilities: string[]): DiagnosticsBundl
   };
 }
 
-function clientWith(data: DiagnosticsBundle): FinagentClient {
+function clientWith(data: DiagnosticsBundle): MarketLensClient {
   return {
     ...fallbackClient,
     diagnostics: {
@@ -89,11 +89,11 @@ async function renderTab(data: DiagnosticsBundle, locale: SupportedLocale): Prom
   const root = createRoot(container);
   await act(async () => {
     root.render(
-      <FinagentClientProvider client={clientWith(data)}>
+      <MarketLensClientProvider client={clientWith(data)}>
         <I18nextProvider i18n={i18n}>
           <DiagnosticsTab />
         </I18nextProvider>
-      </FinagentClientProvider>,
+      </MarketLensClientProvider>,
     );
   });
   // `refresh()` resolves asynchronously before the bundle is rendered.

@@ -50,9 +50,9 @@ export const appConfigSchema = z.object({
     fontSize: z.number().default(14),
   }).default({}),
   storage: z.object({
-    sessionsPath: z.string().default('~/.finagent/sessions'),
-    alertsPath: z.string().default('~/.finagent/alerts.json'),
-    watchlistPath: z.string().default('~/.finagent/watchlist.json'),
+    sessionsPath: z.string().default('~/.marketlens/sessions'),
+    alertsPath: z.string().default('~/.marketlens/alerts.json'),
+    watchlistPath: z.string().default('~/.marketlens/watchlist.json'),
   }).default({}),
 });
 
@@ -73,7 +73,7 @@ export function getDefaultConfig(): AppConfig {
 // Storage path helpers
 export function getStoragePath(filename: string): string {
   const home = process.env.HOME || process.env.USERPROFILE || '~';
-  return `${home}/.finagent/${filename}`;
+  return `${home}/.marketlens/${filename}`;
 }
 
 // Re-export storage utilities
@@ -135,7 +135,7 @@ export type { PiPromptStream, PiPromptResult, PiState, PiStreamEvent } from './a
 // Core error helpers used across services & the main process.
 export { createCodeError, isRuntimeInfraCode, toApiError } from './agent/errors.ts';
 
-// ── Folio V3 modules ───────────────────────────────────────────────────────
+// ── MarketLens V3 modules ───────────────────────────────────────────────────────
 export * from './capabilities/index.ts';
 export * from './research/index.ts';
 export * from './thesis/index.ts';

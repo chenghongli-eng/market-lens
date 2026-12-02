@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import type { EvidenceRef, ResearchReport } from '@finagent/core';
-import type { InvestmentThesis, ThesisStance } from '@finagent/core';
+import type { EvidenceRef, ResearchReport } from '@marketlens/core';
+import type { InvestmentThesis, ThesisStance } from '@marketlens/core';
 import { createCodeError } from '../agent/errors.ts';
 
 const evidenceRefSchema = z.object({

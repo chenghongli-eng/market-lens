@@ -1,4 +1,4 @@
-import type { FinancialProviderStatus, ProviderRoutingConfig } from '@finagent/core';
+import type { FinancialProviderStatus, ProviderRoutingConfig } from '@marketlens/core';
 import type { JsonFileStore } from '../storage/json-file-store.ts';
 
 /**

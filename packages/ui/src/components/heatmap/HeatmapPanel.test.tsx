@@ -2,8 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createStore, Provider } from 'jotai';
-import { DEFAULT_INSTRUMENT_CATALOG, type HeatmapSnapshot, type HeatmapSourceSnapshot, type HeatmapTile } from '@finagent/core';
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client';
+import { DEFAULT_INSTRUMENT_CATALOG, type HeatmapSnapshot, type HeatmapSourceSnapshot, type HeatmapTile } from '@marketlens/core';
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { makeTestI18n, I18nextProvider } from '../../test/i18nTest';
 import { HeatmapPanel, heatmapRectangles } from './HeatmapPanel';
@@ -38,7 +38,7 @@ const snapshot: HeatmapSnapshot = {
   fetchedAt: Date.now(), tiles: [tile], unresolved: [], weightedAvailable: false,
 };
 
-function createClient(onLoad: () => HeatmapSnapshot): FinagentClient {
+function createClient(onLoad: () => HeatmapSnapshot): MarketLensClient {
   return {
     ...fallbackClient,
     market: {
@@ -48,7 +48,7 @@ function createClient(onLoad: () => HeatmapSnapshot): FinagentClient {
   };
 }
 
-async function mountPanel(client: FinagentClient, initialSource = source) {
+async function mountPanel(client: MarketLensClient, initialSource = source) {
   const host = document.createElement('div');
   document.body.appendChild(host);
   const root = createRoot(host);
@@ -57,9 +57,9 @@ async function mountPanel(client: FinagentClient, initialSource = source) {
   const render = async (nextSource: HeatmapSourceSnapshot) => {
     await act(async () => root.render(
       <I18nextProvider i18n={i18n}>
-        <Provider store={store}><FinagentClientProvider client={client}>
+        <Provider store={store}><MarketLensClientProvider client={client}>
           <HeatmapPanel source={nextSource} onResearch={() => undefined} />
-        </FinagentClientProvider></Provider>
+        </MarketLensClientProvider></Provider>
       </I18nextProvider>,
     ));
   };
@@ -109,9 +109,9 @@ describe('HeatmapPanel', () => {
     const root = createRoot(host);
     await act(async () => root.render(
       <I18nextProvider i18n={makeTestI18n('en-US')}>
-        <FinagentClientProvider client={createClient(() => { requests += 1; return snapshot; })}>
+        <MarketLensClientProvider client={createClient(() => { requests += 1; return snapshot; })}>
           <HeatmapPanel source={source} onResearch={(item) => researched.push(item.workspaceSymbol)} />
-        </FinagentClientProvider>
+        </MarketLensClientProvider>
       </I18nextProvider>,
     ));
     await flushAsync();
@@ -131,9 +131,9 @@ describe('HeatmapPanel', () => {
     const root = createRoot(host);
     await act(async () => root.render(
       <I18nextProvider i18n={makeTestI18n('zh-CN')}>
-        <FinagentClientProvider client={createClient(() => snapshot)}>
+        <MarketLensClientProvider client={createClient(() => snapshot)}>
           <HeatmapPanel source={source} onResearch={() => undefined} />
-        </FinagentClientProvider>
+        </MarketLensClientProvider>
       </I18nextProvider>,
     ));
     await flushAsync();
@@ -165,7 +165,7 @@ describe('HeatmapPanel', () => {
   it('hides previous membership during a source change and ignores a cancelled late response', async () => {
     const pending = new Map<string, (data: HeatmapSnapshot) => void>();
     const cancelled: string[] = [];
-    const client: FinagentClient = { ...fallbackClient, market: {
+    const client: MarketLensClient = { ...fallbackClient, market: {
       ...fallbackClient.market,
       getHeatmap: ({ source }) => new Promise((resolve) => {
         pending.set(source.revision, (data) => resolve({ ok: true, data }));

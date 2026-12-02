@@ -1,12 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import type { NewsItem } from '@finagent/core'
-import { createSyncI18n } from '@finagent/i18n'
+import type { NewsItem } from '@marketlens/core'
+import { createSyncI18n } from '@marketlens/i18n'
 import { I18nextProvider } from 'react-i18next'
 import { getDefaultStore } from 'jotai'
 import { activeSymbolAtom } from '../../atoms'
-import { fallbackClient, FinagentClientProvider, type FinagentClient } from '../../client'
+import { fallbackClient, MarketLensClientProvider, type MarketLensClient } from '../../client'
 import { installHappyDom } from '../../test/setupHappyDom'
 import { NewsView } from './NewsView'
 
@@ -49,12 +49,12 @@ async function flushAsync(rounds = 4): Promise<void> {
 
 async function renderNews(items: NewsItem[]) {
   store.set(activeSymbolAtom, 'AAPL.US')
-  const client: FinagentClient = {
+  const client: MarketLensClient = {
     ...fallbackClient,
     market: {
       ...fallbackClient.market,
       getNews: async () => ({ ok: true, data: items }),
-    } as FinagentClient['market'],
+    } as MarketLensClient['market'],
   }
   const container = document.createElement('div')
   document.body.appendChild(container)
@@ -62,9 +62,9 @@ async function renderNews(items: NewsItem[]) {
   await act(async () => {
     root.render(
       <I18nextProvider i18n={i18n}>
-        <FinagentClientProvider client={client}>
+        <MarketLensClientProvider client={client}>
           <NewsView />
-        </FinagentClientProvider>
+        </MarketLensClientProvider>
       </I18nextProvider>,
     )
   })

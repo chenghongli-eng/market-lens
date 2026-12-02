@@ -1,9 +1,9 @@
 // Evaluation / observability settings (spec §11, §58, §61-63).
-import type { EvaluationSettings, PrivacyLevel } from '@finagent/core';
+import type { EvaluationSettings, PrivacyLevel } from '@marketlens/core';
 
 export const DEFAULT_EVALUATION_SETTINGS: EvaluationSettings = {
   tracingEnabled: false,
-  langsmithProject: 'folio-agent',
+  langsmithProject: 'marketlens-agent',
   langsmithEndpoint: '',
   langfuseTracingEnabled: false,
   langfuseHost: '',

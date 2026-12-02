@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
-import type { SkillReadiness, SkillReadinessStatus } from '@finagent/core';
+import type { SkillReadiness, SkillReadinessStatus } from '@marketlens/core';
 import { unwrapIpcResult } from '../client/unwrap';
 
 /**
@@ -68,4 +68,4 @@ export function getSkillReadiness(
   return readiness.find((entry) => entry.skillId === skillId);
 }
 
-export type { SkillReadiness, SkillReadinessStatus } from '@finagent/core';
+export type { SkillReadiness, SkillReadinessStatus } from '@marketlens/core';

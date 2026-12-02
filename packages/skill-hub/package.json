@@ -1,5 +1,5 @@
 {
-  "name": "@finagent/skill-hub",
+  "name": "@marketlens/skill-hub",
   "version": "0.1.0",
   "type": "module",
   "main": "./src/index.ts",

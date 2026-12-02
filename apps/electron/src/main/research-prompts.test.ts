@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { InvestmentThesis, ResearchSynthesisInput } from '@finagent/core';
+import type { InvestmentThesis, ResearchSynthesisInput } from '@marketlens/core';
 import { buildImpactPrompt, buildRiskSummaryPrompt, buildSynthesisPrompt } from './research-prompts';
 
 const synthesisInput: ResearchSynthesisInput = {

@@ -4,15 +4,15 @@ import type {
   ProviderCoverage,
   ProviderHealth,
   ProviderPermission,
-} from '@finagent/core';
-import type { FinagentClient } from '../client';
+} from '@marketlens/core';
+import type { MarketLensClient } from '../client';
 import { unwrapIpcResult } from './unwrap';
 
 /**
  * Renderer-facing mirror of the Connections IPC contract (batch context).
  *
  * The main process owns the canonical shapes and channels; these types keep
- * the renderer from importing `@finagent/shared`. The Lead wires
+ * the renderer from importing `@marketlens/shared`. The Lead wires
  * `connections:*` + `health:check` into the preload/client — until then every
  * loader degrades to an empty/null result and every action reports a
  * `CHANNEL_UNAVAILABLE` error, so the UI never crashes before wiring.
@@ -125,7 +125,7 @@ function asError(error: unknown): ConnectionError {
 }
 
 /** List connection entries; returns [] when the channel is absent or fails. */
-export async function loadConnections(client: FinagentClient): Promise<ConnectionEntry[]> {
+export async function loadConnections(client: MarketLensClient): Promise<ConnectionEntry[]> {
   const list = client.connections?.list;
   if (typeof list !== 'function') return [];
   try {
@@ -136,7 +136,7 @@ export async function loadConnections(client: FinagentClient): Promise<Connectio
 }
 
 /** Coverage matrix across providers; returns [] when absent or fails. */
-export async function loadCoverage(client: FinagentClient): Promise<ProviderCoverage[]> {
+export async function loadCoverage(client: MarketLensClient): Promise<ProviderCoverage[]> {
   const coverage = client.connections?.coverage;
   if (typeof coverage !== 'function') return [];
   try {
@@ -147,7 +147,7 @@ export async function loadCoverage(client: FinagentClient): Promise<ProviderCove
 }
 
 /** Aggregate health report; returns null when absent or fails. */
-export async function loadHealthCheck(client: FinagentClient): Promise<HealthCheckReport | null> {
+export async function loadHealthCheck(client: MarketLensClient): Promise<HealthCheckReport | null> {
   const check = client.health?.check;
   if (typeof check !== 'function') return null;
   try {
@@ -159,7 +159,7 @@ export async function loadHealthCheck(client: FinagentClient): Promise<HealthChe
 
 /** Subscribe to connection changes; returns an unsubscribe (no-op when absent). */
 export function subscribeConnections(
-  client: FinagentClient,
+  client: MarketLensClient,
   callback: (entries: ConnectionEntry[]) => void
 ): () => void {
   const onChanged = client.connections?.onChanged;
@@ -173,7 +173,7 @@ export function subscribeConnections(
 
 /** Begin a connection (device flow for longbridge, config validation for BYOK). */
 export async function connectProvider(
-  client: FinagentClient,
+  client: MarketLensClient,
   providerId: string
 ): Promise<ConnectionActionResult<ConnectResult>> {
   const connect = client.connections?.connect;
@@ -189,7 +189,7 @@ export async function connectProvider(
 
 /** Disconnect a provider. */
 export async function disconnectProvider(
-  client: FinagentClient,
+  client: MarketLensClient,
   providerId: string
 ): Promise<ConnectionActionResult<ConnectionEntry | null>> {
   const disconnect = client.connections?.disconnect;
@@ -205,7 +205,7 @@ export async function disconnectProvider(
 
 /** On-demand health check ("Test Connection"). */
 export async function testProvider(
-  client: FinagentClient,
+  client: MarketLensClient,
   providerId: string
 ): Promise<ConnectionActionResult<ProviderHealth>> {
   const test = client.connections?.test;
@@ -221,7 +221,7 @@ export async function testProvider(
 
 /** Persist BYOK provider config (e.g. the Massive API key). */
 export async function setProviderConfig(
-  client: FinagentClient,
+  client: MarketLensClient,
   providerId: string,
   config: ProviderSettingsInput
 ): Promise<ConnectionActionResult<ConnectionEntry>> {
@@ -237,7 +237,7 @@ export async function setProviderConfig(
 }
 
 /** Whether the client exposes the optional `openExternal` channel. */
-export function hasOpenExternal(client: FinagentClient): boolean {
+export function hasOpenExternal(client: MarketLensClient): boolean {
   return typeof client.openExternal === 'function';
 }
 
@@ -246,7 +246,7 @@ export function hasOpenExternal(client: FinagentClient): boolean {
  * Returns false when the channel is absent — callers fall back to a plain
  * anchor (`target="_blank"`). Do NOT invent IPC in the preload.
  */
-export async function openExternalUrl(client: FinagentClient, url: string): Promise<boolean> {
+export async function openExternalUrl(client: MarketLensClient, url: string): Promise<boolean> {
   const openExternal = client.openExternal;
   if (typeof openExternal !== 'function') return false;
   try {

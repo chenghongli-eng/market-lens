@@ -32,7 +32,7 @@ import type {
   ProviderError,
   ProviderProvenance,
   ProviderResult,
-} from '@finagent/core';
+} from '@marketlens/core';
 
 // ── 1. Typed failure model ────────────────────────────────────────────────
 

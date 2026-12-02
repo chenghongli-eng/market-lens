@@ -1,10 +1,10 @@
-import type { ImportSource, ManualPortfolio, PortfolioImportDraft } from '@finagent/core';
+import type { ImportSource, ManualPortfolio, PortfolioImportDraft } from '@marketlens/core';
 import { unwrapIpcResult } from './unwrap';
 
 /**
  * Defensive loader for the Portfolio Import channels (spec §43–49).
  *
- * Parsing runs in the MAIN process (`@finagent/shared/portfolio-import` — the
+ * Parsing runs in the MAIN process (`@marketlens/shared/portfolio-import` — the
  * renderer cannot import shared packages), so `import:parse` ships the raw
  * text over IPC and receives a draft back. Confirmation persists the draft as
  * a manual portfolio; listing returns every manual portfolio. Every loader

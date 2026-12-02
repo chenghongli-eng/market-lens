@@ -2,7 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
-import type { ResearchOutcome } from '@finagent/core'
+import type { ResearchOutcome } from '@marketlens/core'
 import { JsonFileStore } from '../storage/json-file-store.ts'
 import { HORIZON_MS } from './engine.ts'
 import { OutcomeRepository } from './repository.ts'
@@ -12,7 +12,7 @@ let dir = ''
 let repository: OutcomeRepository
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'finagent-outcome-'))
+  dir = await mkdtemp(join(tmpdir(), 'marketlens-outcome-'))
   repository = new OutcomeRepository(new JsonFileStore(dir))
 })
 

@@ -4,14 +4,14 @@ import { Check, ChevronDown, Brain, LoaderCircle } from 'lucide-react';
 import { useAtom, useSetAtom } from 'jotai';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
 import { hydrateLlmAtom, llmStateAtom, setLlmThinkingAtom } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 
 interface ThinkingSelectorProps { disabled?: boolean; }
 const capitalize = (value: string): string => value ? value.charAt(0).toUpperCase() + value.slice(1) : value;
 
 export const ThinkingSelector: React.FC<ThinkingSelectorProps> = ({ disabled = false }) => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [state] = useAtom(llmStateAtom);
   const hydrate = useSetAtom(hydrateLlmAtom);
   const setThinking = useSetAtom(setLlmThinkingAtom);

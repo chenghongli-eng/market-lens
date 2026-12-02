@@ -8,10 +8,10 @@ import { PiRuntimeAdapter } from './pi-runtime-adapter.ts';
 import { PiRpcClient, readDefaultPiArgs, readDefaultPiCommand } from './pi-rpc-client.ts';
 
 const touchedEnvKeys = [
-  'FINAGENT_PI_COMMAND',
-  'FINAGENT_PI_ARGS',
-  'FINAGENT_PI_PROVIDER',
-  'FINAGENT_PI_MODEL',
+  'MARKETLENS_PI_COMMAND',
+  'MARKETLENS_PI_ARGS',
+  'MARKETLENS_PI_PROVIDER',
+  'MARKETLENS_PI_MODEL',
   'ANTHROPIC_MODEL',
 ] as const;
 
@@ -95,13 +95,13 @@ describe('PiRpcClient', () => {
       '--model',
       'MiniMax-M2.7',
       '--extension',
-      '.pi/extensions/finagent/index.ts',
+      '.pi/extensions/marketlens/index.ts',
     ]);
   });
 
-  it('honors explicit FINAGENT_PI_COMMAND and FINAGENT_PI_ARGS overrides', () => {
-    process.env.FINAGENT_PI_COMMAND = 'pi';
-    process.env.FINAGENT_PI_ARGS = '--mode rpc --provider openai';
+  it('honors explicit MARKETLENS_PI_COMMAND and MARKETLENS_PI_ARGS overrides', () => {
+    process.env.MARKETLENS_PI_COMMAND = 'pi';
+    process.env.MARKETLENS_PI_ARGS = '--mode rpc --provider openai';
 
     expect(readDefaultPiCommand()).toBe('pi');
     expect(readDefaultPiArgs()).toEqual(['--mode', 'rpc', '--provider', 'openai']);
@@ -361,7 +361,7 @@ describe('PiRpcClient', () => {
   it('rejects before spawn when required LLM env is missing', async () => {
     let spawned = false;
     const client = new PiRpcClient({
-      requiredEnvKeys: ['FINAGENT_TEST_LLM_KEY'],
+      requiredEnvKeys: ['MARKETLENS_TEST_LLM_KEY'],
       spawnProcess: createSpawn(() => {
         spawned = true;
         return new FakePiProcess(() => undefined);
@@ -384,7 +384,7 @@ describe('PiRpcClient', () => {
 
     await expect(client.healthCheck()).rejects.toMatchObject({
       code: 'PI_RUNTIME_NOT_FOUND',
-      action: expect.stringContaining('FINAGENT_PI_COMMAND'),
+      action: expect.stringContaining('MARKETLENS_PI_COMMAND'),
     });
   });
 
@@ -456,7 +456,7 @@ describe('PiRpcClient', () => {
 });
 
 describe('PiRuntimeAdapter', () => {
-  it('maps a Pi run into the Folio AgentEvent sequence', async () => {
+  it('maps a Pi run into the MarketLens AgentEvent sequence', async () => {
     const client = new PiRpcClient({
       spawnProcess: createSpawn(() =>
         new FakePiProcess((line, proc) => {

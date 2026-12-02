@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
-import type { Message } from '@finagent/core';
+import type { Message } from '@marketlens/core';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { makeAnswerBlockTestI18n } from '../../test/answerBlockI18nTest';
 import { I18nextProvider } from 'react-i18next';
@@ -29,7 +29,7 @@ const MESSAGE: Message = {
   ],
   financialEvidence: [{
     schemaVersion: 'financial-evidence/v1',
-    normalizationVersion: 'folio-normalization/v1',
+    normalizationVersion: 'marketlens-normalization/v1',
     id: 'fe_abc123',
     sessionId: 's',
     runId: 'r',
@@ -106,7 +106,7 @@ describe('AnswerContent citations', () => {
 
   it('numbers a block evidence id and an inline marker in one space', async () => {
     const block = [
-      '```folio-block',
+      '```marketlens-block',
       JSON.stringify({
         version: 1,
         type: 'metric_grid',

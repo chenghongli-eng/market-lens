@@ -2,10 +2,10 @@ import { afterAll, beforeAll, expect, it } from 'bun:test';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider, createStore } from 'jotai';
-import type { ResearchRunSummary } from '@finagent/core';
+import type { ResearchRunSummary } from '@marketlens/core';
 import { installHappyDom } from '../../test/setupHappyDom';
 import { TestI18n } from '../../test/testI18n';
-import { FinagentClientProvider, fallbackClient } from '../../client';
+import { MarketLensClientProvider, fallbackClient } from '../../client';
 import { activeSymbolAtom } from '../../atoms/workspaceAtoms';
 
 let restore: () => void;
@@ -40,7 +40,7 @@ it('hydrates an interrupted run, exposes recovery actions, and shows a resume er
   try {
     await act(async () => {
       root.render(<TestI18n><Provider store={store}>
-        <FinagentClientProvider client={{ ...fallbackClient, research }}><ResearchPanel /></FinagentClientProvider>
+        <MarketLensClientProvider client={{ ...fallbackClient, research }}><ResearchPanel /></MarketLensClientProvider>
       </Provider></TestI18n>);
       await new Promise((r) => setTimeout(r, 10));
     });

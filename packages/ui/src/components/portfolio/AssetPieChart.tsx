@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { PortfolioView } from '../../atoms/portfolioAtoms';
-import { formatCurrency } from '@finagent/i18n';
+import { formatCurrency } from '@marketlens/i18n';
 
 interface AssetPieChartProps {
   view: PortfolioView;

@@ -8,7 +8,7 @@ import { describe, expect, it } from 'bun:test';
 import type { SpawnOptionsWithoutStdio } from 'node:child_process';
 import { PiRuntimeAdapter } from './pi-runtime-adapter.ts';
 import { PiRpcClient } from './pi-rpc-client.ts';
-import type { SkillHub } from '@finagent/skill-hub';
+import type { SkillHub } from '@marketlens/skill-hub';
 
 class FakePiProcess extends EventEmitter {
   stdin = new PassThrough();

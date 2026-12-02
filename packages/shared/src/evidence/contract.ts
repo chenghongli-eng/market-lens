@@ -8,12 +8,12 @@ import type {
   FinancialEvidenceEnvelope,
   NewsItem,
   ResearchReport,
-} from '@finagent/core';
+} from '@marketlens/core';
 import {
   EVIDENCE_CONTRACT_SCHEMA_VERSION,
   type EvidenceSourceClass,
   type EvidenceSourceKind,
-} from '@finagent/core';
+} from '@marketlens/core';
 
 /**
  * Projections from the pre-contract evidence shapes into the unified
@@ -163,7 +163,7 @@ export function projectEvidenceRefs(refs: EvidenceRef[]): EvidenceRefProjection 
 
 export interface NewsItemProjectionOptions {
   /**
-   * Epoch ms at which this news batch was retrieved by Folio. The caller
+   * Epoch ms at which this news batch was retrieved by MarketLens. The caller
    * must supply the actual retrieval time; projection time is not retrieval time.
    */
   retrievedAt: number;

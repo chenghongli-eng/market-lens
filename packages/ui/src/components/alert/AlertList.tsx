@@ -11,7 +11,7 @@ import {
   removeAlertAtom,
   addAlertAtom,
 } from '../../atoms';
-import { useFinagentClient } from '../../client';
+import { useMarketLensClient } from '../../client';
 import { ALERT_TYPE_KEYS, AlertCard } from './AlertCard';
 import { AlertForm } from './AlertForm';
 import { Button } from '../primitives/Button';
@@ -19,7 +19,7 @@ import { Dialog } from '../primitives/Dialog';
 
 export const AlertList: React.FC<{ initialSymbol?: string }> = ({ initialSymbol = '' }) => {
   const { t } = useTranslation();
-  const client = useFinagentClient();
+  const client = useMarketLensClient();
   const [state] = useAtom(alertStateAtom);
   const loadAlerts = useSetAtom(loadAlertsAtom);
   const toggleAlert = useSetAtom(toggleAlertAtom);

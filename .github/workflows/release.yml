@@ -39,7 +39,7 @@ jobs:
         working-directory: apps/electron
         run: bun run test:e2e
         env:
-          FINAGENT_AGENT_PROVIDER: local
+          MARKETLENS_AGENT_PROVIDER: local
 
       # Signing/notarization are opt-in: a build is only releaseable when every
       # Apple secret is present. The values are consumed below; never echo them.
@@ -63,8 +63,8 @@ jobs:
       - name: Package (DMG + checksums)
         run: bun run release:package
         env:
-          FINAGENT_BUILD_SHA: ${{ github.sha }}
-          FINAGENT_CHANNEL: ${{ steps.buildtype.outputs.channel }}
+          MARKETLENS_BUILD_SHA: ${{ github.sha }}
+          MARKETLENS_CHANNEL: ${{ steps.buildtype.outputs.channel }}
           APPLE_CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
           APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
@@ -82,9 +82,9 @@ jobs:
       - name: Write release notes
         run: |
           if [ "${{ steps.buildtype.outputs.internal }}" = "true" ]; then
-            printf '%s\n\n%s\n' "# Folio ${{ github.ref_name }}" "INTERNAL BUILD — NOT RELEASEABLE" > release-notes.md
+            printf '%s\n\n%s\n' "# MarketLens ${{ github.ref_name }}" "INTERNAL BUILD — NOT RELEASEABLE" > release-notes.md
           else
-            printf '%s\n\n%s\n' "# Folio ${{ github.ref_name }}" "Signed and notarized." > release-notes.md
+            printf '%s\n\n%s\n' "# MarketLens ${{ github.ref_name }}" "Signed and notarized." > release-notes.md
           fi
 
       - name: Upload release assets

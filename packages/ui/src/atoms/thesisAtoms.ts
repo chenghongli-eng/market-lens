@@ -1,6 +1,6 @@
 import { atom } from 'jotai';
 import { atomFamily } from 'jotai/utils';
-import type { InvestmentThesis, ResearchReport, ThesisImpact } from '@finagent/core';
+import type { InvestmentThesis, ResearchReport, ThesisImpact } from '@marketlens/core';
 
 /**
  * Thesis workspace state. The actual reads/writes go through the main process

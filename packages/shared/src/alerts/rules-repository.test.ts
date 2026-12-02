@@ -2,12 +2,12 @@ import { describe, expect, it } from 'bun:test';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { AlertRule } from '@finagent/core';
+import type { AlertRule } from '@marketlens/core';
 import { JsonFileStore } from '../storage/json-file-store.ts';
 import { AlertRuleRepository, migrateAlerts } from './rules-repository.ts';
 
 function tempStore(): JsonFileStore {
-  return new JsonFileStore(mkdtempSync(join(tmpdir(), 'folio-alerts-repo-')));
+  return new JsonFileStore(mkdtempSync(join(tmpdir(), 'marketlens-alerts-repo-')));
 }
 
 describe('migrateAlerts', () => {
@@ -64,7 +64,7 @@ describe('migrateAlerts', () => {
 
 describe('AlertRuleRepository migration on load', () => {
   it('migrates a V1 file on list() and writes the new schema back', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'folio-alerts-migrate-'));
+    const dir = mkdtempSync(join(tmpdir(), 'marketlens-alerts-migrate-'));
     writeFileSync(
       join(dir, 'alerts.json'),
       JSON.stringify([
@@ -83,7 +83,7 @@ describe('AlertRuleRepository migration on load', () => {
   });
 
   it('treats a corrupt file as empty and never throws', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'folio-alerts-corrupt-'));
+    const dir = mkdtempSync(join(tmpdir(), 'marketlens-alerts-corrupt-'));
     writeFileSync(join(dir, 'alerts.json'), '{ definitely not json');
     const repository = new AlertRuleRepository(new JsonFileStore(dir));
     await expect(repository.list()).resolves.toEqual([]);

@@ -1,6 +1,6 @@
 import { compareSymbolsAtom } from './compareAtoms';
 import { atom } from 'jotai';
-import type { WorkspaceContext, WorkspaceView } from '@finagent/core';
+import type { WorkspaceContext, WorkspaceView } from '@marketlens/core';
 import { persistedAtom } from '../lib/persistedPrefs';
 
 // ---------------------------------------------------------------------------
@@ -28,16 +28,16 @@ export type NavSection =
   | 'alerts'
   | 'skills'
   | 'settings'
-  // Folio V3 sections — wired by the Lead at integration; reserved here so
+  // MarketLens V3 sections — wired by the Lead at integration; reserved here so
   // feature agents never race on this union.
   | 'research'
   | 'thesis'
   | 'compare'
-  // Folio V4 "Today" dashboard (spec §31–32) — mounted by the Lead.
+  // MarketLens V4 "Today" dashboard (spec §31–32) — mounted by the Lead.
   | 'today'
-  // Folio V5 "Discover" (spec §4–5) — mounted by the Lead.
+  // MarketLens V5 "Discover" (spec §4–5) — mounted by the Lead.
   | 'discover'
-  // Folio V7 Evaluation Center (spec §61–68) — mounted by the Evaluation UI agent.
+  // MarketLens V7 Evaluation Center (spec §61–68) — mounted by the Evaluation UI agent.
   | 'evaluation'
   // Stitch portfolio surfaces: upcoming events and local profile/security.
   | 'events'
@@ -55,7 +55,7 @@ export type SettingsTab =
   | 'skills'
   | 'diagnostics'
   | 'performance'
-  // Folio V7 agent evaluation settings (spec §61–63).
+  // MarketLens V7 agent evaluation settings (spec §61–63).
   | 'evaluation';
 
 /** Which Settings tab is selected (drives SettingsView and the ErrorBoundary fallback). */
