@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "bun:*",
+      "npm:*",
+      "npx:*",
+      "pnpm:*",
+      "yarn:*",
+      "git:*",
+      "electron-builder:*",
+      "read:*/**",
+      "write:*/**",
+      "network:localhost:5173",
+      "network:localhost:8080",
+      "network:localhost:9222"
+    ],
+    "deny": [
+      "sudo:*",
+      "chmod:*",
+      "rm -rf /**"
+    ]
+  },
+
+  "env": {
+    "DEBUG": "false",
+    "NODE_ENV": "development"
+  },
+
+  "hooks": {
+    "session-start": {
+      "enabled": true,
+      "script": ".claude/hooks/session-start.js"
+    }
+  },
+
+  "completion": {
+    "showPlanOnStop": true,
+    "showTodosOnStop": true,
+    "showGitStatusOnStop": true
+  }
+}
