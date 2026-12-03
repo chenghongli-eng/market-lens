@@ -5,6 +5,7 @@ import { AgentKernelHost, toIpcResult } from './kernelHost.ts';
 import { registerAboutIpc } from './about.ts';
 import { writeSupportBundle } from '@marketlens/shared/diagnostics';
 import { loadMarketLensEnv } from './loadEnv.ts';
+import { applyProxyEnv } from './proxy-env.ts';
 import { getRuntimeRoot } from '@marketlens/shared/resources';
 let mainWindow: BrowserWindow | null = null;
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -21,6 +22,17 @@ if (process.env.MARKETLENS_USER_DATA_DIR) {
 loadMarketLensEnv({
   roots: [runtimeRoot, appRoot],
 });
+
+// Provider requests run in this process (Node's fetch), which ignores the
+// desktop system proxy. Resolve it here — before the kernel and its providers
+// are constructed — so Yahoo / Massive / the Longbridge CLI can reach their
+// upstream hosts on a proxied network.
+const proxySettings = applyProxyEnv();
+if (proxySettings.source !== 'none') {
+  console.log(
+    `[marketlens] using ${proxySettings.source} proxy: ${proxySettings.httpsProxy ?? proxySettings.httpProxy}`
+  );
+}
 // Only one main process may reconcile/write checkpoints in a userData profile.
 if (!app.requestSingleInstanceLock()) app.exit(0);
 app.on('second-instance', () => {
