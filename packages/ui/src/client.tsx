@@ -56,6 +56,7 @@ import type {
   AppPreferencesSnapshot,
   LocalePreference,
 } from '@marketlens/core';
+import { resolveLocale } from '@marketlens/i18n';
 import type { ConnectionsChannel, HealthChannel } from './client/connections';
 import type { DiagnosticsBundle } from './client/diagnostics';
 import type { MarketPulseSnapshot } from './client/pulse';
@@ -314,6 +315,50 @@ const missingClient = (operation: string) => async () =>
     error: { code: 'CLIENT_UNAVAILABLE', message: `${operation} is unavailable in this environment.` },
   } as ApiResult<never>);
 
+/**
+ * Browser fallback for the main-owned locale preference.
+ *
+ * Without the Electron preload there is no IPC to the main process, so the
+ * preference lives in `localStorage` and is resolved against the browser
+ * locale. Hardcoding `effectiveLocale: 'en-US'` here made the language switch
+ * a no-op outside Electron (e.g. the Vite dev page): the renderer asked for
+ * 'zh-CN' and got 'en-US' back, so the UI stayed English.
+ */
+const FALLBACK_LOCALE_KEY = 'marketlens.locale.preference';
+
+function fallbackSystemLocale(): string {
+  return typeof navigator !== 'undefined' ? navigator.language : 'en-US';
+}
+
+function readFallbackPreference(): LocalePreference {
+  try {
+    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(FALLBACK_LOCALE_KEY) : null;
+    return raw === 'zh-CN' || raw === 'en-US' ? raw : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+function writeFallbackPreference(preference: LocalePreference): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    if (preference === 'system') localStorage.removeItem(FALLBACK_LOCALE_KEY);
+    else localStorage.setItem(FALLBACK_LOCALE_KEY, preference);
+  } catch {
+    // Storage is unavailable (private mode, disabled cookies) — the choice
+    // simply does not survive a reload in that environment.
+  }
+}
+
+function fallbackPreferencesSnapshot(preference: LocalePreference): AppPreferencesSnapshot {
+  const systemLocale = fallbackSystemLocale();
+  return {
+    preference,
+    systemLocale,
+    effectiveLocale: resolveLocale(preference, systemLocale),
+  };
+}
+
 export const fallbackClient: MarketLensClient = {
   kernel: {
     hydrate: missingClient('kernel.hydrate'),
@@ -444,22 +489,11 @@ export const fallbackClient: MarketLensClient = {
     status: missingClient('evaluation.status'),
   },
   prefs: {
-    get: async () => ({
-      ok: true,
-      data: {
-        preference: 'system',
-        systemLocale: typeof navigator !== 'undefined' ? navigator.language : 'en-US',
-        effectiveLocale: 'en-US',
-      } as AppPreferencesSnapshot,
-    }),
-    update: async (locale: LocalePreference) => ({
-      ok: true,
-      data: {
-        preference: locale,
-        systemLocale: typeof navigator !== 'undefined' ? navigator.language : 'en-US',
-        effectiveLocale: 'en-US',
-      } as AppPreferencesSnapshot,
-    }),
+    get: async () => ({ ok: true, data: fallbackPreferencesSnapshot(readFallbackPreference()) }),
+    update: async (locale: LocalePreference) => {
+      writeFallbackPreference(locale);
+      return { ok: true, data: fallbackPreferencesSnapshot(locale) };
+    },
   },
 };
 

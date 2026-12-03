@@ -17,6 +17,7 @@ import {
   i18nSetCurrentLocale,
   toSupportedLocale,
   isSupportedLocale,
+  resolveLocale,
   type LocalePreference,
   type SupportedLocale,
 } from '@marketlens/i18n';
@@ -114,8 +115,19 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       t: instance.t.bind(instance),
       changeLanguage: async (preference: LocalePreference) => {
         const result = client.prefs ? await client.prefs.update(preference) : null;
+        const systemLocale =
+          typeof navigator !== 'undefined' ? navigator.language : (snapshot?.systemLocale ?? 'en-US');
+        // Fall back to the requested preference, resolved locally — never to
+        // the previous locale, or a failed write would silently keep the old
+        // language on screen.
         const snap: AppPreferencesSnapshot =
-          result && result.ok ? result.data : { preference, systemLocale: navigator.language, effectiveLocale: locale };
+          result && result.ok
+            ? result.data
+            : {
+                preference,
+                systemLocale,
+                effectiveLocale: resolveLocale(preference, systemLocale),
+              };
         setSnapshot(snap);
         await instance.changeLanguage(snap.effectiveLocale);
         return snap;
