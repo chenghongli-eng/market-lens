@@ -134,7 +134,7 @@ describe('LongBridge command execution', () => {
 
     await getQuote('AAPL.US');
 
-    expect(execaMock).toHaveBeenCalledWith('longbridge', ['quote', 'AAPL.US', '--format', 'json'], {
+    expect(execaMock).toHaveBeenCalledWith(expect.stringContaining('longbridge'), ['quote', 'AAPL.US', '--format', 'json'], {
       timeout: 30000,
     });
   });
@@ -144,7 +144,7 @@ describe('LongBridge command execution', () => {
 
     await getPortfolio();
 
-    expect(execaMock).toHaveBeenCalledWith('longbridge', ['portfolio', '--format', 'json'], {
+    expect(execaMock).toHaveBeenCalledWith(expect.stringContaining('longbridge'), ['portfolio', '--format', 'json'], {
       timeout: 30000,
     });
   });
@@ -154,7 +154,7 @@ describe('LongBridge command execution', () => {
 
     await getKline({ symbol: 'AAPL.US', period: '1d', limit: 5 });
 
-    expect(execaMock).toHaveBeenCalledWith('longbridge', ['kline', 'AAPL.US', '--period', '1d', '--format', 'json'], {
+    expect(execaMock).toHaveBeenCalledWith(expect.stringContaining('longbridge'), ['kline', 'AAPL.US', '--period', '1d', '--format', 'json'], {
       timeout: 30000,
     });
   });
@@ -310,8 +310,8 @@ describe('LongBridge status', () => {
       available: true,
       status: 'available',
     });
-    expect(execaMock).toHaveBeenNthCalledWith(1, 'longbridge', ['--version'], { timeout: 5000 });
-    expect(execaMock).toHaveBeenNthCalledWith(2, 'longbridge', ['quote', 'AAPL.US', '--format', 'json'], {
+    expect(execaMock).toHaveBeenNthCalledWith(1, expect.stringContaining('longbridge'), ['--version'], { timeout: 5000 });
+    expect(execaMock).toHaveBeenNthCalledWith(2, expect.stringContaining('longbridge'), ['quote', 'AAPL.US', '--format', 'json'], {
       timeout: 5000,
     });
   });

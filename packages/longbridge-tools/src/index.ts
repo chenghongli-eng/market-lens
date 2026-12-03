@@ -1,4 +1,4 @@
-export { executeLongBridge } from './executor.ts';
+export { executeLongBridge, resolveLongbridgeBinary } from './executor.ts';
 export type { ExecutorOptions } from './executor.ts';
 
 export { getLongBridgeStatus } from './status.ts';

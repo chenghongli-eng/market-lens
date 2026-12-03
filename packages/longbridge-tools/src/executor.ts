@@ -1,8 +1,45 @@
 import { execa } from 'execa';
+import { accessSync, constants } from 'node:fs';
+import { homedir } from 'node:os';
+import { delimiter, join } from 'node:path';
 import { LongBridgeError, isLongBridgeError } from './errors.ts';
 
 export interface ExecutorOptions {
   timeout?: number;
+}
+
+/**
+ * Locate the Longbridge CLI.
+ *
+ * `execa('longbridge', …)` only finds the binary when it is on the PATH of
+ * the Electron main process — desktop launchers often start with a minimal
+ * PATH that misses `~/.local/bin`, where a user-level install lands. Resolve
+ * the binary explicitly so the CLI is found regardless of how the app was
+ * started.
+ */
+export function resolveLongbridgeBinary(env: NodeJS.ProcessEnv = process.env): string {
+  const explicit = env.LONGBRIDGE_CLI_PATH;
+  if (explicit && explicit.trim() !== '') return explicit.trim();
+
+  const names = process.platform === 'win32' ? ['longbridge.exe', 'longbridge.cmd'] : ['longbridge'];
+  const dirs = (env.PATH ?? '').split(delimiter).filter((dir) => dir !== '');
+  const home = env.HOME ?? homedir();
+  const extraDirs = [join(home, '.local', 'bin'), '/usr/local/bin', '/opt/homebrew/bin'];
+
+  for (const dir of [...dirs, ...extraDirs]) {
+    for (const name of names) {
+      const candidate = join(dir, name);
+      try {
+        accessSync(candidate, constants.X_OK);
+        return candidate;
+      } catch {
+        // Not executable (or missing) — try the next candidate.
+      }
+    }
+  }
+
+  // Not found: let execa report ENOENT with the usual "not installed" error.
+  return 'longbridge';
 }
 
 export async function executeLongBridge(
@@ -12,7 +49,7 @@ export async function executeLongBridge(
   const { timeout = 30000 } = options;
 
   try {
-    const { stdout } = await execa('longbridge', args, {
+    const { stdout } = await execa(resolveLongbridgeBinary(), args, {
       timeout,
     });
     return stdout;

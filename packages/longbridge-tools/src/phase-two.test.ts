@@ -171,7 +171,7 @@ describe('phase-2 argv construction', () => {
     execaHandler = async () => ({ stdout: JSON.stringify(loadFixture('depth')) });
     await getDepth('NVDA.US');
     expect(execaMock).toHaveBeenCalledWith(
-      'longbridge',
+      expect.stringContaining('longbridge'),
       ['depth', 'NVDA.US', '--format', 'json'],
       expect.any(Object)
     );
@@ -181,7 +181,7 @@ describe('phase-2 argv construction', () => {
     execaHandler = async () => ({ stdout: JSON.stringify(loadFixture('trades')) });
     await getTrades('NVDA.US', 50);
     expect(execaMock).toHaveBeenCalledWith(
-      'longbridge',
+      expect.stringContaining('longbridge'),
       ['trades', 'NVDA.US', '--count', '50', '--format', 'json'],
       expect.any(Object)
     );
@@ -191,7 +191,7 @@ describe('phase-2 argv construction', () => {
     execaHandler = async () => ({ stdout: JSON.stringify(loadFixture('financial-report')) });
     await getFinancialReport('NVDA.US', 'IS', 'af');
     expect(execaMock).toHaveBeenCalledWith(
-      'longbridge',
+      expect.stringContaining('longbridge'),
       ['financial-report', 'NVDA.US', '--kind', 'IS', '--report', 'af', '--format', 'json'],
       expect.any(Object)
     );
@@ -201,7 +201,7 @@ describe('phase-2 argv construction', () => {
     execaHandler = async () => ({ stdout: JSON.stringify(loadFixture('market-temp')) });
     await getMarketTemperature('HK');
     expect(execaMock).toHaveBeenCalledWith(
-      'longbridge',
+      expect.stringContaining('longbridge'),
       ['market-temp', 'HK', '--format', 'json'],
       expect.any(Object)
     );
@@ -216,7 +216,7 @@ describe('phase-2 argv construction', () => {
       count: 10,
     });
     expect(execaMock).toHaveBeenCalledWith(
-      'longbridge',
+      expect.stringContaining('longbridge'),
       [
         'finance-calendar',
         'dividend',
@@ -238,14 +238,14 @@ describe('phase-2 argv construction', () => {
   it.skipIf(!hasAccountFixture('positions'))('getAccountPositions takes no symbol', async () => {
     execaHandler = async () => ({ stdout: JSON.stringify(loadFixture('positions')) });
     await getAccountPositions();
-    expect(execaMock).toHaveBeenCalledWith('longbridge', ['positions', '--format', 'json'], expect.any(Object));
+    expect(execaMock).toHaveBeenCalledWith(expect.stringContaining('longbridge'), ['positions', '--format', 'json'], expect.any(Object));
   });
 
   it.skipIf(!hasAccountFixture('assets'))('getAssets forwards optional currency', async () => {
     execaHandler = async () => ({ stdout: JSON.stringify(loadFixture('assets')) });
     await getAssets('HKD');
     expect(execaMock).toHaveBeenCalledWith(
-      'longbridge',
+      expect.stringContaining('longbridge'),
       ['assets', '--currency', 'HKD', '--format', 'json'],
       expect.any(Object)
     );
@@ -255,7 +255,7 @@ describe('phase-2 argv construction', () => {
     execaHandler = async () => ({ stdout: JSON.stringify(loadFixture('cash-flow')) });
     await getCashFlow({ start: '2026-01-01', end: '2026-03-31' });
     expect(execaMock).toHaveBeenCalledWith(
-      'longbridge',
+      expect.stringContaining('longbridge'),
       ['cash-flow', '--start', '2026-01-01', '--end', '2026-03-31', '--format', 'json'],
       expect.any(Object)
     );
