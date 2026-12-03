@@ -116,6 +116,35 @@ describe('MassiveFinancialDataProvider', () => {
     expect(calls[0].url).toContain('/v2/snapshot/locale/us/markets/stocks/tickers/AAPL')
   })
 
+  it('falls back to the previous daily aggregate when the plan excludes the snapshot endpoint', async () => {
+    // Free ("Basic") keys are not entitled to /v2/snapshot — they may still
+    // read the aggregate endpoints, so the quote must degrade, not fail.
+    const calls = installFetch((url) => {
+      if (url.includes('/v2/snapshot/')) {
+        return jsonResponse(
+          { status: 'NOT_AUTHORIZED', message: 'You are not entitled to this data.' },
+          403
+        )
+      }
+      return jsonResponse({
+        ticker: 'AAPL',
+        resultsCount: 1,
+        results: [{ o: 350.5, h: 352.3, l: 349.4, c: 350.95, v: 3_079_727_900, t: 1796202000000 }],
+      })
+    })
+    const provider = makeProvider('testkey')
+    const result = await provider.execute<Quote>('market.quote', { symbol: 'AAPL.US' })
+
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.data.lastPrice).toBe(350.95)
+    expect(result.data.prevClose).toBe(350.95)
+    expect(result.data.high).toBe(352.3)
+    expect(result.data.volume).toBe(3_079_727_900)
+    expect(result.data.timestamp).toBe(1796202000)
+    expect(calls.some((call) => call.url.includes('/v2/aggs/ticker/AAPL/prev'))).toBe(true)
+  })
+
   it('converts a canonical instrument to the Massive ticker and stamps instrumentId', async () => {
     const apple = DEFAULT_INSTRUMENT_CATALOG.find((item) => item.instrumentId === 'XNAS:AAPL')!
     const calls = installFetch(() => jsonResponse(snapshotPayload()))

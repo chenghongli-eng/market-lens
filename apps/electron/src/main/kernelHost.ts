@@ -357,7 +357,7 @@ export class AgentKernelHost {
     const longbridgeData = new LongbridgeFinancialDataProvider();
     const longbridgeBroker = new LongbridgeBrokerAccountProvider();
     const massive = new MassiveFinancialDataProvider({
-      getApiKey: () => this.credentials.getCredential(MASSIVE_CREDENTIAL_ID),
+      getApiKey: () => this.massiveApiKey(),
       getEndpoint: async () => (await this.connectionStore.getConfig('massive'))?.endpoint,
     });
     this.providerRouter.register(longbridgeData);
@@ -1829,7 +1829,7 @@ export class AgentKernelHost {
       configurable: provider.id === 'massive',
       configured:
         provider.id === 'massive'
-          ? Boolean(await this.credentials.getCredential(MASSIVE_CREDENTIAL_ID))
+          ? Boolean(await this.massiveApiKey())
           : provider.id === 'yahoo'
             ? config?.enabled !== false
             : health?.status === 'connected',
@@ -2097,6 +2097,22 @@ export class AgentKernelHost {
       latencyMs: Date.now() - startedAt,
       message: redactSecrets(error.message),
     };
+  }
+
+  /**
+   * Massive (Polygon.io) API key.
+   *
+   * The safeStorage-backed credential store is the source of truth; the
+   * `MARKETLENS_MASSIVE_API_KEY` env var (from the shell, `.env.local`, or
+   * `MARKETLENS_ENV_FILE`) is a read-only fallback for headless/dev setups
+   * where the Connections card is not available. The env value is never
+   * written to disk.
+   */
+  private async massiveApiKey(): Promise<string | undefined> {
+    const stored = await this.credentials.getCredential(MASSIVE_CREDENTIAL_ID);
+    if (stored) return stored;
+    const fromEnv = process.env.MARKETLENS_MASSIVE_API_KEY;
+    return typeof fromEnv === 'string' && fromEnv.trim() !== '' ? fromEnv.trim() : undefined;
   }
 
   private async persistProviderHealth(providerId: string, health: ProviderHealth): Promise<void> {

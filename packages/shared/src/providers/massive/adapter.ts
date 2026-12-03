@@ -233,10 +233,21 @@ export class MassiveFinancialDataProvider implements FinancialDataProvider {
     switch (capabilityId) {
       case 'market.quote': {
         const path = `/v2/snapshot/locale/us/markets/stocks/tickers/${encodeURIComponent(ticker)}`
-        const payload = await getJson(path, apiKey, signal, endpoint)
-        const quote = mapQuote(symbol, payload)
-        // Repo convention: Quote.timestamp is epoch SECONDS; provenance.marketTime is MS.
-        return { ok: true, data: quote, provenance: provenance(quote.timestamp * 1000) }
+        try {
+          const payload = await getJson(path, apiKey, signal, endpoint)
+          const quote = mapQuote(symbol, payload)
+          // Repo convention: Quote.timestamp is epoch SECONDS; provenance.marketTime is MS.
+          return { ok: true, data: quote, provenance: provenance(quote.timestamp * 1000) }
+        } catch (error) {
+          // The snapshot endpoint is a paid-plan feature. Free ("Basic") keys
+          // are entitled to the aggregate endpoints only, so fall back to the
+          // previous daily bar instead of failing the whole capability.
+          if (!isAccessDenied(error)) throw error
+          const prevPath = `/v2/aggs/ticker/${encodeURIComponent(ticker)}/prev`
+          const prevPayload = await getJson(prevPath, apiKey, signal, endpoint)
+          const quote = mapAggregateQuote(symbol, prevPayload)
+          return { ok: true, data: quote, provenance: provenance(quote.timestamp * 1000) }
+        }
       }
       case 'market.kline': {
         const { count, timespan } = readKlineOptions(input)
@@ -592,6 +603,37 @@ function mapQuote(symbol: string, payload: unknown): Quote {
   const timestamp = marketTimeMs !== undefined ? Math.floor(marketTimeMs / 1000) : Math.floor(Date.now() / 1000)
 
   return { symbol, lastPrice, change, changePercent, volume, timestamp, high, low, open, prevClose }
+}
+
+/** True when the provider refused the request because of the plan (403). */
+function isAccessDenied(error: unknown): boolean {
+  return error instanceof ProviderHttpError && error.providerError.code === 'ACCESS_DENIED'
+}
+
+/** Build a quote from a daily aggregate bar (free-tier fallback). */
+function mapAggregateQuote(symbol: string, payload: unknown): Quote {
+  const root = isRecord(payload) ? payload : {}
+  const results = Array.isArray(root.results) ? root.results : []
+  const bar = (results.find(isRecord) ?? {}) as Record<string, unknown>
+  const close = toFinite(bar.c) ?? 0
+  const open = toFinite(bar.o) ?? close
+  const high = toFinite(bar.h) ?? close
+  const low = toFinite(bar.l) ?? close
+  const volume = toFinite(bar.v) ?? 0
+  // Aggregate timestamps are epoch MILLIseconds on this endpoint.
+  const timestamp = Math.floor((toFinite(bar.t) ?? Date.now()) / 1000)
+  return {
+    symbol,
+    lastPrice: close,
+    change: 0,
+    changePercent: 0,
+    volume,
+    timestamp,
+    high,
+    low,
+    open,
+    prevClose: close,
+  }
 }
 
 function mapKlines(symbol: string, payload: unknown): Kline[] {
