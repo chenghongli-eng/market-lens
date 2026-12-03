@@ -34,6 +34,46 @@ longbridge auth login
 longbridge check
 ```
 
+### CLI discovery
+
+The app resolves the CLI binary in this order:
+
+1. `LONGBRIDGE_CLI_PATH` — an explicit path to the binary.
+2. `longbridge` on the `PATH` of the Electron main process.
+3. Fallback locations: `~/.local/bin/longbridge`, `/usr/local/bin/longbridge`,
+   `/opt/homebrew/bin/longbridge`.
+
+Desktop launchers often start the app with a minimal `PATH` that misses
+`~/.local/bin`, where a user-level install lands — step 3 covers that. The
+official installer writes to `/usr/local/bin` and needs `sudo`; dropping the
+downloaded binary into `~/.local/bin` works without it:
+
+```bash
+curl -sSLo /tmp/longbridge.tar.gz \
+  https://assets.lbkrs.com/github/release/longbridge-terminal/v0.33.0/longbridge-terminal-linux-musl-amd64.tar.gz
+tar zxf /tmp/longbridge.tar.gz -C /tmp
+mkdir -p ~/.local/bin && install -m 0755 /tmp/longbridge ~/.local/bin/longbridge
+```
+
+### Proxied networks
+
+The Longbridge CLI and the data providers reach the network from the main
+process. Node's `fetch` ignores the desktop system proxy, so MarketLens
+resolves it itself at startup:
+
+1. `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` from the environment (or
+   `.env.local`).
+2. The GNOME/KDE system proxy (`org.gnome.system.proxy`).
+
+The resolved proxy is applied to Node's `fetch` and exported to child
+processes, so the CLI reaches Longbridge's hosts too. Without a proxy nothing
+changes. On a proxied machine the CLI also needs the proxy when run from a
+terminal:
+
+```bash
+HTTPS_PROXY=http://127.0.0.1:7897 longbridge auth login
+```
+
 ### Verification
 
 ```bash

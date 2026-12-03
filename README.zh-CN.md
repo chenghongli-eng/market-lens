@@ -355,21 +355,42 @@ git clone https://github.com/chenghongli-eng/market-lens.git
 cd market-lens
 bun install
 
-# 开发模式启动 Electron 渲染进程
-bun run dev
+# 开发模式启动桌面端（Vite + Electron，含 preload 桥）
+bun run dev:electron
 
 # 确定性本地 Agent，不需要外部 LLM
-MARKETLENS_AGENT_PROVIDER=local bun run dev
+MARKETLENS_AGENT_PROVIDER=local bun run dev:electron
 
 # 离线演示：真实提供方不可用时回退到内置示例数据
-MARKETLENS_AGENT_PROVIDER=local MARKETLENS_DEMO_DATA=1 bun run dev
+MARKETLENS_AGENT_PROVIDER=local MARKETLENS_DEMO_DATA=1 bun run dev:electron
+
+```
+
+### 数据提供方凭据与代理
+
+| 提供方 | 需要什么 | 在哪里配 |
+| --- | --- | --- |
+| Longbridge / Longbridge Account | 自行安装的 CLI + `longbridge auth login` | 见 [LongBridge 安装指南](docs/longbridge-skill-setup.zh-CN.md) |
+| Yahoo Finance | 不需要 key（延迟数据） | 连接中心点一下 Connect 即可启用 |
+| Massive (Polygon.io) | 自有 API key | 连接中心填入（存入 safeStorage），或用环境变量 `MARKETLENS_MASSIVE_API_KEY` |
+
+代理：主进程的 `fetch` 不跟随桌面系统代理，应用会在启动时自行解析
+（`HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY`，其次是 GNOME/KDE 系统代理），
+并把它应用到 Node 的 `fetch` 和 CLI 子进程。需要覆盖时写在 `.env.local`：
+
+```bash
+# .env.local
+MARKETLENS_MASSIVE_API_KEY=your-polygon-key
+# HTTPS_PROXY=http://127.0.0.1:7897
+# HTTP_PROXY=http://127.0.0.1:7897
 ```
 
 ### 命令
 
 | 命令 | 说明 |
 | --- | --- |
-| `bun run dev` | 以开发模式启动 Electron 渲染进程 |
+| `bun run dev:electron` | 启动 Vite 开发服务器 + Electron 桌面端（完整功能） |
+| `bun run dev` | 只启动 Vite 渲染层（浏览器打开时主进程能力不可用） |
 | `bun test` | 运行单元与集成测试 |
 | `bun run typecheck` | 对所有工作区包做类型检查 |
 | `bun run build` | 构建包、渲染进程、预加载和主进程 |

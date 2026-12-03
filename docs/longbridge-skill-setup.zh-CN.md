@@ -36,6 +36,42 @@ longbridge auth login
 longbridge check
 ```
 
+### CLI 查找顺序
+
+应用按以下顺序定位 CLI 可执行文件：
+
+1. `LONGBRIDGE_CLI_PATH` —— 显式指定的二进制路径。
+2. Electron 主进程的 `PATH` 中的 `longbridge`。
+3. 兜底目录：`~/.local/bin/longbridge`、`/usr/local/bin/longbridge`、
+   `/opt/homebrew/bin/longbridge`。
+
+桌面启动器经常以精简的 `PATH` 启动应用，遗漏了用户级安装目录 `~/.local/bin`，
+第 3 步正是为此准备的。官方安装脚本会写入 `/usr/local/bin`（需要 `sudo`）；
+把下载到的二进制放进 `~/.local/bin` 则无需 root：
+
+```bash
+curl -sSLo /tmp/longbridge.tar.gz \
+  https://assets.lbkrs.com/github/release/longbridge-terminal/v0.33.0/longbridge-terminal-linux-musl-amd64.tar.gz
+tar zxf /tmp/longbridge.tar.gz -C /tmp
+mkdir -p ~/.local/bin && install -m 0755 /tmp/longbridge ~/.local/bin/longbridge
+```
+
+### 代理网络
+
+Longbridge CLI 与各数据提供方都在主进程里访问网络。Node 的 `fetch` 不理会桌面
+系统代理，因此 MarketLens 会在启动时自行解析代理：
+
+1. 环境变量（或 `.env.local`）里的 `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY`。
+2. GNOME/KDE 系统代理（`org.gnome.system.proxy`）。
+
+解析到的代理会应用到 Node 的 `fetch`，并导出给子进程，CLI 因此也能访问
+Longbridge 的服务器。没有代理时行为不变。在需要代理的机器上，从终端手动跑
+CLI 时同样要带上代理：
+
+```bash
+HTTPS_PROXY=http://127.0.0.1:7897 longbridge auth login
+```
+
 ### 验证
 
 ```bash

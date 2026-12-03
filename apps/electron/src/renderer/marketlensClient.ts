@@ -15,6 +15,16 @@ function ipcResult<T>(promise: Promise<unknown>): Promise<ApiResult<T>> {
 
 function createElectronClient(): MarketLensClient {
   if (!window.electronAPI) {
+    // No preload bridge → the renderer is running outside Electron (e.g. the
+    // Vite dev page in a plain browser). Every main-process capability below
+    // is a stub, so say so once instead of failing with "… is unavailable in
+    // this environment" on every call.
+    console.warn(
+      '[marketlens] Electron preload bridge not found — main-process features ' +
+        '(LLM providers, credentials, market data, portfolio) are unavailable. ' +
+        'Run the desktop app with `bun run dev:electron` instead of opening ' +
+        'the Vite dev page in a browser.'
+    );
     return fallbackClient;
   }
 

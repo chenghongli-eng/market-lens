@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "bun run vite:dev",
     "vite:dev": "cd apps/electron && bunx vite",
+    "dev:electron": "bun scripts/dev-electron.mjs",
     "build": "bun run build:packages && bun run build:electron",
     "build:packages": "bun run --filter './packages/*' build",
     "build:electron": "cd apps/electron && bun run build",

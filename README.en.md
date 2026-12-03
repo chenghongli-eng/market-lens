@@ -355,21 +355,43 @@ git clone https://github.com/chenghongli-eng/market-lens.git
 cd market-lens
 bun install
 
-# Start the Electron renderer in development
-bun run dev
+# Start the desktop app in development (Vite + Electron, with the preload bridge)
+bun run dev:electron
 
 # Deterministic local agent — no external LLM
-MARKETLENS_AGENT_PROVIDER=local bun run dev
+MARKETLENS_AGENT_PROVIDER=local bun run dev:electron
 
 # Offline demo: fall back to built-in sample data when no real provider is available
-MARKETLENS_AGENT_PROVIDER=local MARKETLENS_DEMO_DATA=1 bun run dev
+MARKETLENS_AGENT_PROVIDER=local MARKETLENS_DEMO_DATA=1 bun run dev:electron
+
+```
+
+### Provider credentials and proxies
+
+| Provider | What it needs | Where to configure it |
+| --- | --- | --- |
+| Longbridge / Longbridge Account | the self-installed CLI + `longbridge auth login` | see the [LongBridge setup guide](docs/longbridge-skill-setup.md) |
+| Yahoo Finance | no key (delayed data) | press Connect once in the Connections tab |
+| Massive (Polygon.io) | your own API key | paste it in the Connections tab (stored in safeStorage), or set `MARKETLENS_MASSIVE_API_KEY` |
+
+Proxies: Node's `fetch` in the main process does not follow the desktop system
+proxy, so the app resolves it at startup (`HTTPS_PROXY` / `HTTP_PROXY` /
+`ALL_PROXY`, then the GNOME/KDE system proxy) and applies it to both Node's
+`fetch` and the CLI subprocesses. Override it in `.env.local`:
+
+```bash
+# .env.local
+MARKETLENS_MASSIVE_API_KEY=your-polygon-key
+# HTTPS_PROXY=http://127.0.0.1:7897
+# HTTP_PROXY=http://127.0.0.1:7897
 ```
 
 ### Commands
 
 | Command | Description |
 | --- | --- |
-| `bun run dev` | Start the Electron renderer in development |
+| `bun run dev:electron` | Start the Vite dev server + the Electron desktop app (full features) |
+| `bun run dev` | Start only the Vite renderer (main-process features are unavailable in a browser) |
 | `bun test` | Run unit and integration tests |
 | `bun run typecheck` | Typecheck every workspace package |
 | `bun run build` | Build packages, renderer, preload, and main process |
