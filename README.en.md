@@ -446,6 +446,7 @@ Known limitations and release decisions are in [`docs/release-gates.md`](docs/re
 - [`docs/yahoo-finance.md`](docs/yahoo-finance.md) — delayed Yahoo Finance data · [简体中文](docs/yahoo-finance.zh-CN.md)
 - [`docs/release-gates.md`](docs/release-gates.md) — release validation checklist · [简体中文](docs/release-gates.zh-CN.md)
 - [`docs/EVALUATION.md`](docs/EVALUATION.md) — agent evaluation, observability, and experiments · [CI strategy](docs/EVALUATION-CI.md) · [benchmark](docs/EVALUATION-BENCHMARK.md)
+- [`docs/codewiki/README.md`](docs/codewiki/README.md) — 29-page source deep-dive (every page cites `Sources:` paths and line numbers) · [`docs/notes/`](docs/notes/README.md) — working notes and external-claim red lines
 - [`docs/design-comparison.md`](docs/design-comparison.md) — screen-by-screen comparison of the design source and the current implementation
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — contributing guide (written in Chinese): claiming, commit messages, and the PR test report
 

@@ -1,0 +1,234 @@
+{
+  "id": "2026-11-30-160405",
+  "generated_at": "2026-11-30T08:04:05.674683Z",
+  "language": "zh",
+  "pages": [
+    {
+      "slug": "1-chan-pin-gai-lan-ben-di-you-xian-de-ai-yuan-sheng-tou-zi-yan-jiu-gong-zuo-tai",
+      "title": "产品概览：本地优先的 AI 原生投资研究工作台",
+      "file": "1-chan-pin-gai-lan-ben-di-you-xian-de-ai-yuan-sheng-tou-zi-yan-jiu-gong-zuo-tai.md",
+      "section": "入门指南",
+      "level": "Beginner"
+    },
+    {
+      "slug": "2-kuai-su-kai-shi-an-zhuang-yi-lai-bing-qi-dong-zhuo-mian-ying-yong",
+      "title": "快速开始：安装依赖并启动桌面应用",
+      "file": "2-kuai-su-kai-shi-an-zhuang-yi-lai-bing-qi-dong-zhuo-mian-ying-yong.md",
+      "section": "入门指南",
+      "level": "Beginner"
+    },
+    {
+      "slug": "3-cang-ku-jie-gou-yu-bao-bian-jie-core-shared-ui-yu-electron-de-fen-ceng-zhi-ze",
+      "title": "仓库结构与包边界：core、shared、ui 与 Electron 的分层职责",
+      "file": "3-cang-ku-jie-gou-yu-bao-bian-jie-core-shared-ui-yu-electron-de-fen-ceng-zhi-ze.md",
+      "section": "入门指南",
+      "level": "Beginner"
+    },
+    {
+      "slug": "4-kai-fa-ce-shi-yu-fa-bu-men-jian-lei-xing-jian-cha-dan-yuan-ce-shi-e2e-yu-release-check",
+      "title": "开发、测试与发布门槛：类型检查、单元测试、E2E 与 release:check",
+      "file": "4-kai-fa-ce-shi-yu-fa-bu-men-jian-lei-xing-jian-cha-dan-yuan-ce-shi-e2e-yu-release-check.md",
+      "section": "入门指南",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "5-shu-ju-yuan-yu-mo-xing-ping-ju-pei-zhi-longbridge-cli-xing-qing-ti-gong-fang-yu-llm-jie-ru",
+      "title": "数据源与模型凭据配置：Longbridge CLI、行情提供方与 LLM 接入",
+      "file": "5-shu-ju-yuan-yu-mo-xing-ping-ju-pei-zhi-longbridge-cli-xing-qing-ti-gong-fang-yu-llm-jie-ru.md",
+      "section": "入门指南",
+      "level": "Beginner"
+    },
+    {
+      "slug": "6-nei-he-she-ji-hui-hua-yun-xing-yu-shi-jian-de-deng-shi-ti-mo-xing",
+      "title": "内核设计：会话、运行与事件的一等实体模型",
+      "file": "6-nei-he-she-ji-hui-hua-yun-xing-yu-shi-jian-de-deng-shi-ti-mo-xing.md",
+      "section": "深入解析",
+      "group": "Agent 内核与运行时",
+      "level": "Advanced"
+    },
+    {
+      "slug": "7-pi-runtime-gua-pei-ceng-jsonl-stdio-chuan-shu-yu-shi-jian-xing-tai-zhuan-huan",
+      "title": "Pi Runtime 适配层：JSONL/stdio 传输与事件形态转换",
+      "file": "7-pi-runtime-gua-pei-ceng-jsonl-stdio-chuan-shu-yu-shi-jian-xing-tai-zhuan-huan.md",
+      "section": "深入解析",
+      "group": "Agent 内核与运行时",
+      "level": "Advanced"
+    },
+    {
+      "slug": "8-liu-shi-jian-xie-yi-v1-dan-diao-xu-hao-qu-xiao-yu-yi-yu-duan-xian-hui-fang",
+      "title": "流事件协议 v1：单调序号、取消语义与断线回放",
+      "file": "8-liu-shi-jian-xie-yi-v1-dan-diao-xu-hao-qu-xiao-yu-yi-yu-duan-xian-hui-fang.md",
+      "section": "深入解析",
+      "group": "Agent 内核与运行时",
+      "level": "Advanced"
+    },
+    {
+      "slug": "9-yun-xing-yu-suan-chao-shi-yu-shi-kong-jian-ce-de-shou-lian-bao-zheng",
+      "title": "运行预算、超时与失控检测的收敛保证",
+      "file": "9-yun-xing-yu-suan-chao-shi-yu-shi-kong-jian-ce-de-shou-lian-bao-zheng.md",
+      "section": "深入解析",
+      "group": "Agent 内核与运行时",
+      "level": "Advanced"
+    },
+    {
+      "slug": "10-yuan-zi-hua-chi-jiu-hua-json-cang-chu-chou-xiang-yu-xie-suo-ji-zhi",
+      "title": "原子化持久化：JSON 仓储抽象与写锁机制",
+      "file": "10-yuan-zi-hua-chi-jiu-hua-json-cang-chu-chou-xiang-yu-xie-suo-ji-zhi.md",
+      "section": "深入解析",
+      "group": "Agent 内核与运行时",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "11-neng-li-zhu-ce-biao-qing-dan-qu-dong-de-zhi-du-jin-rong-neng-li-yue-ding",
+      "title": "能力注册表：清单驱动的只读金融能力约定",
+      "file": "11-neng-li-zhu-ce-biao-qing-dan-qu-dong-de-zhi-du-jin-rong-neng-li-yue-ding.md",
+      "section": "深入解析",
+      "group": "数据与能力层",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "12-ti-gong-fang-lu-you-zhu-bei-qie-huan-rong-duan-zhong-shi-yu-lei-xing-hua-huan-cun",
+      "title": "提供方路由：主备切换、熔断重试与类型化缓存",
+      "file": "12-ti-gong-fang-lu-you-zhu-bei-qie-huan-rong-duan-zhong-shi-yu-lei-xing-hua-huan-cun.md",
+      "section": "深入解析",
+      "group": "数据与能力层",
+      "level": "Advanced"
+    },
+    {
+      "slug": "13-xing-qing-shu-ju-fu-wu-yu-gong-zuo-qu-shang-xia-wen-gong-xiang",
+      "title": "行情数据服务与工作区上下文共享",
+      "file": "13-xing-qing-shu-ju-fu-wu-yu-gong-zuo-qu-shang-xia-wen-gong-xiang.md",
+      "section": "深入解析",
+      "group": "数据与能力层",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "14-tou-zi-zu-he-feng-xian-zhi-biao-yu-re-li-tu-gu-zhi-lu-jing",
+      "title": "投资组合、风险指标与热力图估值路径",
+      "file": "14-tou-zi-zu-he-feng-xian-zhi-biao-yu-re-li-tu-gu-zhi-lu-jing.md",
+      "section": "深入解析",
+      "group": "数据与能力层",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "15-shen-du-yan-jiu-guan-xian-gu-ding-neng-li-ji-hua-bing-fa-qu-shu-yu-jie-gou-hua-zong-he",
+      "title": "深度研究管线：固定能力计划、并发取数与结构化综合",
+      "file": "15-shen-du-yan-jiu-guan-xian-gu-ding-neng-li-ji-hua-bing-fa-qu-shu-yu-jie-gou-hua-zong-he.md",
+      "section": "深入解析",
+      "group": "深度研究与证据链",
+      "level": "Advanced"
+    },
+    {
+      "slug": "16-jian-cha-dian-hui-fu-beng-kui-hou-xu-pao-yu-qia-hao-ci-de-wai-bu-du-qu-bian-jie",
+      "title": "检查点恢复：崩溃后续跑与恰好一次的外部读取边界",
+      "file": "16-jian-cha-dian-hui-fu-beng-kui-hou-xu-pao-yu-qia-hao-ci-de-wai-bu-du-qu-bian-jie.md",
+      "section": "深入解析",
+      "group": "深度研究与证据链",
+      "level": "Advanced"
+    },
+    {
+      "slug": "17-tong-zheng-ju-qi-yue-lai-yuan-zheng-ju-yu-lun-dian-de-que-ding-xing-shen-fen",
+      "title": "统一证据契约：来源、证据与论点的确定性身份",
+      "file": "17-tong-zheng-ju-qi-yue-lai-yuan-zheng-ju-yu-lun-dian-de-que-ding-xing-shen-fen.md",
+      "section": "深入解析",
+      "group": "深度研究与证据链",
+      "level": "Advanced"
+    },
+    {
+      "slug": "18-yin-yong-zhui-su-lun-duan-xiao-yan-yu-ti-shi-zhu-ru-fen-ceng-fang-yu",
+      "title": "引用追溯、论断校验与提示注入分层防御",
+      "file": "18-yin-yong-zhui-su-lun-duan-xiao-yan-yu-ti-shi-zhu-ru-fen-ceng-fang-yu.md",
+      "section": "深入解析",
+      "group": "深度研究与证据链",
+      "level": "Advanced"
+    },
+    {
+      "slug": "19-jian-suo-jie-guo-gui-fan-hua-qu-zhong-yu-pai-xu-ce-lue",
+      "title": "检索结果规范化、去重与排序策略",
+      "file": "19-jian-suo-jie-guo-gui-fan-hua-qu-zhong-yu-pai-xu-ce-lue.md",
+      "section": "深入解析",
+      "group": "深度研究与证据链",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "20-tou-zi-luo-ji-yu-guan-dian-jie-guo-xiao-zhun-fan-kui-bi-huan",
+      "title": "投资逻辑与观点—结果—校准反馈闭环",
+      "file": "20-tou-zi-luo-ji-yu-guan-dian-jie-guo-xiao-zhun-fan-kui-bi-huan.md",
+      "section": "深入解析",
+      "group": "深度研究与证据链",
+      "level": "Advanced"
+    },
+    {
+      "slug": "21-agent-gong-cheng-ping-ce-shu-ju-ji-ping-ce-qi-yu-shi-yan-hui-gui",
+      "title": "Agent 工程评测：数据集、评测器与实验回归",
+      "file": "21-agent-gong-cheng-ping-ce-shu-ju-ji-ping-ce-qi-yu-shi-yan-hui-gui.md",
+      "section": "深入解析",
+      "group": "评测与可观测性",
+      "level": "Advanced"
+    },
+    {
+      "slug": "22-ping-ce-ci-ce-lue-fixture-men-jian-yu-ye-jian-quan-liang-yun-xing",
+      "title": "评测 CI 策略：Fixture 门槛与夜间全量运行",
+      "file": "22-ping-ce-ci-ce-lue-fixture-men-jian-yu-ye-jian-quan-liang-yun-xing.md",
+      "section": "深入解析",
+      "group": "评测与可观测性",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "23-zhui-zong-dao-chu-yu-yin-si-fen-ji-langsmith-langfuse-ji-cheng",
+      "title": "追踪导出与隐私分级：LangSmith / Langfuse 集成",
+      "file": "23-zhui-zong-dao-chu-yu-yin-si-fen-ji-langsmith-langfuse-ji-cheng.md",
+      "section": "深入解析",
+      "group": "评测与可观测性",
+      "level": "Advanced"
+    },
+    {
+      "slug": "24-xuan-ran-jin-cheng-zhuang-tai-tou-ying-jotai-shi-tu-huan-cun-yu-ipc-shang-xing-bian-jie",
+      "title": "渲染进程状态投影：Jotai 视图缓存与 IPC 上行边界",
+      "file": "24-xuan-ran-jin-cheng-zhuang-tai-tou-ying-jotai-shi-tu-huan-cun-yu-ipc-shang-xing-bian-jie.md",
+      "section": "深入解析",
+      "group": "界面与体验",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "25-she-ji-xi-tong-yu-gong-zuo-tai-wai-ke-san-lan-bu-ju-yu-yu-yi-ling-pai",
+      "title": "设计系统与工作台外壳：三栏布局与语义令牌",
+      "file": "25-she-ji-xi-tong-yu-gong-zuo-tai-wai-ke-san-lan-bu-ju-yu-yu-yi-ling-pai.md",
+      "section": "深入解析",
+      "group": "界面与体验",
+      "level": "Beginner"
+    },
+    {
+      "slug": "26-lei-xing-hua-hui-da-kuai-yu-liu-shi-markdown-de-an-quan-xuan-ran",
+      "title": "类型化回答块与流式 Markdown 的安全渲染",
+      "file": "26-lei-xing-hua-hui-da-kuai-yu-liu-shi-markdown-de-an-quan-xuan-ran.md",
+      "section": "深入解析",
+      "group": "界面与体验",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "27-guo-ji-hua-jia-gou-shuang-yu-zi-yuan-ming-ming-kong-jian-yu-jian-zhi-xing-xiao-yan",
+      "title": "国际化架构：双语资源、命名空间与键一致性校验",
+      "file": "27-guo-ji-hua-jia-gou-shuang-yu-zi-yuan-ming-ming-kong-jian-yu-jian-zhi-xing-xiao-yan.md",
+      "section": "深入解析",
+      "group": "界面与体验",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "28-ji-neng-bao-ti-xi-skill-md-yuan-shu-ju-suo-yin-yu-jian-jin-shi-zi-yuan-jia-zai",
+      "title": "技能包体系：SKILL.md 元数据索引与渐进式资源加载",
+      "file": "28-ji-neng-bao-ti-xi-skill-md-yuan-shu-ju-suo-yin-yu-jian-jin-shi-zi-yuan-jia-zai.md",
+      "section": "深入解析",
+      "group": "扩展机制与安全",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "29-an-quan-bian-jie-ipc-bai-ming-dan-ping-ju-jia-mi-yu-ming-ling-zhu-ru-fang-hu",
+      "title": "安全边界：IPC 白名单、凭据加密与命令注入防护",
+      "file": "29-an-quan-bian-jie-ipc-bai-ming-dan-ping-ju-jia-mi-yu-ming-ling-zhu-ru-fang-hu.md",
+      "section": "深入解析",
+      "group": "扩展机制与安全",
+      "level": "Advanced"
+    }
+  ]
+}

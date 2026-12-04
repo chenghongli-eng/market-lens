@@ -44,9 +44,12 @@ sample counts; sub-threshold deltas are never treated as meaningful.
 
 ## Current baselines
 
-- `marketlens-agent-v1.json` — **placeholder**. `metrics` and `thresholds` are
-  intentionally empty; the lead seeds real values from the first smoke
-  baseline run. Do not fabricate numbers.
+- `marketlens-agent-v1.json` — carries real `metrics` and `thresholds`, but was
+  recorded with `"gitSha": null`, so it cannot be traced back to a specific
+  source revision. It is a loose reference, not a pinned regression anchor.
+  Several of its scores are low (`tool_recall` 0.2, `tool_error_rate` 1,
+  `freshness_compliance` 0.182, `evidence_presence` 0.333) — do not describe
+  these numbers as quality figures; see `docs/notes/KNOWN-DEBTS.md`.
 
 ## Promoting a baseline (updating expectations)
 

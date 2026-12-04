@@ -8,25 +8,28 @@ workflows, and how to promote baselines.
 
 | Trigger | Workflow | What runs | Cost | Gate? |
 |---|---|---|---|---|
-| Every PR + push to `main` | `eval-smoke.yml` | `eval:smoke` — fixture mode, deterministic evaluators, ~15 high-value regression/golden cases | $0, no LLM calls, no network | **Yes** — blocks merge on regression |
+| Manual dispatch only | `eval-smoke.yml` | `eval:smoke` — fixture mode, deterministic evaluators, ~15 high-value regression/golden cases | $0, no LLM calls, no network | No — report only; nothing blocks a merge |
 | Nightly 03:17 UTC + manual dispatch | `eval-nightly.yml` | `eval:full` — entire benchmark, live providers, LLM judge | API credits | No — report artifact only |
 | Release experiments (manual) | run `eval:full` / targeted experiments locally or via `eval-nightly.yml` dispatch | model/strategy comparisons | API credits | No |
 
-Expensive cloud/live eval **never** runs on every commit (spec §73, §79);
-the PR gate is fixture-only by design.
+Expensive cloud/live eval **never** runs on every commit (spec §73, §79).
 
-## Why fixture-only on PR (spec §74)
+> **Not a commit gate.** `eval-smoke.yml` used to run on every PR and push to `main`, but it was
+> switched to `workflow_dispatch` only because the old gate kept producing repeated failure
+> notifications (see the workflow header). The fixture mode is still deterministic and free — it is
+> a pre-release check you dispatch yourself, not something that blocks a merge.
+
+## Why fixture mode is cheap enough to run on demand (spec §74)
 
 - **Determinism.** Fixture cases evaluate against canned inputs and expected
   outputs; the same commit produces the same scores. No market-data flakiness
   — a live-format eval can fail on bad tick data or a provider hiccup with
   zero signal about the change under test.
-- **Zero cost.** No API spend per commit. Live evals burn credits on every
-  push; fixture evals are free and fast (minutes).
-- **Speed.** The gate stays under ~minutes so it does not slow the loop.
-- **Security.** The smoke workflow runs on PRs from forks with no secrets in
-  scope — safe by construction because fixture mode has no credentialed
-  dependencies.
+- **Zero cost.** No API spend. Live evals burn credits; fixture evals are free
+  and fast (minutes).
+- **Speed.** The run stays under ~minutes so it does not slow the loop.
+- **Security.** Fixture mode has no credentialed dependencies, so it is safe to
+  dispatch from anywhere with no secrets in scope.
 
 Live/cloud evals are still run — just on the nightly cadence or manually,
 where cost and flakiness are acceptable and the results feed the metrics
@@ -34,15 +37,17 @@ dashboard and baseline promotion.
 
 ## Workflows
 
-### `.github/workflows/eval-smoke.yml` — PR gate
+### `.github/workflows/eval-smoke.yml` — manual smoke
 
-- Triggers: `pull_request`, `push` to `main`.
+- Triggers: `workflow_dispatch` only (no `pull_request` / `push`).
 - Steps: checkout → setup Bun (`oven-sh/setup-bun@v2`) → `bun install
-  --frozen-lockfile` → `bun run eval:smoke -- --mode fixture --out
-  artifacts/eval-smoke.json` → upload the JSON artifact.
+  --frozen-lockfile` → `bun run i18n:check` → `bun run eval:smoke -- --mode
+  fixture --baseline marketlens-agent-v1 --out artifacts/eval-smoke.json` →
+  upload the JSON artifact.
 - The CLI exits `0` on pass and `1` on gate failure (metric regression past
-  `maxDelta`) or run error; a non-zero exit fails the job and blocks the PR.
-- `concurrency` group cancels superseded runs on the same PR/branch.
+  `maxDelta`) or run error; a non-zero exit fails the job. Nothing consumes
+  that status automatically — dispatch it yourself and read the result.
+- `concurrency` group cancels superseded runs on the same branch.
 
 ### `.github/workflows/eval-nightly.yml` — nightly + manual full eval
 
@@ -77,9 +82,10 @@ composite score, no green light on an unmeasurable suite.
 
 Baseline JSON (dataset version, metrics, per-metric `maxDelta` thresholds) is
 seeded from committed files in `scripts/eval/ci-baselines/`
-(see `scripts/eval/ci-baselines/README.md` for the format). `marketlens-agent-v1`
-is currently a placeholder with empty metrics; the lead seeds real values
-from the first smoke baseline run.
+(see `scripts/eval/ci-baselines/README.md` for the format). The committed
+`marketlens-agent-v1` baseline carries real metric values but was recorded
+with `gitSha: null`, so it cannot be traced to a specific source revision —
+treat it as a loose reference, not a pinned regression anchor.
 
 To promote a new/updated baseline:
 
@@ -95,7 +101,7 @@ To promote a new/updated baseline:
 
 ## Cost guardrails
 
-- Fixture PR gate: zero API cost by construction (spec §74).
+- Fixture smoke: zero API cost by construction (spec §74).
 - Live eval: nightly cadence only, on-demand for experiments — never a
   per-commit trigger (spec §73, §79).
 - All live runs cap spend via the CLI's `--max-cases`, sampling, concurrency

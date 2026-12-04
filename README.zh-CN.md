@@ -445,6 +445,7 @@ MarketLens 处于测试版，当前包通道为 `0.4.0-beta.2`。仓库包含研
 - [`docs/yahoo-finance.zh-CN.md`](docs/yahoo-finance.zh-CN.md) — Yahoo Finance 延迟行情 · [English](docs/yahoo-finance.md)
 - [`docs/release-gates.zh-CN.md`](docs/release-gates.zh-CN.md) — 发布验证清单 · [English](docs/release-gates.md)
 - [`docs/EVALUATION.md`](docs/EVALUATION.md) — Agent 评测、可观测性与实验 · [CI 策略](docs/EVALUATION-CI.md) · [基准集](docs/EVALUATION-BENCHMARK.md)
+- [`docs/codewiki/README.md`](docs/codewiki/README.md) — 源码深潜文档（29 篇，每篇带 `Sources:` 路径行号） · [`docs/notes/`](docs/notes/README.md) — 工作笔记与对外表述红线
 - [`docs/design-comparison.md`](docs/design-comparison.md) — 设计稿与当前实现的逐屏对比
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — 贡献指南：认领、commit 规范、PR 测试报告
 
