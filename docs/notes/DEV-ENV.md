@@ -23,6 +23,18 @@ curl -sSL https://open.longbridge.com/longbridge/longbridge-terminal/install | s
 longbridge auth login
 ```
 
+## 网络代理
+
+本机直连 github.com:443 不通，需要走 clash 代理（`127.0.0.1:7897`，GNOME 系统代理同样是这个端口）：
+
+```bash
+export HTTPS_PROXY=http://127.0.0.1:7897 HTTP_PROXY=http://127.0.0.1:7897
+git push origin main
+```
+
+不设这两个变量时 `git push` 会挂在 "Failed to connect to github.com port 443"。
+桌面端主进程已内置系统代理自动探测（见 `apps/electron/src/main/` 的 proxy 处理），无需手动设置。
+
 ## npm 镜像噪音
 
 本机 npm registry 指向 `registry.npmmirror.com`，因此 `bun install` 会把镜像 URL 写进 `bun.lock`
